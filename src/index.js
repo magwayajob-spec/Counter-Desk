@@ -3,7 +3,8 @@
    forwards them to GoatCounter, so a blocker that lists goatcounter.com or gc.zgo.at does not
    drop them. Everything else is served from the static files in ./public.
    It can only reach the two fixed addresses below, so it cannot be used as an open proxy.
-   /api/* is the optional account system (see auth.js). */
+   /api/* is the optional account system (see auth.js).
+   The website is served from / and the app from /app/. */
 
 import { handleApi } from './auth.js';
 
@@ -23,10 +24,22 @@ export default {
     if (url.pathname.startsWith('/api/')) return handleApi(request, env, url);
     if (url.pathname === '/gc/count.js') return serveScript(request);
     if (url.pathname === '/gc/count') return forwardHit(request, url);
-    if (env && env.ASSETS) return env.ASSETS.fetch(request);
-    return new Response('Not found', { status: 404 });
+    if (url.pathname === '/app') return Response.redirect(url.origin + '/app/' + url.search, 301);   // the app lives at /app/
+    return staticFile(request, env);
   },
 };
+
+/* The website is at / and the app is at /app/. Both are plain files served by Cloudflare's asset hosting;
+   this adds a few safe default headers on the way out. */
+async function staticFile(request, env) {
+  if (!env || !env.ASSETS) return new Response('Not found', { status: 404 });
+  const res = await env.ASSETS.fetch(request);
+  const h = new Headers(res.headers);
+  h.set('X-Content-Type-Options', 'nosniff');
+  h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  h.set('X-Frame-Options', 'SAMEORIGIN');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
 
 async function serveScript(request) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
