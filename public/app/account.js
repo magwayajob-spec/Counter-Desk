@@ -16,11 +16,8 @@
   /* The Terms and Privacy notice are versioned. Whoever opens the app sees the welcome screen until they have
      accepted the current version; the choice is remembered on this device and sent with a sign-up. */
   var TERMS_V = '2026-12-12', AK = 'counterdesk.accepted';
-  function readAcc() { try { return JSON.parse(localStorage.getItem(AK)) || null; } catch (e) { return null; } }
-  function accepted() { var a = readAcc(); return !!(a && a.v === TERMS_V); }
-  function viaSite() { var a = readAcc(); return !!(a && a.v === TERMS_V && a.via === 'site'); }   // ticked on the website, account choice not yet made
-  function markAccepted() { var a = readAcc(); try { localStorage.setItem(AK, JSON.stringify({ v: TERMS_V, at: (a && a.v === TERMS_V && a.at) || new Date().toISOString(), via: 'app' })); } catch (e) {} }
-  function needWelcome() { return !accepted() || viaSite(); }
+  function accepted() { try { var a = JSON.parse(localStorage.getItem(AK)); return !!(a && a.v === TERMS_V); } catch (e) { return false; } }
+  function markAccepted() { try { localStorage.setItem(AK, JSON.stringify({ v: TERMS_V, at: new Date().toISOString() })); } catch (e) {} }
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
 
@@ -128,21 +125,19 @@
     var d = $('acct'); if (!d) return;
     d.classList.remove('open'); notice = '';
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
-    if (wantInstall) setTimeout(maybeInstall, 200);
   }
   function render(focus) {
     var box = $('acctBox'); if (!box) return;
     var keep = {};
     ['acctEmail', 'acctPw', 'acctDelPw'].forEach(function (id) { var el = $(id); if (el) keep[id] = el.value; });
     if (view === 'welcome') box.innerHTML = welcomeHtml();
-    else if (view === 'install') box.innerHTML = installHtml();
     else if (view === 'conflict') box.innerHTML = conflictHtml();
     else if (user) box.innerHTML = accountHtml();
     else box.innerHTML = authHtml();
     Object.keys(keep).forEach(function (id) { if ($(id)) $(id).value = keep[id]; });
     if ($('wAgree')) $('wAgree').checked = agree;
     if (focus) {
-      var f = view === 'welcome' ? ($('wAgree') || box.querySelector('button.pri')) : (view === 'auth' || !user && view !== 'conflict') ? box.querySelector('input') : box.querySelector('button.pri');
+      var f = view === 'welcome' ? $('wAgree') : (view === 'auth' || !user && view !== 'conflict') ? box.querySelector('input') : box.querySelector('button.pri');
       if (!f) f = box.querySelector('button');
       if (f) f.focus();
     }
@@ -159,7 +154,7 @@
         '<label class="af"><span>Password' + (up ? ' <em>at least 8 characters</em>' : '') + '</span>' +
           '<span class="pw"><input id="acctPw" type="password" autocomplete="' + (up ? 'new-password' : 'current-password') + '" required minlength="8">' +
           '<button type="button" class="ghost sm" data-act="showpw" aria-label="Show password">Show</button></span></label>' +
-        (up && !accepted() ? '<label class="agree"><input type="checkbox" id="acctTerms"> <span>I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</span></label>' : '') +
+        (up && !accepted() ? '<label class="agree"><input type="checkbox" id="acctTerms"> <span>I accept the <a href="terms" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label>' : '') +
         '<p class="err" id="acctErr" role="alert" aria-live="assertive">' + esc(notice) + '</p>' +
         '<div class="row"><button type="button" data-act="close">Not now</button><button type="submit" class="pri" id="acctGo">' + (up ? 'Create account' : 'Sign in') + '</button></div>' +
       '</form>' +
@@ -207,7 +202,6 @@
     else if (a === 'use-cloud') chooseCloud();
     else if (a === 'use-local') chooseLocal();
     else if (a === 'w-signup' || a === 'w-signin' || a === 'w-skip') welcomeChoice(a);
-    else if (a === 'do-install') { closeDialog(); try { doInstall(); } catch (e) {} }
     else if (a === 'later') { st.paused = true; saveSt(); view = 'account'; setStatus('paused'); closeDialog(); }
   }
   function onSubmit(e) {
@@ -357,23 +351,21 @@
       '<p class="v" style="word-break:normal">A research tool for companies listed on the Nairobi Securities Exchange</p>' +
       '<p class="stat"><b>This is a research tool, not financial advice.</b> It organises the figures you give it and shows what they imply. ' +
         'It does not tell you what to buy or sell, and it is not connected to the NSE. Check every figure against the company&rsquo;s filings, and speak to a licensed adviser before you invest.</p>' +
-      (accepted()
-        ? '<p class="stat">You already accepted the <a href="terms.html" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a> on our website.</p>'
-        : '<label class="agree"><input type="checkbox" id="wAgree"> <span>I understand this is a research tool and not financial advice, and I accept the ' +
-          '<a href="terms.html" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</span></label>') +
+      '<label class="agree"><input type="checkbox" id="wAgree"> <span>I understand this is a research tool and not financial advice, and I accept the ' +
+        '<a href="terms" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label>' +
       '<p class="err" id="acctErr" role="alert" aria-live="assertive">' + esc(notice) + '</p>' +
       (can
         ? '<p class="stat" style="margin-bottom:6px"><b>Do you want an account?</b> It is optional.</p>' +
           '<div class="stack"><button type="button" class="pri" data-act="w-signup">Create an account</button>' +
           '<button type="button" data-act="w-signin">I already have an account</button>' +
           '<button type="button" data-act="w-skip">Continue without an account</button></div>' +
-          '<p class="fine">Without an account everything works and stays on this device. With one, a copy of your whole desk, including figures and holdings, is also kept on our server so it follows you to other devices. That copy is <b>not</b> end-to-end encrypted.</p>'
+          '<p class="fine">Without an account everything works and your desk stays on this device. With one, a copy of your whole desk, including figures and holdings, is also kept on our server so it follows you to other devices. That copy is <b>not</b> end-to-end encrypted.</p>'
         : '<div class="stack"><button type="button" class="pri" data-act="w-skip">Continue</button></div>' +
-          '<p class="fine">' + (user ? 'You are signed in.' : 'Everything you enter stays on this device.') + '</p>');
+          '<p class="fine">' + (user ? 'You are signed in.' : 'Your desk stays on this device.') + '</p>');
   }
   function welcomeChoice(a) {
     var cb = $('wAgree');
-    if (!accepted() && (!cb || !cb.checked)) { setErr('Please tick the box to continue.'); if (cb) cb.focus(); return; }
+    if (!cb || !cb.checked) { setErr('Please tick the box to continue.'); if (cb) cb.focus(); return; }
     markAccepted(); notice = '';
     if (a === 'w-skip') { closeDialog(); return; }
     mode = a === 'w-signup' ? 'signup' : 'signin'; view = 'auth'; render(true);
@@ -385,34 +377,8 @@
     mo.observe(wn, { attributes: true, attributeFilter: ['class'] });
   }
   function maybeWelcome() {
-    if (!needWelcome()) return;
-    quiet(function () { if (needWelcome()) openDialog('welcome'); });
-  }
-
-  /* ---------- install helper: the website sends people here with ?install=1 ---------- */
-  var wantInstall = /[?&]install=1(&|$)/.test(location.search);
-  function isIOS() { var ua = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
-  function isStandalone() { try { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } }
-  function canPrompt() { try { return typeof INSTALL !== 'undefined' && !!INSTALL; } catch (e) { return false; } }
-  function maybeInstall() {
-    if (!wantInstall || needWelcome()) return;
-    var d = $('acct'); if (d && d.classList.contains('open')) return;
-    wantInstall = false;
-    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
-    if (isStandalone()) return;
-    openDialog('install');
-    setTimeout(function () { if (view === 'install' && $('acct').classList.contains('open')) render(); }, 1200);   // the browser's install offer can arrive a moment late
-  }
-  function installHtml() {
-    var body;
-    if (canPrompt()) body = '<p class="stat">One tap puts Counter Desk on your home screen or desktop. It then opens like any app and works offline.</p>' +
-      '<div class="stack"><button type="button" class="pri" data-act="do-install">Install Counter Desk</button><button type="button" data-act="close">Not now</button></div>';
-    else if (isIOS()) body = '<p class="stat">On iPhone and iPad, install from Safari:</p>' +
-      '<ol class="steps"><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Counter Desk now opens from your home screen.</li></ol>' +
-      '<p class="fine">Not in Safari? Open this page in Safari first.</p><div class="row"><button type="button" class="pri" data-act="close">Got it</button></div>';
-    else body = '<p class="stat">Your browser did not offer a one-tap install here. In Chrome or Edge, open the browser menu and choose <b>Install Counter Desk</b> (on Android: <b>Add to Home screen</b>). Safari on a Mac: <b>File &rarr; Add to Dock</b>. Firefox on a computer cannot install web apps, but Counter Desk works fine in the browser.</p>' +
-      '<div class="row"><button type="button" class="pri" data-act="close">Got it</button></div>';
-    return '<h2 id="acctT">Install Counter Desk</h2><p class="v" style="word-break:normal">Optional. It also works in the browser without installing.</p>' + body;
+    if (accepted()) return;
+    quiet(function () { if (!accepted()) openDialog('welcome'); });
   }
 
   /* ---------- start up ---------- */
@@ -431,7 +397,7 @@
     if (card) {
       card.innerHTML = '<div class="chead"><h3 class="ch">Account &amp; sync <em class="unit">optional</em></h3></div>' +
         '<p style="margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--ink-2)">Sign in to keep a copy of your desk under your account, so it is there on your phone and other computers. ' +
-        'Without an account, nothing leaves this browser. The stored copy is not end-to-end encrypted; use &ldquo;Save &amp; lock&rdquo; for a file only you can open.</p>' +
+        'Without an account, your desk stays in this browser. The stored copy is not end-to-end encrypted; use &ldquo;Save &amp; lock&rdquo; for a file only you can open.</p>' +
         '<div class="btnrow"><button class="ghost" id="acctCardBtn" type="button">Sign in</button></div>' +
         '<div style="margin-top:10px;font-size:12.5px;color:var(--ink-3)" id="acctCardState"></div>';
       $('acctCardBtn').addEventListener('click', function () { openDialog(); });
@@ -471,7 +437,6 @@
       '#acct .danger-zone summary{cursor:pointer;color:var(--ink-3)}' +
       '#acct label.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--ink-2);margin:6px 0;cursor:pointer}#acct label.agree input{margin-top:3px;flex:none;width:18px;height:18px}' +
       '#acct a{color:var(--bottle-lite)}#acct .stat b{color:var(--ink)}' +
-      '#acct ol.steps{margin:0 0 10px;padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}' +
       '@media print{#acct,#acctChip{display:none!important}}';
     document.head.appendChild(s);
   }
@@ -495,8 +460,7 @@
       available = true;
       if (r.data.user) { user = r.data.user; if (st.email !== user.email) st = { email: user.email, base: 0, pending: false }; saveSt(); draw(); reconcile(false); }
       else { if (st.email) { st = {}; saveSt(); say('You were signed out. Your desk is still here.'); } draw(); }
-    }).then(maybeWelcome, maybeWelcome).then(function () { maybeInstall(); });
-    addEventListener('beforeinstallprompt', function () { var d = $('acct'); if (view === 'install' && d && d.classList.contains('open')) render(); });
+    }).then(maybeWelcome, maybeWelcome);
 
     window.addEventListener('online', function () { if (user) reconcile(false); });
     window.addEventListener('offline', function () { if (user) setStatus('offline'); });
