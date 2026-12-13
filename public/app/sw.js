@@ -2,7 +2,7 @@
    Bump VERSION when you publish a new app/index.html so phones drop the old copy.
    The page itself is fetched from the network first, so anyone online always gets the latest published
    version; the saved copy is only used when there is no connection. */
-const VERSION='1.5.0-r1', CACHE='cdapp-'+VERSION;
+const VERSION='1.5.1-r1', CACHE='cdapp-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','account.js','handoff.js','terms','privacy','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('cdapp-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });

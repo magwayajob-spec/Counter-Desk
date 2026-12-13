@@ -1,4 +1,4 @@
-COUNTER DESK v1.5.0 - deploy folder
+COUNTER DESK v1.5.1 - deploy folder
 ===================================
 public/index.html        the WEBSITE (the front page: hero, live scorecard demo, features, install, FAQ)
 public/404.html, robots.txt, sitemap.xml, og.png, sw.js   website extras (sw.js only retires the old app worker)
@@ -8,7 +8,7 @@ src/index.js     the Cloudflare Worker: serves the files, forwards counting to G
 src/auth.js      optional accounts: sign-up, sign-in, and the saved copy of each person's desk
 wrangler.jsonc   Worker settings (name must match your Worker: my-nse-research-app)
 
-WHAT CHANGED IN 1.5.0
+WHAT CHANGED IN 1.5.0 (1.5.1 only corrects some privacy wording)
    The website is at the top of the site (https://my-nse-research-app.magwayajob.workers.dev/).
    The app moved from the top of the site to /app/. People who open the app from the website get the live copy:
    the Install button goes to /app/?install=1, and the app always loads its newest published page when online.

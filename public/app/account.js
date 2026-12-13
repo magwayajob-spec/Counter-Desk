@@ -359,9 +359,9 @@
           '<div class="stack"><button type="button" class="pri" data-act="w-signup">Create an account</button>' +
           '<button type="button" data-act="w-signin">I already have an account</button>' +
           '<button type="button" data-act="w-skip">Continue without an account</button></div>' +
-          '<p class="fine">Without an account everything works and stays on this device. With one, a copy of your whole desk, including figures and holdings, is also kept on our server so it follows you to other devices. That copy is <b>not</b> end-to-end encrypted.</p>'
+          '<p class="fine">Without an account everything works and your desk stays on this device. With one, a copy of your whole desk, including figures and holdings, is also kept on our server so it follows you to other devices. That copy is <b>not</b> end-to-end encrypted.</p>'
         : '<div class="stack"><button type="button" class="pri" data-act="w-skip">Continue</button></div>' +
-          '<p class="fine">' + (user ? 'You are signed in.' : 'Everything you enter stays on this device.') + '</p>');
+          '<p class="fine">' + (user ? 'You are signed in.' : 'Your desk stays on this device.') + '</p>');
   }
   function welcomeChoice(a) {
     var cb = $('wAgree');
@@ -397,7 +397,7 @@
     if (card) {
       card.innerHTML = '<div class="chead"><h3 class="ch">Account &amp; sync <em class="unit">optional</em></h3></div>' +
         '<p style="margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--ink-2)">Sign in to keep a copy of your desk under your account, so it is there on your phone and other computers. ' +
-        'Without an account, nothing leaves this browser. The stored copy is not end-to-end encrypted; use &ldquo;Save &amp; lock&rdquo; for a file only you can open.</p>' +
+        'Without an account, your desk stays in this browser. The stored copy is not end-to-end encrypted; use &ldquo;Save &amp; lock&rdquo; for a file only you can open.</p>' +
         '<div class="btnrow"><button class="ghost" id="acctCardBtn" type="button">Sign in</button></div>' +
         '<div style="margin-top:10px;font-size:12.5px;color:var(--ink-3)" id="acctCardState"></div>';
       $('acctCardBtn').addEventListener('click', function () { openDialog(); });
