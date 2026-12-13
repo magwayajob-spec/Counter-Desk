@@ -1,6 +1,6 @@
 
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="app-version" content="1.5.1">
+<meta name="app-version" content="1.5.0">
 <meta name="color-scheme" content="dark light">
 <script>try{if(localStorage.getItem("counterdesk.theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -610,7 +610,7 @@ select,input[type=number],input[type=text]{color-scheme:dark;border-radius:6px}
 .rtnote{margin:8px 0 12px;font-size:12.5px;line-height:1.55;color:var(--ink-3);border-left:3px solid var(--ochre-lite,#d9a441);padding:2px 0 2px 10px}.rtnote b{color:var(--ink-2)}
 .disc2 a{color:var(--bottle-lite)}@media print{#rtStrip{display:none!important}}
 </style>
-<div id="rtStrip" role="note"><b>Research tool, not financial advice.</b> Not connected to the Nairobi Securities Exchange. &nbsp;<a href="terms" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a></div>
+<div id="rtStrip" role="note"><b>Research tool, not financial advice.</b> Not connected to the Nairobi Securities Exchange. &nbsp;<a href="terms.html" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a></div>
 <div class="viewbar">
   <div class="viewbar-in">
     <div class="vswitch" role="tablist" aria-label="View">
@@ -745,7 +745,7 @@ select,input[type=number],input[type=text]{color-scheme:dark;border-radius:6px}
     <!-- 01 COUNTER -->
     <section id="s-counter">
       <div class="head" aria-controls="s-counter" role="button" tabindex="0" aria-expanded="true"><span class="n">01</span><h2>Pick a counter</h2><span class="r" id="countN">71 counters on the board</span></div>
-      <p class="sub">Every company listed on the NSE, grouped by sector. Pick one and the whole desk switches to it. Your figures stay on this device unless you start an AI lookup.</p>
+      <p class="sub">Every company listed on the NSE, grouped by sector. Pick one and the whole desk switches to it. Nothing you enter leaves this page.</p>
       <div class="note" id="vintage"></div>
       <div class="card">
         <div class="grid g2">
@@ -6150,7 +6150,7 @@ if(DB.ext&&DB.ext.prefs&&window.__setPrefs)window.__setPrefs(DB.ext.prefs);if(wi
 
 <div id="wn" role="dialog" aria-modal="true" aria-labelledby="wnT"><div class="box"><h2 id="wnT">What is new</h2><p class="v" id="wnV"></p>
 <ul>
-<li><b>A website, and the app moved to /app/.</b> The top of this site is now a website with a live demo of the scorecard. The app itself opens at <b>/app/</b>. Your desk, account and settings are unchanged, and installed copies open as before. To get the newest version at any time, install from the website.</li>
+<li><b>Now at /app/, with a website.</b> Counter Desk has its own website at the main address, with a short demo and an install guide. Your desk and settings are kept: they live in your browser, not in the address.</li>
 <li><b>Welcome screen, Terms and Privacy notice.</b> The app now says plainly that it is a research tool and not financial advice, asks you to accept the Terms once, and lets you choose whether to create an optional account before you start.</li>
 <li><b>Feedback.</b> A Feedback link at the top and bottom of every screen opens a short form for telling us what is wrong, confusing or missing.</li>
 <li><b>Optional account.</b> Sign in with an email and password and your desk is kept in step across your phone and computers. Skip it and nothing changes: no account is needed.</li>
@@ -6162,7 +6162,7 @@ if(DB.ext&&DB.ext.prefs&&window.__setPrefs)window.__setPrefs(DB.ext.prefs);if(wi
 <li><b>AI options.</b> Gemini first, a free local model through Ollama with a setup guide, and a no-key Google AI Mode route.</li>
 <li><b>Dashboard hero, treemap and chart upgrades</b>, a left sidebar with icons, and a new app icon.</li></ul>
 <div class="row"><button type="button" id="wnX" class="pri">Got it</button></div></div></div>
-<div class="disc2" id="disc2">Counter Desk is an independent research aid. It is not affiliated with or endorsed by the Nairobi Securities Exchange, and it is not financial advice. Check every figure against the company's filings. <a href="terms" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a> &middot; <span id="verTxt"></span></div>
+<div class="disc2" id="disc2">Counter Desk is an independent research aid. It is not affiliated with or endorsed by the Nairobi Securities Exchange, and it is not financial advice. Check every figure against the company's filings. <a href="terms.html" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a> &middot; <span id="verTxt"></span></div>
 <div id="abt"><h3>About</h3><p class="stat" id="abV"></p><div class="row"><button class="btn" id="abW" type="button">What is new</button><button class="btn" id="abU" type="button">Check for updates</button></div><p class="stat" id="abS"></p></div>
 <script>
 (function(){
@@ -6335,5 +6335,4 @@ button.shot::before{content:"";display:inline-block;width:15px;height:15px;margi
 })();
 </script>
 <script src="account.js" defer></script>
-<script src="handoff.js" defer></script>
 </body></html>
