@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://my-nse-research-app.magwayajob.workers.dev/sitemap.xml

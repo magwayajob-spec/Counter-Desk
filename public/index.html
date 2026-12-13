@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter Desk: a free research ledger for NSE-listed companies</title>
+<meta name="description" content="Counter Desk is a free research tool for the 71 counters on the Nairobi Securities Exchange. Enter a company's figures, see what they imply against a Treasury bill, and see how much the score doesn't know. Works offline. Not financial advice.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#edf0e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1310" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://my-nse-research-app.magwayajob.workers.dev/">
+<link rel="icon" type="image/png" sizes="192x192" href="/app/icon-192.png">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Counter Desk">
+<meta property="og:title" content="Counter Desk: do the arithmetic before you buy a share">
+<meta property="og:description" content="A free research ledger for the 71 counters on the Nairobi Securities Exchange. Try the scorecard in your browser, then install it. Not financial advice.">
+<meta property="og:url" content="https://my-nse-research-app.magwayajob.workers.dev/">
+<meta property="og:image" content="https://my-nse-research-app.magwayajob.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Counter Desk: do the arithmetic before you buy a share">
+<meta name="twitter:description" content="A free research ledger for the 71 counters on the Nairobi Securities Exchange. Not financial advice.">
+<meta name="twitter:image" content="https://my-nse-research-app.magwayajob.workers.dev/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Counter Desk","applicationCategory":"FinanceApplication","operatingSystem":"Any (web, installable)","description":"A free research tool for companies listed on the Nairobi Securities Exchange. Not financial advice.","offers":{"@type":"Offer","price":"0","priceCurrency":"KES"},"url":"https://my-nse-research-app.magwayajob.workers.dev/","author":{"@type":"Person","name":"Job Karanja Maigwa"}}
+</script>
+<script>try{var t=localStorage.getItem("counterdesk.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{
+  --paper:#edf0e4; --slip:#f8faf2; --ink:#15221b; --muted:#4a5e52; --rule:#c6cfba; --rule-2:#dfe5d4;
+  --bottle:#1f7a5a; --bottle-ink:#16604a; --ochre:#a8720f; --ochre-wash:#ecd9a8; --brick:#b03a28;
+  --on-ink:#f2f5ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:3px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0b1310; --slip:#111c17; --ink:#e9f1ec; --muted:#a3bcae; --rule:#26382f; --rule-2:#1b2b24;
+    --bottle:#5fd9a8; --bottle-ink:#5fd9a8; --ochre:#f0c368; --ochre-wash:#4a3b13; --brick:#e8705e; --on-ink:#0b1310;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0b1310; --slip:#111c17; --ink:#e9f1ec; --muted:#a3bcae; --rule:#26382f; --rule-2:#1b2b24;
+  --bottle:#5fd9a8; --bottle-ink:#5fd9a8; --ochre:#f0c368; --ochre-wash:#4a3b13; --brick:#e8705e; --on-ink:#0b1310;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 var(--serif);font-variant-numeric:lining-nums;text-rendering:optimizeLegibility}
+a{color:var(--bottle-ink);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--bottle);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--on-ink);padding:10px 14px;border-radius:var(--r);z-index:100;font:600 15px var(--sans)}
+.skip:focus{top:12px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand b{font:600 21px/1 var(--serif);letter-spacing:-.01em}
+.brand small{display:block;font:13px/1.2 var(--sans);color:var(--muted);margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 var(--sans);padding:12px 20px;border-radius:var(--r);border:1.5px solid var(--ink);background:var(--ink);color:var(--on-ink);text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--bottle-ink);border-color:var(--bottle-ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.btn.sm{padding:9px 14px;font-size:14px;min-height:40px}
+.btn[aria-disabled="true"]{background:transparent;color:var(--muted);border-style:dashed;border-color:var(--muted);cursor:not-allowed}
+.btn[aria-disabled="true"]:hover{background:transparent;color:var(--muted);border-color:var(--muted)}
+.theme{display:grid;place-items:center;background:transparent;border:1.5px solid var(--rule);color:var(--ink);width:44px;height:44px;border-radius:var(--r);cursor:pointer;font:15px var(--sans)}
+.theme:hover{border-color:var(--ink)}
+#navInstall .lk{flex:none}
+@media (max-width:520px){.brand small{display:none}.top-in{padding:8px 14px;gap:8px}}
+
+/* ---------- layout shell ---------- */
+.shell{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:56px}
+.rail{position:sticky;top:84px;align-self:start;padding-top:46px;font:15px/1.4 var(--sans)}
+.rail ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+.rail a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:3px solid transparent;color:var(--muted);text-decoration:none}
+.rail a:hover{color:var(--ink)}
+.rail a[aria-current="true"]{border-left-color:var(--bottle);color:var(--ink);font-weight:600}
+.main{min-width:0}
+@media (max-width:1100px){
+  .shell{display:block;padding:0 16px}
+  .rail{position:sticky;top:61px;z-index:40;padding:0;margin:0 -16px;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .rail ol{display:flex;overflow-x:auto;border:0;padding:0 16px;gap:4px;scrollbar-width:none}
+  .rail ol::-webkit-scrollbar{display:none}
+  .rail a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;margin:0;padding:11px 10px}
+  .rail a[aria-current="true"]{border-bottom-color:var(--bottle)}
+  html{scroll-padding-top:116px}
+}
+
+/* ---------- sections ---------- */
+section.sec{padding:84px 0 20px;border-top:1px solid var(--rule)}
+section.sec:first-of-type{border-top:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;max-width:20ch}
+h3{font-size:1.2rem;line-height:1.3}
+.lede{font-size:1.2rem;line-height:1.6;color:var(--muted);max-width:60ch;margin:16px 0 0}
+p{max-width:64ch;margin:0 0 1em}
+.sec>p:last-child{margin-bottom:0}
+.small{font:14.5px/1.5 var(--sans);color:var(--muted)}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 72px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04;letter-spacing:-.025em;max-width:16ch}
+.hero .lede{margin-top:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .small{margin-top:20px;max-width:46ch}
+.slip{background:var(--slip);border:1px solid var(--rule);border-top:3px solid var(--ink);border-radius:var(--r);padding:22px 22px 20px}
+.slip h2{font-size:1.15rem;max-width:none;letter-spacing:0}
+.slip .co{font:14px/1.4 var(--sans);color:var(--muted);margin:2px 0 14px}
+.pricerow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:600 15px var(--sans)}
+.pricerow output{font:600 26px var(--serif);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--bottle);height:32px;margin:6px 0 4px;background:transparent}
+.scorebox{display:flex;align-items:flex-end;gap:16px;margin-top:10px}
+.score{font:600 78px/0.9 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;padding-bottom:6px;border-bottom:4px double var(--ink);min-width:2ch;text-align:right}
+.bandtx{font:600 19px/1.25 var(--serif);padding-bottom:8px}
+.bandtx small{display:block;font:14px var(--sans);color:var(--muted);font-weight:400;margin-top:4px}
+.read{margin:16px 0 0;font:15.5px/1.55 var(--sans);color:var(--ink);max-width:none}
+.slip .more{margin-top:12px;font:600 14.5px var(--sans)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding-bottom:56px}}
+@media (max-width:420px){.score{font-size:62px}}
+
+/* ---------- what it is ---------- */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px}
+.three h3{margin-bottom:8px}
+.three p{font-size:1.02rem;margin:0}
+@media (max-width:900px){.three{grid-template-columns:1fr;gap:26px}}
+
+/* ---------- workbench ---------- */
+.bench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:36px;align-items:start}
+@media (max-width:980px){.bench{grid-template-columns:1fr}}
+.panel{background:var(--slip);border:1px solid var(--rule);border-radius:var(--r);padding:22px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{font:600 14px var(--sans);padding:8px 13px;border-radius:99px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+legend{font:600 16px var(--serif);padding:0 0 8px;width:100%;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.fld label{display:block;font:600 13.5px var(--sans);margin-bottom:4px}
+.fld .in{display:flex;align-items:center;border:1.5px solid var(--rule);border-radius:var(--r);background:var(--paper)}
+.fld .in:focus-within{border-color:var(--bottle);outline:2px solid var(--bottle);outline-offset:1px}
+.fld input{width:100%;min-width:0;border:0;background:transparent;color:var(--ink);font:600 17px var(--serif);font-variant-numeric:tabular-nums;padding:10px 4px 10px 10px;outline:none}
+.fld .u{font:13px var(--sans);color:var(--muted);padding:0 10px 0 2px;white-space:nowrap}
+.fld .h{font:12.5px/1.35 var(--sans);color:var(--muted);margin-top:3px}
+.resbox h3{font-size:1.05rem;margin:0 0 10px}
+.bigscore{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.bigscore .score{font-size:92px}
+.meter{position:relative;height:36px;margin:20px 0 6px}
+.meter .track{position:absolute;left:0;right:0;top:13px;height:10px;background:var(--rule-2);border:1px solid var(--rule);border-radius:99px}
+.meter .span{position:absolute;top:13px;height:10px;background:var(--ochre-wash);border:1px solid var(--ochre);border-radius:99px;transition:left .25s,width .25s}
+.meter .pin{position:absolute;top:3px;width:3px;height:30px;background:var(--ink);transform:translateX(-1px);transition:left .25s}
+.meter .ticks{position:absolute;left:0;right:0;top:27px;display:flex;justify-content:space-between;font:11.5px var(--sans);color:var(--muted)}
+.rows{margin:18px 0 0;border-top:1px solid var(--rule)}
+.rw{display:grid;grid-template-columns:minmax(0,1.1fr) 56px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule-2);font:15px/1.35 var(--sans)}
+.rw b{font-weight:600}
+.rw .w{font-weight:400;color:var(--muted);font-size:13px;display:block}
+.rw .v{font:600 18px var(--serif);text-align:right;font-variant-numeric:tabular-nums}
+.rw .bar{height:8px;background:var(--rule-2);border-radius:99px;overflow:hidden}
+.rw .bar i{display:block;height:100%;background:var(--bottle);width:0;transition:width .3s}
+.rw.na .v{color:var(--muted);font-size:14px;font-family:var(--sans);font-weight:400}
+.ratios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.ratios div{border-top:2px solid var(--ink);padding-top:6px}
+.ratios dt{font:13px var(--sans);color:var(--muted)}
+.ratios dd{margin:0;font:600 20px var(--serif);font-variant-numeric:tabular-nums}
+@media (max-width:520px){.ratios{grid-template-columns:repeat(2,minmax(0,1fr))}.bigscore .score{font-size:74px}.rw{grid-template-columns:minmax(0,1fr) 48px}.rw .bar{grid-column:1/-1}}
+.fine{font:13.5px/1.5 var(--sans);color:var(--muted);margin-top:14px;max-width:none}
+.unlock{display:none;margin-top:18px;border:2px solid var(--bottle);border-radius:var(--r);padding:14px 16px;font:15px/1.45 var(--sans);background:color-mix(in srgb,var(--bottle) 9%,var(--slip))}
+.unlock.on{display:block;animation:pop .45s ease-out both}
+.unlock b{font:600 17px var(--serif);display:block;margin-bottom:6px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.prog{margin-top:18px;font:14px var(--sans);color:var(--muted);display:flex;align-items:center;gap:10px}
+.prog .dots{display:flex;gap:6px}
+.prog .dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);display:block}
+.prog .dots i.on{background:var(--bottle);border-color:var(--bottle)}
+
+/* ---------- features ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.dl{margin:0;border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:24px;padding:17px 0;border-bottom:1px solid var(--rule)}
+.item[hidden]{display:none}
+.item dt{font:600 1.08rem/1.3 var(--serif)}
+.item dd{margin:0;font-size:1.02rem;color:var(--muted);line-height:1.6}
+@media (max-width:700px){.item{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- score anatomy ---------- */
+.wbar{display:flex;height:54px;margin:30px 0 10px;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;font:600 15px var(--sans)}
+.wbar span{display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;border-right:1.5px solid var(--ink);line-height:1.15}
+.wbar span:last-child{border-right:0}
+.wbar .a{background:var(--bottle);color:#fff}
+.wbar .b{background:color-mix(in srgb,var(--bottle) 55%,var(--slip))}
+.wbar .c{background:var(--ochre-wash)}
+.wbar .d{background:var(--slip)}
+:root:not([data-theme="light"]) .wbar .a{color:#06150f}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .wbar .a{color:#fff}}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:34px}
+@media (max-width:800px){.cols2{grid-template-columns:1fr;gap:24px}}
+.eq{font:600 1.35rem/1.4 var(--serif);border-left:3px solid var(--ochre);padding:6px 0 6px 16px;margin:18px 0;max-width:none}
+.eq i{font-weight:400}
+
+/* ---------- steps ---------- */
+.steps{list-style:none;margin:36px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.steps li{counter-increment:s;padding:18px 20px 6px 0;position:relative}
+.steps li::before{content:counter(s);font:600 44px/1 var(--serif);color:var(--bottle-ink);display:block;margin-bottom:8px}
+.steps li+li{padding-left:20px;border-left:1px solid var(--rule)}
+.steps h3{margin-bottom:6px}
+.steps p{font-size:1rem;color:var(--muted)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(3){padding-left:0;border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--rule);margin-top:14px;padding-top:18px}}
+@media (max-width:540px){.steps{grid-template-columns:1fr}.steps li{padding-left:0!important;border-left:0!important}.steps li+li{border-top:1px solid var(--rule);margin-top:14px}}
+
+/* ---------- trust, who ---------- */
+.facts{margin:34px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.facts li{padding:15px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:24px}
+.facts b{font:600 1.08rem/1.35 var(--serif)}
+.facts span{color:var(--muted);font-size:1.02rem}
+@media (max-width:700px){.facts li{grid-template-columns:1fr;gap:3px}}
+.forbox{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+.forbox h3{margin-bottom:8px}
+.forbox p{color:var(--muted);font-size:1.02rem}
+@media (max-width:800px){.forbox{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- install ---------- */
+.inst{margin-top:32px;border:2px solid var(--ink);border-radius:var(--r);background:var(--slip);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.inst>div{padding:26px}
+.inst>div+div{border-left:1px solid var(--rule)}
+@media (max-width:800px){.inst{grid-template-columns:1fr}.inst>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.inst h3{margin-bottom:8px}
+.inst .state{font:15px/1.5 var(--sans);color:var(--muted);margin:0 0 16px;max-width:none}
+.inst ol{margin:8px 0 0;padding-left:20px;font:15.5px/1.6 var(--sans);color:var(--muted)}
+.inst li{margin-bottom:6px}
+.ver{margin-top:18px;font:14px/1.5 var(--sans);color:var(--muted);max-width:none}
+.ver b{color:var(--ink)}
+.linkbtn{background:none;border:0;padding:0;color:var(--bottle-ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.platform{display:none}
+.platform.show{display:block}
+
+/* ---------- faq ---------- */
+.faq{margin-top:30px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font:600 1.12rem/1.35 var(--serif);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:15px;font:400 28px/1 var(--sans);color:var(--muted)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details>div{padding:0 0 18px;color:var(--muted);font-size:1.03rem}
+.faq details>div p{margin-bottom:.7em}
+
+/* ---------- footer ---------- */
+footer.foot{margin-top:84px;border-top:2px solid var(--ink);background:var(--slip)}
+.foot-in{max-width:1240px;margin:0 auto;padding:34px 20px 42px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:36px;font:15px/1.6 var(--sans)}
+.foot h2{font:600 1.1rem var(--serif);margin:0 0 8px;max-width:none;letter-spacing:0}
+.foot p{max-width:46ch;color:var(--muted)}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin-bottom:6px}
+.legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font-size:13.5px;max-width:none}
+@media (max-width:800px){.foot-in{grid-template-columns:1fr;gap:24px}}
+
+/* ---------- misc ---------- */
+.welcome{display:none;background:var(--ink);color:var(--on-ink);font:15px/1.45 var(--sans)}
+.welcome.on{display:block}
+.welcome-in{max-width:1240px;margin:0 auto;padding:11px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.welcome a{color:var(--on-ink);font-weight:600}
+.welcome button{margin-left:auto;background:none;border:0;color:var(--on-ink);font:inherit;cursor:pointer;text-decoration:underline;padding:6px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--on-ink);font:600 15px var(--sans);padding:13px 20px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+noscript .ns{background:var(--ochre-wash);padding:12px 20px;font:15px var(--sans);text-align:center}
+
+/* one orchestrated moment: the hero ledger rules itself in */
+@keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.score{position:relative}
+.js .hero .score{border-bottom-color:transparent}
+.js .hero .score::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);transform-origin:left;animation:rule .9s .55s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+}
+@media print{.top,.rail,.slip,.hero-cta,.welcome{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><div class="ns">The scorecard demo needs JavaScript. You can still <a href="/app/">open the app</a>, which needs it too.</div></noscript>
+
+<div class="welcome" id="welcome" role="note">
+  <div class="welcome-in"><span id="welcomeTx">You have a desk saved on this device.</span> <a href="/app/">Open it</a><button type="button" id="welcomeX">Dismiss</button></div>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Counter Desk, home">
+      <img src="/app/icon-192.png" width="34" height="34" alt="">
+      <span><b>Counter Desk</b><small>A research ledger for the NSE</small></span>
+    </a>
+    <a class="btn sm ghost" id="navInstall" href="#install"><svg class="lk" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="navInstallTx">Install</span></a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="shell">
+<nav class="rail" aria-label="On this page">
+  <ol>
+    <li><a href="#top">Overview</a></li>
+    <li><a href="#what">What it does</a></li>
+    <li><a href="#try">Try the scorecard</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#score">How the score works</a></li>
+    <li><a href="#how">Using it</a></li>
+    <li><a href="#trust">Your data</a></li>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol>
+</nav>
+
+<main class="main" id="main">
+
+<!-- ================= hero ================= -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div>
+    <h1 id="h1">Do the arithmetic before you buy a share.</h1>
+    <p class="lede">Counter Desk is a free research ledger for the 71 counters on the Nairobi Securities Exchange. You type in a company's figures. It shows what they imply, measured against a Treasury bill, and tells you how much it still doesn't know.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#try">Try the scorecard</a>
+      <a class="btn ghost" href="#install">Install the app</a>
+    </div>
+    <p class="small">A research tool, not financial advice. Not connected to the Nairobi Securities Exchange or any listed company.</p>
+  </div>
+
+  <div class="slip" aria-labelledby="slipT">
+    <h2 id="slipT">Move the price, watch the verdict</h2>
+    <p class="co">Sample Millers Ltd, a made-up company. The score is computed live, in your browser.</p>
+    <div class="pricerow"><label for="hPrice">Share price</label><output id="hPriceOut" for="hPrice" class="num">KES 30</output></div>
+    <input type="range" id="hPrice" min="9" max="75" step="0.5" value="30" aria-describedby="hRead">
+    <div class="scorebox">
+      <div class="score num" id="hScore" aria-label="Score out of 100">0</div>
+      <div class="bandtx" id="hBand">&nbsp;<small id="hRange"></small></div>
+    </div>
+    <p class="read" id="hRead" aria-live="polite"></p>
+    <p class="more"><a href="#try">Change every figure</a></p>
+  </div>
+</section>
+
+<!-- ================= what ================= -->
+<section class="sec" id="what" aria-labelledby="whatT">
+  <h2 id="whatT">A desk, not a tip sheet.</h2>
+  <p class="lede">Most share talk starts with a ticker and a rumour. Counter Desk starts with the company's own results, and asks what you are really paying for them.</p>
+  <div class="three">
+    <div>
+      <h3>You supply the figures</h3>
+      <p>Type them in, paste a broker's table, or let an AI you choose read a screenshot. Anything an AI fills in stays marked unchecked until you confirm it yourself.</p>
+    </div>
+    <div>
+      <h3>It prices against a T-bill</h3>
+      <p>A 364-day Treasury bill pays around 9% with no research and no exit risk. Every valuation is measured against that, so a 5% dividend can't pass itself off as a good return.</p>
+    </div>
+    <div>
+      <h3>It shows its doubt</h3>
+      <p>A score built from half the figures is shown as a range, not a confident number. Fill in more, and the range closes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= try ================= -->
+<section class="sec" id="try" aria-labelledby="tryT">
+  <h2 id="tryT">Try the scorecard.</h2>
+  <p class="lede">This runs the app's own formulas on a made-up company. Change any figure, or start from a sample, and watch what moves.</p>
+
+  <div class="bench">
+    <form class="panel" id="bench" autocomplete="off" onsubmit="return false">
+      <div class="presets" role="group" aria-label="Sample companies">
+        <button type="button" class="chip" data-preset="steady" aria-pressed="true">A steady payer</button>
+        <button type="button" class="chip" data-preset="trap" aria-pressed="false">Cheap but failing</button>
+        <button type="button" class="chip" data-preset="growth" aria-pressed="false">Fast grower, high price</button>
+      </div>
+      <fieldset>
+        <legend>What you pay</legend>
+        <div class="grid2">
+          <div class="fld"><label for="f-price">Share price</label><div class="in"><input id="f-price" inputmode="decimal" data-k="price"><span class="u">KES</span></div></div>
+          <div class="fld"><label for="f-rf">364-day T-bill rate</label><div class="in"><input id="f-rf" inputmode="decimal" data-k="rf"><span class="u">%</span></div><div class="h">The app's default, as of 23 Nov 2026</div></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>What it earns, per share</legend>
+        <div class="grid2">
+          <div class="fld"><label for="f-eps">Earnings</label><div class="in"><input id="f-eps" inputmode="decimal" data-k="eps"><span class="u">KES</span></div></div>
+          <div class="fld"><label for="f-bvps">Book value</label><div class="in"><input id="f-bvps" inputmode="decimal" data-k="bvps"><span class="u">KES</span></div></div>
+          <div class="fld"><label for="f-dps">Dividend</label><div class="in"><input id="f-dps" inputmode="decimal" data-k="dps"><span class="u">KES</span></div></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>How it is run</legend>
+        <div class="grid2">
+          <div class="fld"><label for="f-de">Debt to equity</label><div class="in"><input id="f-de" inputmode="decimal" data-k="de"><span class="u">times</span></div></div>
+          <div class="fld"><label for="f-cr">Current ratio</label><div class="in"><input id="f-cr" inputmode="decimal" data-k="cr"><span class="u">times</span></div></div>
+          <div class="fld"><label for="f-marg">Net margin</label><div class="in"><input id="f-marg" inputmode="decimal" data-k="marg"><span class="u">%</span></div></div>
+          <div class="fld"><label for="f-rg">Revenue growth</label><div class="in"><input id="f-rg" inputmode="decimal" data-k="rg"><span class="u">%</span></div></div>
+          <div class="fld"><label for="f-eg">Earnings growth</label><div class="in"><input id="f-eg" inputmode="decimal" data-k="eg"><span class="u">%</span></div></div>
+        </div>
+      </fieldset>
+      <p class="fine">Assumes a cost of equity of the T-bill plus 8 points, long-run growth of 5%, and 5% tax withheld on dividends. All three can be changed in the app.</p>
+    </form>
+
+    <div class="panel resbox" aria-labelledby="resT">
+      <h3 id="resT">The reading</h3>
+      <div class="bigscore">
+        <div class="score num" id="wScore">0</div>
+        <div class="bandtx" id="wBand"></div>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div class="track"></div><div class="span" id="mSpan"></div><div class="pin" id="mPin"></div>
+        <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      </div>
+      <p class="fine" id="wRangeTx" style="margin-top:4px"></p>
+      <p class="read" id="wRead" aria-live="polite"></p>
+
+      <div class="rows" id="rows"></div>
+      <dl class="ratios" id="ratios"></dl>
+
+      <p class="fine">The demo leaves out two parts of the real score: sector standing, which needs the whole board to rank against, and known facts you tick off. That is why it shows a range. The app fills both in.</p>
+
+      <div class="prog" id="prog"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="progTx">Change three figures to unlock the install button.</span></div>
+      <div class="unlock" id="unlock" role="status">
+        <b>Install unlocked.</b>
+        You have seen how the score moves. The real thing covers all 71 counters, remembers your work, and runs offline.
+        <div style="margin-top:12px"><a class="btn sm" href="#install">Go to install</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= features ================= -->
+<section class="sec" id="features" aria-labelledby="featT">
+  <h2 id="featT">What is in the desk.</h2>
+  <p class="lede">Everything below is in the app today. Only syncing between devices needs an account.</p>
+
+  <div class="filters" role="group" aria-label="Filter features">
+    <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-f="analysis" aria-pressed="false">Analysis</button>
+    <button type="button" class="chip" data-f="inputs" aria-pressed="false">Getting figures in</button>
+    <button type="button" class="chip" data-f="money" aria-pressed="false">Your money</button>
+    <button type="button" class="chip" data-f="data" aria-pressed="false">Your data</button>
+  </div>
+
+  <dl class="dl" id="featList">
+    <div class="item" data-c="analysis"><dt>The whole board</dt><dd>71 counters in 13 sectors, from banks and insurers to REITs and ETFs, with companies ranked against their sector peers.</dd></div>
+    <div class="item" data-c="analysis"><dt>A four-part score</dt><dd>Financial health counts for 40%, valuation 30%, sector standing 20% and known facts 10%. You can see every piece, and what is missing.</dd></div>
+    <div class="item" data-c="analysis"><dt>Judged by what it is</dt><dd>Banks are read on bad loans, capital and cost to income. Insurers on combined ratio and solvency. Everyone else on debt, liquidity, margins and growth.</dd></div>
+    <div class="item" data-c="analysis"><dt>Cheap for what it is</dt><dd>Price to book is compared with what the company's return on equity justifies, so a cheap share with failing returns doesn't score well.</dd></div>
+    <div class="item" data-c="analysis"><dt>Can you get out?</dt><dd>Thinly traded counters are flagged, and low liquidity limits how strong a verdict can be.</dd></div>
+    <div class="item" data-c="analysis"><dt>The real cost</dt><dd>Brokerage, levies and the 5% withheld on dividends are counted, so the yield you see is the one you would actually receive.</dd></div>
+    <div class="item" data-c="inputs"><dt>Four ways to fill a field</dt><dd>Type it, paste a broker's table, quick-fill a whole sector on one screen, or have an optional AI read a screenshot.</dd></div>
+    <div class="item" data-c="inputs"><dt>Optional AI, your key</dt><dd>Bring a Claude, Gemini or ChatGPT key, or run Ollama on your own computer. Whatever the AI fills in stays marked unchecked until you verify it.</dd></div>
+    <div class="item" data-c="inputs"><dt>Where to find the figures</dt><dd>A built-in list of sources: NSE results and announcements, the CMA, Central Bank bank-supervision reports and more.</dd></div>
+    <div class="item" data-c="inputs"><dt>Evidence for each counter</dt><dd>Keep your sources and notes next to the figures they support, so you can trace any number back.</dd></div>
+    <div class="item" data-c="money"><dt>Your book</dt><dd>Record what you own and see profit and loss across the whole portfolio.</dd></div>
+    <div class="item" data-c="money"><dt>A journal that checks you</dt><dd>Write down why you bought before you know how it went. The journal then scores your calls against a Treasury bill.</dd></div>
+    <div class="item" data-c="money"><dt>Price alerts</dt><dd>Set a price and get a browser notification while the app is open.</dd></div>
+    <div class="item" data-c="money"><dt>Dates to watch</dt><dd>A calendar of the dates worth watching for the counters you follow.</dd></div>
+    <div class="item" data-c="data"><dt>Works offline</dt><dd>After the first visit the app opens with no connection. You only need one to sync, use AI or check for an update.</dd></div>
+    <div class="item" data-c="data"><dt>Saves as you go</dt><dd>Autosave to a file on your computer or to the browser, three automatic checkpoints, and one-step undo.</dd></div>
+    <div class="item" data-c="data"><dt>Save and lock</dt><dd>Export your desk as a file encrypted with a password only you know. There is no reset, by design.</dd></div>
+    <div class="item" data-c="data"><dt>An account, if you want one</dt><dd>Sign in with an email and password and your desk follows you between phone and computer. Leave it and nothing leaves your device.</dd></div>
+    <div class="item" data-c="data"><dt>Looks the way you like</dt><dd>Light and dark themes, accent colours and text size.</dd></div>
+  </dl>
+</section>
+
+<!-- ================= score ================= -->
+<section class="sec" id="score" aria-labelledby="scoreT">
+  <h2 id="scoreT">How the score is built.</h2>
+  <p class="lede">The score is arithmetic on the figures you entered. It is a prompt for your own thinking, and it knows nothing about your goals or how much risk you can take.</p>
+
+  <div class="wbar" role="img" aria-label="Weights: financial health 40 percent, valuation 30 percent, sector standing 20 percent, known facts 10 percent">
+    <span class="a" style="flex:40">Health 40%</span>
+    <span class="b" style="flex:30">Valuation 30%</span>
+    <span class="c" style="flex:20">Sector 20%</span>
+    <span class="d" style="flex:10">Facts 10%</span>
+  </div>
+  <p class="small">The weights follow the order of what costs investors most: a weak business, then a high price, then a weak position among its peers, then known problems.</p>
+
+  <div class="cols2">
+    <div>
+      <h3>Cheap for what it is</h3>
+      <p>A company that earns a high return on its book is worth more than one that doesn't, so there is no single "good" price to book. The app works out what the returns justify:</p>
+      <p class="eq">Justified P/B = (ROE − g) ÷ (r − g)</p>
+      <p>ROE is return on equity, g is long-run growth and r is your required return. Say a company earns 15%, with g at 5% and r at about 17% (the 8.99% T-bill plus 8 points). It justifies roughly 0.83 times book. Paying 1.3 times is paying about 60% more than the returns support.</p>
+    </div>
+    <div>
+      <h3>Against a Treasury bill</h3>
+      <p>The score asks whether a share beats a safe 364-day T-bill, not whether its yield looks nice. Expected return is the dividend you would receive after withholding tax, plus the growth the company can fund from what it keeps.</p>
+      <p>When the government pays more, shares are worth less. Change the T-bill rate in the scorecard above and every valuation moves with it. That is correct, and a tool that hid it would be misleading you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= how ================= -->
+<section class="sec" id="how" aria-labelledby="howT">
+  <h2 id="howT">Using it, start to finish.</h2>
+  <ol class="steps">
+    <li><h3>Pick a counter</h3><p>Choose from the board of 71, or add one the app doesn't list yet.</p></li>
+    <li><h3>Enter the figures</h3><p>Take them from the company's published results. Note where each came from.</p></li>
+    <li><h3>Read the score and its range</h3><p>See what is driving it, what is missing, and how much the answer could still move.</p></li>
+    <li><h3>Decide, then write down why</h3><p>Log the reason in the journal now, so you can check it against what happens.</p></li>
+  </ol>
+</section>
+
+<!-- ================= trust ================= -->
+<section class="sec" id="trust" aria-labelledby="trustT">
+  <h2 id="trustT">Your desk stays yours.</h2>
+  <ul class="facts">
+    <li><b>No account, nothing leaves your device</b><span>Your figures, notes and holdings are saved in your own browser. We never see them.</span></li>
+    <li><b>An account stores a copy</b><span>If you sign in, a copy of your whole desk is kept on our server so it can follow you. That copy is not end-to-end encrypted. A saved, locked file is the private option.</span></li>
+    <li><b>AI keys are never kept</b><span>A key stays in memory on your device and is not saved or sent to us. AI requests go straight from your browser to the provider you chose.</span></li>
+    <li><b>Visits are counted, you are not</b><span>We count visits and installs without cookies or personal identifiers, and not at all if your browser sends Do Not Track.</span></li>
+  </ul>
+  <p class="small" style="margin-top:16px">Read the full <a href="/app/terms">Terms of use</a> and <a href="/app/privacy">Privacy notice</a>.</p>
+
+  <div class="forbox">
+    <div><h3>It suits you if</h3><p>You want to check a company's numbers yourself, you are learning valuation on real Kenyan counters, or you want a plain record of why you bought.</p></div>
+    <div><h3>It is not for you if</h3><p>You want tips, price targets or live quotes. Counter Desk isn't linked to the NSE or a broker, and it will not tell you what to buy or sell.</p></div>
+  </div>
+</section>
+
+<!-- ================= install ================= -->
+<section class="sec" id="install" aria-labelledby="instT">
+  <h2 id="instT">Install Counter Desk.</h2>
+  <p class="lede" id="instLede">Try the scorecard first. Once you have moved a few figures, the install button unlocks.</p>
+
+  <div class="inst">
+    <div>
+      <h3 id="instH">Install is locked</h3>
+      <p class="state" id="instState">Change three figures in the scorecard, or load a sample company, to unlock it.</p>
+      <div id="instAct">
+        <a class="btn" href="#try">Go to the scorecard</a>
+      </div>
+      <p class="ver" id="ver">Checking the latest version…</p>
+      <p class="small" style="margin-top:14px"><a href="/app/">Open it in your browser</a> instead, with nothing to install. <span id="skipWrap"><button type="button" class="linkbtn" id="skipBtn">Skip the demo</button></span></p>
+    </div>
+    <div>
+      <h3>How it installs on your device</h3>
+      <div class="platform" id="p-ios">
+        <p class="small" style="margin-bottom:4px"><b style="color:var(--ink)">You are on an iPhone or iPad.</b> Apple doesn't allow a one-tap install, so it takes three taps in Safari:</p>
+        <ol><li>Press the install button. The app opens with these steps on screen.</li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> and open it from your Home Screen.</li></ol>
+      </div>
+      <div class="platform" id="p-android">
+        <p class="small" style="margin-bottom:4px"><b style="color:var(--ink)">You are on Android.</b></p>
+        <ol><li>Press the install button. The app opens with an Install button.</li><li>Tap <b>Install</b>, then confirm.</li><li>Open Counter Desk from your app drawer. It works offline.</li></ol>
+      </div>
+      <div class="platform" id="p-desk">
+        <p class="small" style="margin-bottom:4px"><b style="color:var(--ink)">You are on a computer.</b> Chrome, Edge and Brave can install it. Safari uses Add to Dock. Firefox can't install web apps, but it runs fine in a tab.</p>
+        <ol><li>Press the install button. The app opens with an Install button.</li><li>Click <b>Install</b>.</li><li>Open it from your Start menu, Dock or desktop.</li></ol>
+      </div>
+      <p class="small" style="margin-top:14px">It always installs the live, current version. Whenever you are online it fetches the newest copy as it opens. Offline, it uses the last one it saved. There is no app store and no download file to keep up to date.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= faq ================= -->
+<section class="sec" id="faq" aria-labelledby="faqT">
+  <h2 id="faqT">Questions people ask.</h2>
+  <div class="faq">
+    <details><summary>Is Counter Desk free?</summary><div><p>Yes. There is no charge and there are no ads. If you create an account, that is free too.</p></div></details>
+    <details><summary>Is it financial advice?</summary><div><p>No. It is a research tool. It does arithmetic on figures you enter and shows what they imply. It doesn't know your income, debts or goals, and it never tells you to buy or sell. Check every figure against the company's filings, and speak to an adviser licensed by the Capital Markets Authority before you invest.</p></div></details>
+    <details><summary>Where do the figures come from?</summary><div><p>From you. You enter them from company results, or you paste a broker's table, or you let an AI you choose read a screenshot. The app doesn't supply live market data, and anything an AI fills in is marked unchecked until you confirm it.</p></div></details>
+    <details><summary>Does it work without internet?</summary><div><p>Yes. After your first visit it opens offline and everything works. You need a connection only to sync an account, use an AI lookup or check for a newer version.</p></div></details>
+    <details><summary>Does it work on iPhone?</summary><div><p>Yes, in Safari. Apple doesn't allow a one-tap install button, so you add it from the Share menu. The install button here opens the app with the steps on screen.</p></div></details>
+    <details><summary>Do I need an account?</summary><div><p>No. An account only keeps a copy of your desk on our server so it follows you between devices. Without one, your desk lives in your browser and in any files you save, so keep your own backups.</p></div></details>
+    <details><summary>What if I forget my password?</summary><div><p>There is no email reset yet. Your desk on each device you used is untouched, and you can save it to a file from the app before creating a new account.</p></div></details>
+    <details><summary>How do I get updates?</summary><div><p>Automatically. Whenever you are online the app loads the newest published version, and a short "what's new" note tells you what changed.</p></div></details>
+    <details><summary>Who makes it?</summary><div><p>Job Karanja Maigwa, an independent developer in Kenya. Counter Desk is not affiliated with, endorsed by or sponsored by the Nairobi Securities Exchange, the Capital Markets Authority or any listed company.</p></div></details>
+    <details><summary>I found a mistake, or I have an idea.</summary><div><p>Please tell us through the <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">feedback form</a>. Don't include passwords or account numbers.</p></div></details>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <h2>Counter Desk</h2>
+      <p>A free research ledger for companies listed on the Nairobi Securities Exchange. Made in Kenya by Job Karanja Maigwa.</p>
+    </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/app/">Open in your browser</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#features">Features</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <ul>
+        <li><a href="/app/terms">Terms of use</a></li>
+        <li><a href="/app/privacy">Privacy notice</a></li>
+        <li><a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Send feedback</a></li>
+        <li><a href="mailto:jobkaranjamaigwa@gmail.com">jobkaranjamaigwa@gmail.com</a></li>
+      </ul>
+    </div>
+    <p class="legal">Counter Desk is a research tool, not financial advice. It is independent and is not affiliated with or endorsed by the Nairobi Securities Exchange or the Capital Markets Authority. Investments can fall in value, and you can lose money. © 2026 Job Karanja Maigwa.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function safe(fn,d){try{return fn()}catch(e){return d}}
+
+/* ---------- people who already have the app ---------- */
+var standalone=safe(function(){return (matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true},false);
+if(standalone){ location.replace('/app/'); return; }      // installed copies still open at the top of the site: send them straight in
+var hasDesk=safe(function(){return !!localStorage.getItem('counterdesk.v2')},false);
+if(hasDesk && !safe(function(){return sessionStorage.getItem('cd-wb')},null)){ $('welcome').classList.add('on'); }
+$('welcomeX').onclick=function(){ $('welcome').classList.remove('on'); safe(function(){sessionStorage.setItem('cd-wb','1')}); };
+
+/* ---------- theme ---------- */
+$('themeBtn').onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  var dark=cur?cur==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  var next=dark?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  safe(function(){localStorage.setItem('counterdesk.theme',next)});
+};
+
+/* ---------- counting: visits and two events, no cookies, off for Do Not Track ---------- */
+function trackOn(){
+  return /^https?:$/.test(location.protocol)&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    &&navigator.doNotTrack!=='1'&&window.doNotTrack!=='1'&&navigator.globalPrivacyControl!==true;
+}
+if(trackOn()){
+  var gs=document.createElement('script'); gs.async=true; gs.src='/gc/count.js'; gs.setAttribute('data-goatcounter','/gc/count'); document.head.appendChild(gs);
+}
+function track(name){ try{ if(trackOn()&&window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:'ev-'+name,title:name,event:true}); }catch(e){} }
+
+/* ---------- the scoring, same rules as the app ---------- */
+function n(v){var x=parseFloat(v);return isFinite(x)?x:null}
+function has(v){return v!==null&&v!==undefined&&v!==''&&isFinite(v)}
+function scale(v,p){
+  if(!has(v))return null; if(v<=p[0][0])return p[0][1]; if(v>=p[p.length-1][0])return p[p.length-1][1];
+  for(var i=0;i<p.length-1;i++){var a=p[i],b=p[i+1]; if(v>=a[0]&&v<=b[0])return a[1]+(v-a[0])/(b[0]-a[0])*(b[1]-a[1]);}
+  return null;
+}
+var S={
+  de:[[0,100],[.3,94],[.6,84],[1,68],[1.5,52],[2,40],[3,22],[5,4],[8,0]],
+  cur:[[.4,0],[.8,28],[1,45],[1.3,70],[1.8,93],[2.5,95],[4,78],[7,58]],
+  marg:[[-25,0],[-5,15],[0,28],[4,48],[8,64],[13,79],[20,91],[32,100]],
+  roe:[[-15,0],[-2,15],[0,25],[6,42],[12,64],[18,82],[25,94],[35,100]],
+  rg:[[-25,0],[-10,18],[-2,35],[0,44],[4,58],[9,73],[16,86],[28,97],[45,100]],
+  eg:[[-40,0],[-15,18],[-3,38],[0,47],[8,64],[18,80],[32,92],[55,100]],
+  pe:[[.5,52],[2,84],[4,94],[7,88],[10,77],[14,63],[19,47],[26,30],[38,13],[60,2]],
+  pb:[[.15,72],[.4,90],[.7,88],[1,79],[1.4,67],[2,52],[3,34],[5,15],[9,2]],
+  pay:[[0,32],[15,58],[30,79],[45,92],[60,88],[75,70],[90,46],[110,20],[160,2]]
+};
+var ERP=8, GROW=5, WHT=5;
+function avg(a){var x=a.filter(function(v){return v!==null&&isFinite(v)});return x.length?x.reduce(function(p,c){return p+c},0)/x.length:null}
+function blockBand(parts){
+  var sc=parts.map(function(x){return x.sc}), known=sc.filter(function(x){return x!==null&&isFinite(x)});
+  var N=sc.length; if(!N)return{pt:null,lo:0,hi:100,known:0,all:0};
+  var sum=known.reduce(function(a,b){return a+b},0), miss=N-known.length;
+  return{pt:known.length?sum/known.length:null,lo:sum/N,hi:(sum+100*miss)/N,known:known.length,all:N};
+}
+function band(s){
+  if(s===null)return'No data yet'; if(s>=75)return'Strong on these tests'; if(s>=61)return'Worth a closer look';
+  if(s>=46)return'Mixed picture'; if(s>=31)return'Stretched'; return'Weak on these tests';
+}
+function compute(i){
+  var price=n(i.price),eps=n(i.eps),bvps=n(i.bvps),dps=n(i.dps),rf=n(i.rf);
+  var r={};
+  r.pe=(has(price)&&has(eps))?(eps>0?price/eps:-1):null;
+  r.pb=(has(price)&&has(bvps)&&bvps>0)?price/bvps:null;
+  r.yld=(has(dps)&&has(price)&&price>0)?dps/price*100:null;
+  r.roe=(has(eps)&&has(bvps)&&bvps>0)?eps/bvps*100:null;
+  r.pay=(has(dps)&&has(eps)&&eps>0)?dps/eps*100:null;
+  var health=[
+    {sc:scale(n(i.de),S.de)},{sc:scale(n(i.cr),S.cur)},{sc:scale(n(i.marg),S.marg)},
+    {sc:scale(r.roe,S.roe)},{sc:scale(n(i.rg),S.rg)},{sc:scale(n(i.eg),S.eg)}
+  ];
+  /* valuation */
+  var coe=(has(rf)?rf:8.99)+ERP, jpb=null;
+  if(has(r.roe)&&coe>GROW) jpb=Math.max(0.05,(r.roe-GROW)/(coe-GROW));
+  var pbScore=null,ratio=null,pbNote='';
+  if(has(r.pb)&&has(jpb)&&r.pb>0){
+    ratio=jpb/r.pb;
+    pbScore=scale(ratio,[[0.3,2],[0.5,14],[0.75,38],[0.9,50],[1,62],[1.25,78],[1.6,90],[2.5,97],[4,99]]);
+    pbNote=ratio>=1.25?'cheap for these returns':ratio<=0.8?'dear for these returns':'about right for these returns';
+  } else if(has(r.pb)){ pbScore=scale(r.pb,S.pb); pbNote='no return on equity yet'; }
+  var peScore=null;
+  if(r.pe===-1)peScore=0; else if(has(r.pe))peScore=scale(r.pe,S.pe);
+  /* expected return against the T-bill */
+  var E=null;
+  if(r.pe!==-1){
+    var raw=has(r.yld)?r.yld*(1-WHT/100):null, ny=raw;
+    if(ny!==null&&has(r.pay)&&r.pay>100) ny=ny*100/r.pay;
+    var g=(has(r.roe)&&has(r.pay))?r.roe*(1-Math.min(100,Math.max(0,r.pay))/100):null;
+    if(!(ny===null&&g===null)) E={er:(ny||0)+(g||0),ny:ny,g:g};
+  }
+  var retScore=null;
+  if(E&&has(rf)&&rf>0) retScore=scale(E.er/rf,[[0,3],[0.4,16],[0.7,32],[0.9,44],[1,54],[1.25,70],[1.6,84],[2.2,94],[3.5,99]]);
+  var value=[{sc:pbScore},{sc:peScore},{sc:retScore},{sc:scale(r.pay,S.pay)}];
+  var hb=blockBand(health), vb=blockBand(value);
+  /* sector standing (20%) and known facts (10%) are not part of this demo: they are unknown, so the range allows for anything */
+  var tot=0,ws=0;
+  if(hb.pt!==null){tot+=hb.pt*.4;ws+=.4}
+  if(vb.pt!==null){tot+=vb.pt*.3;ws+=.3}
+  var score=ws>0?tot/ws:null;
+  var lo=hb.lo*.4+vb.lo*.3, hi=hb.hi*.4+vb.hi*.3+100*.2+100*.1;
+  return{r:r,hb:hb,vb:vb,score:score,lo:lo,hi:hi,jpb:jpb,ratio:ratio,pbNote:pbNote,E:E,rf:has(rf)?rf:null,coe:coe};
+}
+
+/* ---------- state, presets ---------- */
+var KEYS=['price','rf','eps','bvps','dps','de','cr','marg','rg','eg'];
+var PRESETS={
+  steady:{price:30,rf:8.99,eps:4.5,bvps:28,dps:2.6,de:.4,cr:2,marg:10,rg:6,eg:7},
+  trap:{price:6,rf:8.99,eps:1.2,bvps:14,dps:.9,de:2.4,cr:.9,marg:2,rg:-6,eg:-22},
+  growth:{price:140,rf:8.99,eps:5,bvps:22,dps:.5,de:.8,cr:1.5,marg:18,rg:22,eg:30}
+};
+var st={}; KEYS.forEach(function(k){st[k]=PRESETS.steady[k]});
+var current='steady';
+
+function fmt(v,d){return (v===null||!isFinite(v))?'n/a':v.toFixed(d===undefined?1:d)}
+function kes(p){return p===null||!isFinite(p)?'n/a':(Math.abs(p-Math.round(p))<0.005?String(Math.round(p)):p.toFixed(p<10?2:1))}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+/* ---------- unlock ---------- */
+var UK='cd-site-unlocked', touches=0, unlocked=safe(function(){return localStorage.getItem(UK)==='1'},false), counted=false;
+function touch(w){
+  if(unlocked)return;
+  touches+=w; if(!counted){counted=true;track('site-demo-used');}
+  if(touches>=3) unlock(); else drawProg();
+}
+function drawProg(){
+  var dots=$('prog').querySelectorAll('i');
+  [].forEach.call(dots,function(d,ix){d.className=ix<Math.min(touches,3)?'on':''});
+  var left=Math.max(0,3-touches);
+  $('progTx').textContent=unlocked?'Install is unlocked.':(left===3?'Change three figures to unlock the install button.':'Change '+left+' more '+(left===1?'figure':'figures')+' to unlock the install button.');
+}
+function unlock(fromSkip){
+  if(unlocked&&!fromSkip)return;
+  unlocked=true; safe(function(){localStorage.setItem(UK,'1')});
+  touches=3; drawProg(); $('unlock').classList.add('on'); $('prog').style.display='none';
+  drawInstall();
+  if(!fromSkip){ toast('Install unlocked'); track('site-install-unlocked'); }
+}
+var tt; function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
+
+/* ---------- drawing the reading ---------- */
+var firstPaint=true;
+function reading(c,price){
+  if(c.score===null) return 'Enter a price and some figures to see a reading.';
+  var p=[];
+  if(has(c.r.pb)&&has(c.jpb)) p.push('At KES '+kes(price)+' you pay '+fmt(c.r.pb,2)+' times book. A '+fmt(c.r.roe,1)+'% return on equity justifies about '+fmt(c.jpb,2)+' times, so it looks '+c.pbNote+'.');
+  else if(c.r.pe===-1) p.push('It lost money this year, so there is no earnings multiple to speak of.');
+  if(c.E&&c.rf){ var d=c.E.er-c.rf; p.push('Expected return is about '+fmt(c.E.er,1)+'% a year, which '+(d>=0?'beats':'loses to')+' a '+fmt(c.rf,2)+'% T-bill by '+fmt(Math.abs(d),1)+' points.'); }
+  return p.join(' ');
+}
+function drawHero(){
+  var c=compute(st), price=n(st.price);
+  $('hPriceOut').textContent='KES '+kes(price);
+  var s=c.score===null?null:Math.round(c.score);
+  var sc=$('hScore');
+  if(firstPaint&&s!==null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var t0=null; sc.textContent='0';
+    (function step(ts){ if(t0===null)t0=ts; var k=Math.min(1,(ts-t0)/900); sc.textContent=String(Math.round(s*(1-Math.pow(1-k,3)))); if(k<1)requestAnimationFrame(step); else sc.textContent=String(s); })(performance.now());
+  } else sc.textContent=s===null?'n/a':String(s);
+  $('hBand').innerHTML=band(c.score)+'<small>Range '+Math.round(c.lo)+' to '+Math.round(c.hi)+' once sector and facts are in</small>';
+  $('hRead').textContent=reading(c,price);
+}
+function drawBench(){
+  var c=compute(st), price=n(st.price), s=c.score===null?null:Math.round(c.score);
+  $('wScore').textContent=s===null?'n/a':String(s);
+  $('wBand').textContent=band(c.score);
+  $('mPin').style.left=(s===null?0:clamp(c.score,0,100))+'%';
+  $('mSpan').style.left=clamp(c.lo,0,100)+'%'; $('mSpan').style.width=Math.max(0,clamp(c.hi,0,100)-clamp(c.lo,0,100))+'%';
+  $('wRangeTx').textContent='The shaded band shows where the full score could land, from '+Math.round(c.lo)+' to '+Math.round(c.hi)+', once sector standing and known facts are added.';
+  $('wRead').textContent=reading(c,price);
+  function row(label,w,v,known,all,na){
+    if(na) return '<div class="rw na"><div><b>'+label+'</b><span class="w">'+w+'</span></div><div class="v">n/a</div><div class="bar"></div></div>';
+    return '<div class="rw"><div><b>'+label+'</b><span class="w">'+w+' of the score, '+known+' of '+all+' measures filled</span></div><div class="v">'+(v===null?'n/a':Math.round(v))+'</div><div class="bar"><i style="width:'+(v===null?0:clamp(v,0,100))+'%"></i></div></div>';
+  }
+  $('rows').innerHTML=row('Financial health','40%',c.hb.pt,c.hb.known,c.hb.all)+row('Valuation','30%',c.vb.pt,c.vb.known,c.vb.all)+
+    row('Sector standing','20% of the score. Needs the full board in the app',null,0,0,true)+row('Known facts','10% of the score. Ticked off in the app',null,0,0,true);
+  var r=c.r;
+  $('ratios').innerHTML=
+    '<div><dt>Price to earnings</dt><dd>'+(r.pe===-1?'loss':has(r.pe)?fmt(r.pe,1)+'×':'n/a')+'</dd></div>'+
+    '<div><dt>Price to book</dt><dd>'+(has(r.pb)?fmt(r.pb,2)+'×':'n/a')+'</dd></div>'+
+    '<div><dt>Justified book</dt><dd>'+(has(c.jpb)?fmt(c.jpb,2)+'×':'n/a')+'</dd></div>'+
+    '<div><dt>Return on equity</dt><dd>'+(has(r.roe)?fmt(r.roe,1)+'%':'n/a')+'</dd></div>'+
+    '<div><dt>Dividend yield</dt><dd>'+(has(r.yld)?fmt(r.yld,1)+'%':'n/a')+'</dd></div>'+
+    '<div><dt>Payout</dt><dd>'+(has(r.pay)?fmt(r.pay,0)+'%':'n/a')+'</dd></div>'+
+    '<div><dt>Expected return</dt><dd>'+(c.E?fmt(c.E.er,1)+'%':'n/a')+'</dd></div>'+
+    '<div><dt>364-day T-bill</dt><dd>'+(c.rf!==null?fmt(c.rf,2)+'%':'n/a')+'</dd></div>';
+}
+function writeInputs(except){
+  KEYS.forEach(function(k){var el=$('f-'+k); if(el&&el!==except)el.value=st[k]});
+  var hp=$('hPrice'), p=n(st.price);
+  if(has(p)){ hp.min=Math.max(0.5,Math.round(PRESETS[current].price*.3*2)/2); hp.max=Math.round(PRESETS[current].price*2.5); hp.value=clamp(p,hp.min,hp.max); }
+}
+function redraw(except){ writeInputs(except); drawHero(); drawBench(); firstPaint=false; }
+
+/* ---------- wiring the demo ---------- */
+[].forEach.call(document.querySelectorAll('#bench input'),function(el){
+  el.addEventListener('input',function(){ st[el.getAttribute('data-k')]=el.value; clearActive(); drawHero(); drawBench(); });
+  el.addEventListener('change',function(){ touch(1); });
+});
+function clearActive(){ [].forEach.call(document.querySelectorAll('[data-preset]'),function(b){b.setAttribute('aria-pressed','false')}); }
+[].forEach.call(document.querySelectorAll('[data-preset]'),function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-preset'); current=k; KEYS.forEach(function(x){st[x]=PRESETS[k][x]});
+    clearActive(); b.setAttribute('aria-pressed','true'); redraw(); touch(2);
+  });
+});
+var hp=$('hPrice');
+hp.addEventListener('input',function(){ st.price=hp.value; clearActive(); $('f-price').value=st.price; drawHero(); drawBench(); });
+hp.addEventListener('change',function(){ touch(1); });
+
+/* ---------- features filter ---------- */
+[].forEach.call(document.querySelectorAll('[data-f]'),function(b){
+  b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    [].forEach.call(document.querySelectorAll('[data-f]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    [].forEach.call(document.querySelectorAll('#featList .item'),function(it){ it.hidden=!(f==='all'||it.getAttribute('data-c')===f); });
+  });
+});
+
+/* ---------- install ---------- */
+var ua=navigator.userAgent||'';
+var iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var android=/Android/.test(ua);
+var plat=iOS?'p-ios':android?'p-android':'p-desk';
+$(plat).classList.add('show');
+function drawInstall(){
+  var nav=$('navInstall');
+  if(unlocked){
+    $('instLede').textContent='Install it now. It takes under a minute and needs no app store.';
+    $('instH').textContent='Install is unlocked';
+    $('instState').textContent=iOS?'It opens in Safari with the three steps on screen.':'It opens the live app with a single Install button.';
+    $('instAct').innerHTML='<a class="btn" id="goInstall" href="/app/?install=1">'+(iOS?'Show me how to add it':'Install Counter Desk')+'</a>';
+    $('goInstall').addEventListener('click',function(){track('site-install-click')});
+    $('skipWrap').style.display='none';
+    nav.setAttribute('href','#install'); nav.classList.remove('ghost'); var lk=nav.querySelector('.lk'); if(lk)lk.style.display='none';
+  } else {
+    $('skipWrap').style.display='';
+  }
+}
+$('skipBtn').addEventListener('click',function(){ unlock(true); track('site-demo-skipped'); toast('Install unlocked'); });
+if(unlocked){ $('unlock').classList.add('on'); $('prog').style.display='none'; }
+
+/* the version the install will fetch, read live from the app itself */
+(function(){
+  var v=$('ver');
+  if(!navigator.onLine){ v.textContent='You are offline. The install will use the last saved copy.'; return; }
+  fetch('/app/',{cache:'no-store'}).then(function(r){ if(!r.ok)throw 0; return r.text(); }).then(function(h){
+    var m=/name="app-version" content="([^"]+)"/.exec(h); if(!m)throw 0;
+    v.innerHTML='Latest published version: <b>'+m[1].replace(/[<>&"]/g,'')+'</b>. Checked just now, straight from the live app.';
+  }).catch(function(){ v.textContent='Could not check the latest version just now. The install still fetches the live copy.'; });
+})();
+
+/* ---------- contents rail follows the page ---------- */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.rail a')), map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var ids=Object.keys(map), els=ids.map(function(i){return document.getElementById(i)}).filter(Boolean);
+  function mark(id){ links.forEach(function(a){ if(a===map[id])a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); var a=map[id]; if(a&&a.scrollIntoView&&getComputedStyle(a.parentNode.parentNode).overflowX==='auto'){ a.parentNode.parentNode.scrollTo({left:a.offsetLeft-24,behavior:'smooth'}); } }
+  if(!('IntersectionObserver' in window)){ mark('top'); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  els.forEach(function(e){io.observe(e)}); mark('top');
+})();
+
+/* ---------- go ---------- */
+redraw(); drawProg(); drawInstall();
+if(unlocked) drawInstall();
+})();
+</script>
+</body>
+</html>
