@@ -1,6 +1,6 @@
 
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="app-version" content="1.5.0">
+<meta name="app-version" content="1.6.0">
 <meta name="color-scheme" content="dark light">
 <script>try{if(localStorage.getItem("counterdesk.theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -140,7 +140,101 @@ section:not(.closed){margin-bottom:34px}
 label.f{display:block;margin-bottom:10px}
 label.f > span{display:block;font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:4px;letter-spacing:.01em}
 label.f > span em{font-style:normal;color:var(--ink-3);font-weight:400}
-input[type=text],input[type=number],input[type=password],select,textarea{
+
+/* units shown beside the box, so a figure is never typed in the wrong unit */
+label.f.u{position:relative}
+label.f.u::after{content:attr(data-unit);position:absolute;right:1px;bottom:1px;height:32px;display:flex;align-items:center;padding:0 9px;border-left:1px solid var(--rule);border-radius:0 var(--r) var(--r) 0;background:var(--paper-2);color:var(--ink-3);font:600 11px/1 var(--f-body);white-space:nowrap;pointer-events:none}
+label.f.u-m::after,label.f.u-b::after{color:var(--ochre-lite)}
+label.f.u-m>input{padding-right:98px}label.f.u-b>input{padding-right:96px}label.f.u-s>input{padding-right:86px}label.f.u-n>input{padding-right:62px}label.f.u-p>input{padding-right:34px}
+.unitnote{margin:8px 0 12px;padding:9px 12px;border:1px solid var(--ochre);border-left-width:4px;border-radius:var(--r);background:rgba(224,168,63,.08);font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.unitnote b{color:var(--ink)}
+
+.conv{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--chalk)}
+.conv .convh{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;margin-bottom:9px}
+.conv .convh b{font-size:13px;color:var(--ink)}.conv .convh span{font-size:12px;color:var(--ink-3)}
+.convrow{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:0 12px}
+@media (max-width:640px){.convrow{grid-template-columns:1fr}}
+.convout{min-height:40px;margin:2px 0 10px;padding:9px 12px;border-left:3px solid var(--bottle);background:var(--paper-2);border-radius:0 var(--r) var(--r) 0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.convout b.big{font-family:var(--f-mono);font-size:17px;color:var(--ink)}
+.convout.warn{border-left-color:var(--ochre)}.convout.bad{border-left-color:var(--brick)}
+.convout .w{display:block;margin-top:4px;color:var(--ochre-lite);font-size:12.5px}
+@keyframes cvflash{0%{box-shadow:0 0 0 3px var(--bottle)}100%{box-shadow:0 0 0 3px transparent}}
+.fin.cvflash{animation:cvflash 1.3s ease-out}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media (max-width:640px){.pgrid{grid-template-columns:1fr}}
+textarea.aival{border-color:var(--ochre) !important;background:rgba(224,168,63,.10) !important}
+.pnews{list-style:none;margin:-4px 0 12px;padding:0}
+.pnews li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.pnews .d{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);flex:none;min-width:74px}
+.pnews a{color:var(--bottle-lite)}
+.pmeta{font-size:12px;color:var(--ink-3);line-height:1.55}
+.pmeta a{color:var(--bottle-lite)}
+#yrTbl .yin{width:96px;padding:5px 7px;text-align:right;font-family:var(--f-mono);font-size:12.5px}
+#yrTbl .yin.yy{width:64px;text-align:center}
+#yrTbl td.calc{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+#yrTbl th small{display:block;font-size:9px;letter-spacing:.04em;color:var(--ink-3);text-transform:none;font-weight:400}
+.yrstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.yrstats div{padding:8px 10px;border:1px solid var(--rule);border-radius:var(--r);background:var(--chalk)}
+.yrstats b{display:block;font-family:var(--f-mono);font-size:16px;color:var(--ink)}
+.yrstats span{font-size:11px;color:var(--ink-3)}
+.yrbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.yb .t{font-size:11px;color:var(--ink-3);margin-bottom:3px}
+.yb .bs{display:flex;align-items:flex-end;gap:4px;height:46px;border-bottom:1px solid var(--rule)}
+.yb .bs i{flex:1;background:var(--bottle);border-radius:2px 2px 0 0;min-height:2px}
+.yb .bs i.neg{background:var(--brick)}.yb .bs i.nil{background:var(--rule)}
+.yb .c{font-size:10px;color:var(--ink-3);display:flex;justify-content:space-between;margin-top:2px;font-family:var(--f-mono)}
+.yrflags{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;line-height:1.5}
+.yrflags li{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--rule);color:var(--ink-2)}
+.yrflags .pill{flex:none;align-self:flex-start;margin-top:2px}
+input.tin[type=date],input.dtin[type=date]{color-scheme:dark}:root[data-theme="light"] input.tin[type=date],:root[data-theme="light"] input.dtin[type=date]{color-scheme:light}
+.chkg{margin:16px 0 2px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.chkrow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--rule);align-items:flex-start}
+.chkrow>input{margin-top:3px;flex:none;width:16px;height:16px}
+.chkrow .b{flex:1;min-width:0;font-size:13px;line-height:1.45;color:var(--ink)}
+.chkrow .w{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.chkrow .l{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chkrow .l a,.chkrow .l button{font-size:11.5px;text-decoration:none;border:1px solid var(--rule);background:var(--chalk);color:var(--bottle-lite);padding:3px 8px;border-radius:var(--r);cursor:pointer;font-family:inherit}
+.chkrow .dt{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3);flex:none;padding-top:3px}
+.chkrow.done .b>b{text-decoration:line-through;color:var(--ink-3);font-weight:400}
+.divst{font-family:var(--f-mono);font-size:10px;padding:2px 6px;border-radius:2px}
+.divst.g{background:rgba(63,185,138,.16);color:var(--bottle)}.divst.y{background:rgba(224,168,63,.18);color:var(--ochre)}.divst.r{background:rgba(232,112,94,.18);color:var(--brick)}.divst.n{background:var(--paper-2);color:var(--ink-3)}
+#divTbl td.dts{white-space:normal;text-align:left;font-size:11.5px;color:var(--ink-2);min-width:140px}
+.aclist{list-style:none;margin:10px 0 0;padding:0}
+.aclist li{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.aclist li .x{margin-left:auto}
+.macro3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+@media (max-width:640px){.macro3{grid-template-columns:1fr 1fr}}
+.srcrow{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-2)}
+.srcrow .x{margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.thread{display:grid;grid-template-columns:1fr auto auto auto;gap:4px 14px;font-size:12.5px;margin:6px 0 4px;align-items:baseline}
+.thread .h{font-size:10px;color:var(--ink-3);font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.thread .v{font-family:var(--f-mono);text-align:right}
+.thread .up{color:var(--bottle-lite)}.thread .dn{color:var(--brick)}
+.thlist{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--ink-2)}
+.thlist li{padding:4px 0;border-top:1px solid var(--rule)}
+#onepage{display:none}
+@media print{
+ body.opp > *:not(#onepage){display:none!important}
+ body.opp #onepage{display:block!important;color:#111;background:#fff;font:12px/1.45 Arial,Helvetica,sans-serif;padding:0}
+ #onepage h1,#onepage h2{font-family:Arial,Helvetica,sans-serif;color:#111;text-transform:none;letter-spacing:0;font-weight:700}
+ #onepage h1{font-size:20px;margin:0 0 2px}#onepage h2{font-size:13px;margin:14px 0 4px;border-bottom:1px solid #999;padding-bottom:2px}
+ #onepage .sub{color:#444;margin:0 0 8px}
+ #onepage table{border-collapse:collapse;width:100%;font-size:11px}#onepage th,#onepage td{border:1px solid #bbb;padding:3px 6px;text-align:right;white-space:normal;background:#fff;color:#111}
+ #onepage th:first-child,#onepage td:first-child{text-align:left}
+ #onepage .big{font-size:26px;font-weight:700}
+ #onepage .warn{border:1px solid #333;padding:6px 8px;margin:8px 0;font-weight:700}
+ #onepage .two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+ #onepage p{margin:3px 0}#onepage .foot{margin-top:14px;font-size:10px;color:#444;border-top:1px solid #999;padding-top:5px}
+ #onepage ul{margin:3px 0;padding-left:16px}
+}
+#cmpTbl td.best{background:rgba(63,185,138,.14);color:var(--bottle-lite);font-weight:700}
+#cmpTbl td:first-child,#cmpTbl th:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+#cmpTbl th:first-child{background:#050b09}
+#cmpTbl th.me{color:var(--ochre-lite)}
+#cmpTbl th small{display:block;font-size:9px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink-3);max-width:130px;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:560px){label.f.u-m,label.f.u-b{grid-column:1/-1}}
+input[type=text],input[type=number],input[type=password],input.tin[type=date],input.dtin[type=date],select,textarea{
   width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--r);
   background:var(--chalk);color:var(--ink);font-family:var(--f-mono);font-size:13.5px;
 }
@@ -610,7 +704,7 @@ select,input[type=number],input[type=text]{color-scheme:dark;border-radius:6px}
 .rtnote{margin:8px 0 12px;font-size:12.5px;line-height:1.55;color:var(--ink-3);border-left:3px solid var(--ochre-lite,#d9a441);padding:2px 0 2px 10px}.rtnote b{color:var(--ink-2)}
 .disc2 a{color:var(--bottle-lite)}@media print{#rtStrip{display:none!important}}
 </style>
-<div id="rtStrip" role="note"><b>Research tool, not financial advice.</b> Not connected to the Nairobi Securities Exchange. &nbsp;<a href="terms.html" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a></div>
+<div id="rtStrip" role="note"><b>Research tool, not financial advice.</b> Not connected to the Nairobi Securities Exchange. &nbsp;<a href="terms" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a></div>
 <div class="viewbar">
   <div class="viewbar-in">
     <div class="vswitch" role="tablist" aria-label="View">
@@ -831,6 +925,7 @@ select,input[type=number],input[type=text]{color-scheme:dark;border-radius:6px}
           <span style="font-size:12px;color:var(--ink-3)" id="aiFillStat">Link an account in section 10 first</span>
         </div>
         <div id="aiFillOut" class="hide" style="margin-top:11px;padding:11px;background:var(--chalk);border:1px solid var(--rule);border-radius:var(--r);font-size:12.5px;line-height:1.55"></div>
+        <p class="cp" style="margin:11px 0 0">That is the numbers. For the people and the news, use the <a href="#c-prof" style="color:var(--bottle-lite)" onclick="openSection('s-evidence',true);setTimeout(function(){var e=document.getElementById('c-prof');if(e)e.scrollIntoView({behavior:'smooth'})},300);return false">company profile in section 05</a>: CEO, directors, major shareholders and the latest announcements.</p>
       </div>
 
       <!-- SHORTCUT -->
@@ -863,13 +958,13 @@ EQTY      16.30  4.25  65.00"></textarea>
         <div class="grid g4">
           <label class="f"><span>P/E <em>as published</em></span><input class="fin" data-k="o_pe" type="number" step="any"></label>
           <label class="f"><span>P/B <em>as published</em></span><input class="fin" data-k="o_pb" type="number" step="any"></label>
-          <label class="f"><span>Dividend yield <em>%</em></span><input class="fin" data-k="o_yld" type="number" step="any"></label>
-          <label class="f"><span>Market cap <em>KES bn</em></span><input class="fin" data-k="o_mcap" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Dividend yield <em>%</em></span><input class="fin" data-k="o_yld" type="number" step="any"></label>
+          <label class="f u u-b" data-unit="KES billions"><span>Market cap <em>KES bn</em></span><input class="fin" data-k="o_mcap" type="number" step="any"></label>
         </div>
         <div class="grid g3">
-          <label class="f"><span>Return on equity <em>%</em></span><input class="fin" data-k="o_roe" type="number" step="any"></label>
-          <label class="f"><span>Debt to equity <em>×</em></span><input class="fin" data-k="o_de" type="number" step="any"></label>
-          <label class="f"><span>Net margin <em>%</em></span><input class="fin" data-k="o_marg" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Return on equity <em>%</em></span><input class="fin" data-k="o_roe" type="number" step="any"></label>
+          <label class="f u u-n" data-unit="times"><span>Debt to equity <em>×</em></span><input class="fin" data-k="o_de" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Net margin <em>%</em></span><input class="fin" data-k="o_marg" type="number" step="any"></label>
         </div>
         <div class="pastebar" data-ocr="p-short">
           <textarea rows="2" id="p-short" placeholder="Or paste the counter page and let it find them — &#39;P/E 8.4  P/B 1.2  Yield 5.1%&#39;"></textarea>
@@ -896,8 +991,8 @@ EQTY      16.30  4.25  65.00"></textarea>
         </div>
         <div class="ocrbar hide" id="ocr-p-market"></div>
         <div class="grid g4">
-          <label class="f"><span>Share price <em>KES</em></span><input class="fin" data-k="price" type="number" step="any"></label>
-          <label class="f"><span>Shares issued <em>millions</em></span><input class="fin" data-k="shares" type="number" step="any" placeholder="40,070"></label>
+          <label class="f u u-s" data-unit="KES / share"><span>Share price <em>KES</em></span><input class="fin" data-k="price" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="million shares"><span>Shares issued <em>millions</em></span><input class="fin" data-k="shares" type="number" step="any" placeholder="40,070"></label>
           <div id="sharesNote" style="grid-column:1/-1;font-size:12px;line-height:1.5;margin:-4px 0 4px"><span style="color:var(--ink-3)">Using a built-in count of <b style="color:var(--ink-2)">40,070m</b>, published 15 Jul 2026. Type your own to override it.</span></div>
           <label class="f"><span>Price as at <em>date</em></span><input class="fin" data-k="asOf" type="text" placeholder="2026-07-14"></label>
           <label class="f"><span>Results period</span><input class="fin" data-k="period" type="text" placeholder="FY2025"></label>
@@ -928,9 +1023,9 @@ EQTY      16.30  4.25  65.00"></textarea>
         <p class="cp" id="hint-liq">The question nobody asks until it matters. Buying is easy — every counter has a seller. Selling needs someone on the other side, and on the NSE plenty of counters go days without one. A price set by two traded shares is an anecdote, not a market.</p>
         <div class="lnks" id="lnk-liq"></div>
         <div class="grid g3">
-          <label class="f"><span>Shares traded <em>latest day</em></span><input class="fin" data-k="vol" type="number" step="any"></label>
-          <label class="f"><span>52-week high <em>KES</em></span><input class="fin" data-k="hi52" type="number" step="any"></label>
-          <label class="f"><span>52-week low <em>KES</em></span><input class="fin" data-k="lo52" type="number" step="any"></label>
+          <label class="f u u-n" data-unit="shares"><span>Shares traded <em>latest day</em></span><input class="fin" data-k="vol" type="number" step="any"></label>
+          <label class="f u u-s" data-unit="KES / share"><span>52-week high <em>KES</em></span><input class="fin" data-k="hi52" type="number" step="any"></label>
+          <label class="f u u-s" data-unit="KES / share"><span>52-week low <em>KES</em></span><input class="fin" data-k="lo52" type="number" step="any"></label>
         </div>
         <div class="grid g2">
           <label class="f"><span>If you put in <em>KES</em></span><input id="posSize" type="number" step="any" placeholder="100000" oninput="setPos()"></label>
@@ -977,19 +1072,38 @@ EQTY      16.30  4.25  65.00"></textarea>
         </div>
         <div class="ocrbar hide" id="ocr-p-pershare"></div>
         <div class="grid g4">
-          <label class="f"><span>EPS <em>KES</em></span><input class="fin" data-k="eps" type="number" step="any"></label>
-          <label class="f"><span>Book value / share <em>KES</em></span><input class="fin" data-k="bvps" type="number" step="any"></label>
-          <label class="f"><span>Dividend / share <em>KES, yr</em></span><input class="fin" data-k="dps" type="number" step="any"></label>
-          <label class="f"><span>EPS last year <em>KES</em></span><input class="fin" data-k="epsPrev" type="number" step="any"></label>
+          <label class="f u u-s" data-unit="KES / share"><span>EPS <em>KES</em></span><input class="fin" data-k="eps" type="number" step="any"></label>
+          <label class="f u u-s" data-unit="KES / share"><span>Book value / share <em>KES</em></span><input class="fin" data-k="bvps" type="number" step="any"></label>
+          <label class="f u u-s" data-unit="KES / share"><span>Dividend / share <em>KES, yr</em></span><input class="fin" data-k="dps" type="number" step="any"></label>
+          <label class="f u u-s" data-unit="KES / share"><span>EPS last year <em>KES</em></span><input class="fin" data-k="epsPrev" type="number" step="any"></label>
         </div>
         <div class="btnrow" id="bvpsRow" style="margin-top:2px"></div>
       </div>
 
       <!-- C: accounts -->
       <div class="card foldable folded" id="c-accounts">
-        <div class="chead" role="button" tabindex="0" aria-expanded="false"><h3 class="ch">Accounts <em class="unit">all in KES millions</em></h3><span class="fillpill " id="fp-accounts">0/8</span></div>
+        <div class="chead" role="button" tabindex="0" aria-expanded="false"><h3 class="ch">Accounts <em class="unit">all in KES millions, not thousands</em></h3><span class="fillpill " id="fp-accounts">0/8</span></div>
         <div class="flds" id="ff-accounts"><span class="fchip ">○ revenue</span><span class="fchip ">○ revenue last yr</span><span class="fchip ">○ profit after tax</span><span class="fchip ">○ total equity</span><span class="fchip ">○ debt</span><span class="fchip ">○ current assets</span><span class="fchip ">○ current liabilities</span><span class="fchip ">○ total assets</span></div>
         <p class="cp" id="hint-accounts">Half-year statements often skip the balance sheet. If yours does, the annual report has it, and the notes are where borrowings are itemised rather than summarised.</p>
+        <p class="unitnote" id="unitnote"><b>Every money box below takes KES millions</b>, and the unit is printed beside each box. Annual reports often print <b>KES '000</b> (thousands), and some print billions. <b>Thousands:</b> divide by 1,000, so 38,600,000 in '000 is <b>38,600</b> here. <b>Billions:</b> multiply by 1,000, so KES 38.6 billion is <b>38,600</b> here. Per-share figures stay in plain shillings.</p>
+
+        <div class="conv" id="conv">
+          <div class="convh"><b>Unit converter</b><span>Type the figure the way the report prints it. It is converted and put in the box you pick.</span></div>
+          <div class="convrow">
+            <label class="f"><span>Figure as printed <em>38,600,000 or 38.6bn</em></span><input type="text" id="cvIn" inputmode="decimal" autocomplete="off" placeholder="38,600,000" oninput="convDraw()" onkeydown="if(event.key==='Enter'){event.preventDefault();convApply();}"></label>
+            <label class="f"><span>The report prints it in</span>
+              <select id="cvUnit" onchange="convDraw()">
+                <option value="k">thousands (KES '000)</option>
+                <option value="m">millions</option>
+                <option value="b">billions</option>
+                <option value="o">plain shillings</option>
+              </select></label>
+            <label class="f"><span>Put it in</span><select id="cvTo" onchange="convDraw()"></select></label>
+          </div>
+          <div class="convout" id="cvOut" aria-live="polite">Type a figure to see it converted.</div>
+          <div class="btnrow"><button class="go" id="cvGo" onclick="convApply()">Put it in the box</button><button class="ghost" onclick="convClear()">Clear</button>
+            <span style="font-size:12px;color:var(--ink-3)">Add bn, m or k to the figure and that wins over the menu. Brackets mean negative.</span></div>
+        </div>
         <div class="lnks" id="lnk-accounts"><a href="https://www.google.com/search?q=%22Safaricom%22+annual+report+filetype:pdf" target="_blank" rel="noopener">Safaricom annual report ↗</a><a href="https://africanfinancials.com/?s=Safaricom" target="_blank" rel="noopener">Safaricom on African Financials ↗</a><a href="https://www.nse.co.ke/annual-reports/" target="_blank" rel="noopener">NSE annual reports ↗</a></div>
         <div class="pastebar" data-ocr="p-accounts">
           <textarea rows="2" id="p-accounts" placeholder="Paste the income statement or balance sheet here."></textarea>
@@ -1000,16 +1114,16 @@ EQTY      16.30  4.25  65.00"></textarea>
         </div>
         <div class="ocrbar hide" id="ocr-p-accounts"></div>
         <div class="grid g4">
-          <label class="f"><span id="lblRev">Revenue</span><input class="fin" data-k="rev" type="number" step="any"></label>
-          <label class="f"><span id="lblRevP">Revenue last year</span><input class="fin" data-k="revPrev" type="number" step="any"></label>
-          <label class="f"><span>Profit after tax</span><input class="fin" data-k="ni" type="number" step="any"></label>
-          <label class="f"><span>Total equity</span><input class="fin" data-k="eq" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span id="lblRev">Revenue</span><input class="fin" data-k="rev" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span id="lblRevP">Revenue last year</span><input class="fin" data-k="revPrev" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span>Profit after tax</span><input class="fin" data-k="ni" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span>Total equity</span><input class="fin" data-k="eq" type="number" step="any"></label>
         </div>
         <div class="grid g4" id="nonFinBlock">
-          <label class="f"><span>Total debt <em>borrowings</em></span><input class="fin" data-k="debt" type="number" step="any"></label>
-          <label class="f"><span>Current assets</span><input class="fin" data-k="ca" type="number" step="any"></label>
-          <label class="f"><span>Current liabilities</span><input class="fin" data-k="cl" type="number" step="any"></label>
-          <label class="f"><span>Total assets</span><input class="fin" data-k="ta" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span>Total debt <em>borrowings</em></span><input class="fin" data-k="debt" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span>Current assets</span><input class="fin" data-k="ca" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span>Current liabilities</span><input class="fin" data-k="cl" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span>Total assets</span><input class="fin" data-k="ta" type="number" step="any"></label>
         </div>
       </div>
 
@@ -1029,10 +1143,10 @@ EQTY      16.30  4.25  65.00"></textarea>
         </div>
         <div class="ocrbar hide" id="ocr-p-bank"></div>
         <div class="grid g4">
-          <label class="f"><span>Non-performing loans <em>% of gross</em></span><input class="fin" data-k="npl" type="number" step="any"></label>
-          <label class="f"><span>Capital adequacy <em>% total</em></span><input class="fin" data-k="car" type="number" step="any"></label>
-          <label class="f"><span>Cost to income <em>%</em></span><input class="fin" data-k="cti" type="number" step="any"></label>
-          <label class="f"><span>Net interest margin <em>%</em></span><input class="fin" data-k="nim" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Non-performing loans <em>% of gross</em></span><input class="fin" data-k="npl" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Capital adequacy <em>% total</em></span><input class="fin" data-k="car" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Cost to income <em>%</em></span><input class="fin" data-k="cti" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Net interest margin <em>%</em></span><input class="fin" data-k="nim" type="number" step="any"></label>
         </div>
       </div>
 
@@ -1052,9 +1166,9 @@ EQTY      16.30  4.25  65.00"></textarea>
         </div>
         <div class="ocrbar hide" id="ocr-p-ins"></div>
         <div class="grid g3">
-          <label class="f"><span>Combined ratio <em>%, under 100 = underwriting profit</em></span><input class="fin" data-k="cr" type="number" step="any"></label>
-          <label class="f"><span>Solvency ratio <em>% of required capital</em></span><input class="fin" data-k="solv" type="number" step="any"></label>
-          <label class="f"><span>Investment income</span><input class="fin" data-k="invinc" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Combined ratio <em>%, under 100 = underwriting profit</em></span><input class="fin" data-k="cr" type="number" step="any"></label>
+          <label class="f u u-p" data-unit="%"><span>Solvency ratio <em>% of required capital</em></span><input class="fin" data-k="solv" type="number" step="any"></label>
+          <label class="f u u-m" data-unit="KES millions"><span>Investment income</span><input class="fin" data-k="invinc" type="number" step="any"></label>
         </div>
       </div>
     </section>
@@ -1117,6 +1231,65 @@ EQTY      16.30  4.25  65.00"></textarea>
       <div class="m">need more inputs</div>
       
     </div></div>
+      <div class="card" id="c-yrs" style="margin-top:14px">
+        <div class="chead"><h3 class="ch" style="color:var(--bottle-lite)">Financial record <em class="unit">five or ten years of revenue, profit, earnings and dividends</em></h3><span class="fillpill" id="fp-yrs"></span></div>
+        <p class="cp">One year tells you what happened. Five or ten tell you whether it keeps happening. Enter the last five financial years (or ten, with the button below), newest first, from the annual reports. The desk works out the growth, how much of the profit was paid out, and whether the dividend was ever cut or skipped. This is for your reading and does not change the score.</p>
+        <p class="unitnote"><b>Units:</b> revenue, profit and equity in <b>KES millions</b> (the converter in section 02 handles thousands and billions). EPS and dividend per share in plain <b>KES</b>. The year is the one the financial year ends in.</p>
+        <div class="btnrow">
+          <button class="go" id="yrBtn" onclick="aiYears(5)">Look up five years</button>
+          <button class="ghost" id="yrBtn10" onclick="aiYears(10)">Look up ten years</button>
+          <button class="ghost" id="yrMoreBtn" onclick="yrMore()">Show years 6 to 10</button>
+          <button class="ghost" onclick="yrFromMain()">Copy this year from section 02</button>
+          <button class="ghost" onclick="yrVerify()">I have checked these, mark them verified</button>
+          <button class="ghost" onclick="yrClearAi()">Clear the AI's entries</button>
+          <span style="font-size:12px;color:var(--ink-3)" id="yrStat"></span>
+        </div>
+        <div id="yrOut" class="hide" style="margin-top:11px;padding:11px;background:var(--chalk);border:1px solid var(--rule);border-radius:var(--r);font-size:12.5px;line-height:1.55"></div>
+        <div class="lnks" id="lnk-yrs" style="margin-top:12px"></div>
+        <div class="wrap" style="margin-top:10px"><table id="yrTbl">
+          <thead><tr><th>Year</th><th>Revenue<small>KES m</small></th><th>Profit<small>KES m</small></th><th>EPS<small>KES</small></th><th>Dividend<small>KES / share</small></th><th>Equity<small>KES m</small></th><th>Payout<small>% of EPS</small></th><th>Cover<small>EPS &divide; DPS</small></th><th>ROE<small>%</small></th><th>Margin<small>profit &divide; revenue</small></th><th>Revenue growth<small>on the year before</small></th><th>EPS growth<small>on the year before</small></th></tr></thead>
+          <tbody>
+            <tr data-i="0"><td><input type="text" class="yin yy" data-i="0" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 1"></td><td><input type="text" class="yin" data-i="0" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 1"></td><td><input type="text" class="yin" data-i="0" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 1"></td><td><input type="text" class="yin" data-i="0" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 1"></td><td><input type="text" class="yin" data-i="0" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 1"></td><td><input type="text" class="yin" data-i="0" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 1"></td><td class="calc" id="yc-pay-0">&mdash;</td><td class="calc" id="yc-cov-0">&mdash;</td><td class="calc" id="yc-roe-0">&mdash;</td><td class="calc" id="yc-mar-0">&mdash;</td><td class="calc" id="yc-rg-0">&mdash;</td><td class="calc" id="yc-eg-0">&mdash;</td></tr>
+            <tr data-i="1"><td><input type="text" class="yin yy" data-i="1" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 2"></td><td><input type="text" class="yin" data-i="1" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 2"></td><td><input type="text" class="yin" data-i="1" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 2"></td><td><input type="text" class="yin" data-i="1" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 2"></td><td><input type="text" class="yin" data-i="1" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 2"></td><td><input type="text" class="yin" data-i="1" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 2"></td><td class="calc" id="yc-pay-1">&mdash;</td><td class="calc" id="yc-cov-1">&mdash;</td><td class="calc" id="yc-roe-1">&mdash;</td><td class="calc" id="yc-mar-1">&mdash;</td><td class="calc" id="yc-rg-1">&mdash;</td><td class="calc" id="yc-eg-1">&mdash;</td></tr>
+            <tr data-i="2"><td><input type="text" class="yin yy" data-i="2" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 3"></td><td><input type="text" class="yin" data-i="2" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 3"></td><td><input type="text" class="yin" data-i="2" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 3"></td><td><input type="text" class="yin" data-i="2" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 3"></td><td><input type="text" class="yin" data-i="2" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 3"></td><td><input type="text" class="yin" data-i="2" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 3"></td><td class="calc" id="yc-pay-2">&mdash;</td><td class="calc" id="yc-cov-2">&mdash;</td><td class="calc" id="yc-roe-2">&mdash;</td><td class="calc" id="yc-mar-2">&mdash;</td><td class="calc" id="yc-rg-2">&mdash;</td><td class="calc" id="yc-eg-2">&mdash;</td></tr>
+            <tr data-i="3"><td><input type="text" class="yin yy" data-i="3" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 4"></td><td><input type="text" class="yin" data-i="3" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 4"></td><td><input type="text" class="yin" data-i="3" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 4"></td><td><input type="text" class="yin" data-i="3" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 4"></td><td><input type="text" class="yin" data-i="3" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 4"></td><td><input type="text" class="yin" data-i="3" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 4"></td><td class="calc" id="yc-pay-3">&mdash;</td><td class="calc" id="yc-cov-3">&mdash;</td><td class="calc" id="yc-roe-3">&mdash;</td><td class="calc" id="yc-mar-3">&mdash;</td><td class="calc" id="yc-rg-3">&mdash;</td><td class="calc" id="yc-eg-3">&mdash;</td></tr>
+            <tr data-i="4"><td><input type="text" class="yin yy" data-i="4" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 5"></td><td><input type="text" class="yin" data-i="4" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 5"></td><td><input type="text" class="yin" data-i="4" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 5"></td><td><input type="text" class="yin" data-i="4" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 5"></td><td><input type="text" class="yin" data-i="4" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 5"></td><td><input type="text" class="yin" data-i="4" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 5"></td><td class="calc" id="yc-pay-4">&mdash;</td><td class="calc" id="yc-cov-4">&mdash;</td><td class="calc" id="yc-roe-4">&mdash;</td><td class="calc" id="yc-mar-4">&mdash;</td><td class="calc" id="yc-rg-4">&mdash;</td><td class="calc" id="yc-eg-4">&mdash;</td></tr>
+            <tr data-i="5" class="yx" hidden><td><input type="text" class="yin yy" data-i="5" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 6"></td><td><input type="text" class="yin" data-i="5" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 6"></td><td><input type="text" class="yin" data-i="5" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 6"></td><td><input type="text" class="yin" data-i="5" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 6"></td><td><input type="text" class="yin" data-i="5" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 6"></td><td><input type="text" class="yin" data-i="5" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 6"></td><td class="calc" id="yc-pay-5">&mdash;</td><td class="calc" id="yc-cov-5">&mdash;</td><td class="calc" id="yc-roe-5">&mdash;</td><td class="calc" id="yc-mar-5">&mdash;</td><td class="calc" id="yc-rg-5">&mdash;</td><td class="calc" id="yc-eg-5">&mdash;</td></tr>
+            <tr data-i="6" class="yx" hidden><td><input type="text" class="yin yy" data-i="6" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 7"></td><td><input type="text" class="yin" data-i="6" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 7"></td><td><input type="text" class="yin" data-i="6" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 7"></td><td><input type="text" class="yin" data-i="6" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 7"></td><td><input type="text" class="yin" data-i="6" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 7"></td><td><input type="text" class="yin" data-i="6" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 7"></td><td class="calc" id="yc-pay-6">&mdash;</td><td class="calc" id="yc-cov-6">&mdash;</td><td class="calc" id="yc-roe-6">&mdash;</td><td class="calc" id="yc-mar-6">&mdash;</td><td class="calc" id="yc-rg-6">&mdash;</td><td class="calc" id="yc-eg-6">&mdash;</td></tr>
+            <tr data-i="7" class="yx" hidden><td><input type="text" class="yin yy" data-i="7" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 8"></td><td><input type="text" class="yin" data-i="7" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 8"></td><td><input type="text" class="yin" data-i="7" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 8"></td><td><input type="text" class="yin" data-i="7" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 8"></td><td><input type="text" class="yin" data-i="7" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 8"></td><td><input type="text" class="yin" data-i="7" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 8"></td><td class="calc" id="yc-pay-7">&mdash;</td><td class="calc" id="yc-cov-7">&mdash;</td><td class="calc" id="yc-roe-7">&mdash;</td><td class="calc" id="yc-mar-7">&mdash;</td><td class="calc" id="yc-rg-7">&mdash;</td><td class="calc" id="yc-eg-7">&mdash;</td></tr>
+            <tr data-i="8" class="yx" hidden><td><input type="text" class="yin yy" data-i="8" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 9"></td><td><input type="text" class="yin" data-i="8" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 9"></td><td><input type="text" class="yin" data-i="8" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 9"></td><td><input type="text" class="yin" data-i="8" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 9"></td><td><input type="text" class="yin" data-i="8" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 9"></td><td><input type="text" class="yin" data-i="8" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 9"></td><td class="calc" id="yc-pay-8">&mdash;</td><td class="calc" id="yc-cov-8">&mdash;</td><td class="calc" id="yc-roe-8">&mdash;</td><td class="calc" id="yc-mar-8">&mdash;</td><td class="calc" id="yc-rg-8">&mdash;</td><td class="calc" id="yc-eg-8">&mdash;</td></tr>
+            <tr data-i="9" class="yx" hidden><td><input type="text" class="yin yy" data-i="9" data-f="y" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Year, row 10"></td><td><input type="text" class="yin" data-i="9" data-f="rev" inputmode="decimal" autocomplete="off" aria-label="revenue, row 10"></td><td><input type="text" class="yin" data-i="9" data-f="ni" inputmode="decimal" autocomplete="off" aria-label="profit after tax, row 10"></td><td><input type="text" class="yin" data-i="9" data-f="eps" inputmode="decimal" autocomplete="off" aria-label="EPS, row 10"></td><td><input type="text" class="yin" data-i="9" data-f="dps" inputmode="decimal" autocomplete="off" aria-label="dividend per share, row 10"></td><td><input type="text" class="yin" data-i="9" data-f="eq" inputmode="decimal" autocomplete="off" aria-label="total equity, row 10"></td><td class="calc" id="yc-pay-9">&mdash;</td><td class="calc" id="yc-cov-9">&mdash;</td><td class="calc" id="yc-roe-9">&mdash;</td><td class="calc" id="yc-mar-9">&mdash;</td><td class="calc" id="yc-rg-9">&mdash;</td><td class="calc" id="yc-eg-9">&mdash;</td></tr>
+          </tbody></table></div>
+        <div id="yrRead"></div>
+      </div>
+      <div class="card" id="c-div" style="margin-top:14px">
+        <div class="chead"><h3 class="ch" style="color:var(--bottle-lite)">Dividend history <em class="unit">paid, raised, cut, and when</em></h3><span class="fillpill" id="fp-div"></span></div>
+        <p class="cp">Built from the record above and joined to the dates you added in section 13. A dividend for a financial year is usually declared the year after it ends, so each row lists the dividend dates from the following calendar year. A cut or a skipped dividend is marked.</p>
+        <div id="divNext"></div>
+        <div class="wrap"><table id="divTbl"></table></div>
+        <div id="divRead"></div>
+        <div class="btnrow" style="margin-top:10px"><button class="ghost" onclick="divAddDate()">Add a dividend date for this counter</button></div>
+      </div>
+      <div class="card" id="c-acts" style="margin-top:14px">
+        <div class="chead"><h3 class="ch" style="color:var(--bottle-lite)">Corporate actions <em class="unit">bonus issues, rights issues, splits</em></h3><span class="fillpill" id="fp-acts"></span></div>
+        <p class="cp">A bonus issue, rights issue or split changes the number of shares, so prices and per-share figures from before it are not like for like with today's. Record them here. The desk then warns you where it matters and can adjust the older years above. Take the terms from the company's circular or announcement.</p>
+        <div class="grid g4">
+          <label class="f"><span>What happened</span><select id="acType" onchange="actForm()">
+            <option value="bonus">Bonus issue</option><option value="rights">Rights issue</option><option value="split">Share split</option><option value="cons">Share consolidation</option><option value="other">Something else (no adjustment)</option></select></label>
+          <label class="f"><span>Date <em>when the new terms started</em></span><input type="date" class="dtin" id="acDate"></label>
+          <label class="f" id="acAw"><span id="acAl">New shares</span><input type="text" id="acA" inputmode="decimal" autocomplete="off" placeholder="1"></label>
+          <label class="f" id="acBw"><span id="acBl">for every ... held</span><input type="text" id="acB" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+        </div>
+        <div class="grid g3" id="acRights" hidden>
+          <label class="f u u-s" data-unit="KES / share"><span>Rights price</span><input type="text" id="acR" inputmode="decimal" autocomplete="off"></label>
+          <label class="f u u-s" data-unit="KES / share"><span>Share price just before <em>blank = today's</em></span><input type="text" id="acP" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <label class="f"><span>Note <em>optional</em></span><input type="text" id="acN" maxlength="120" autocomplete="off" placeholder="e.g. 1-for-5 bonus, shares rank equally"></label>
+        <div class="btnrow"><button class="go" onclick="actAdd()">Record it</button><span style="font-size:12px;color:var(--ink-3)" id="acHint"></span></div>
+        <ul class="aclist" id="acList"></ul>
+        <label class="chkline" id="acAdjW" hidden style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px"><input type="checkbox" id="acAdj" onchange="actAdjToggle(this.checked)"> <span>Adjust the older years in the record above for these, so EPS and dividends compare fairly</span></label>
+        <p class="cp" style="margin:10px 0 0">The price snapshots the desk keeps are not adjusted. Treat any price move that crosses one of these dates as unreliable. Growth figures that compare this year's EPS with last year's are only right if both are on the same share count.</p>
+      </div>
     </section>
 
     <!-- 04 SECTOR -->
@@ -1143,12 +1316,111 @@ EQTY      16.30  4.25  65.00"></textarea>
       <div id="sectorMedians" class="hide" style="margin-top:10px">
         <div class="wrap"><table id="medTbl"></table></div>
       </div>
+      <div class="card" id="c-cmp" style="margin-top:14px">
+        <div class="chead"><h3 class="ch" style="color:var(--bottle-lite)">Compare side by side <em class="unit">any counters, any sector</em></h3></div>
+        <p class="cp">Pick up to three others to set beside this counter. The best figure in each row is shaded. Lower is better for P/E, P/B and debt, higher for the rest. A very high yield is not a win by itself, so read it beside the payout.</p>
+        <div class="grid g3">
+          <label class="f"><span>Compare with</span><select id="cmpA" onchange="cmpPick()"></select></label>
+          <label class="f"><span>and</span><select id="cmpB" onchange="cmpPick()"></select></label>
+          <label class="f"><span>and</span><select id="cmpC" onchange="cmpPick()"></select></label>
+        </div>
+        <div class="wrap"><table id="cmpTbl"></table></div>
+        <p class="cp" style="margin:10px 0 0" id="cmpNote"></p>
+      </div>
+      <div class="card" id="c-macro" style="margin-top:14px">
+        <div class="chead"><h3 class="ch" style="color:var(--bottle-lite)">Rates and the shilling <em class="unit">the backdrop for this counter</em></h3><span class="fillpill" id="fp-macro"></span></div>
+        <p class="cp">The same interest rate or exchange rate helps one company and hurts another. Enter the current figures, or let the AI search for them, and the desk says what they usually mean for this kind of company. These are market-wide figures, kept once for the whole desk, not for one counter.</p>
+        <div class="btnrow">
+          <button class="go" id="macBtn" onclick="aiMacro()">Look up rates and the shilling</button>
+          <button class="ghost" onclick="macVerify()">I have checked these, mark them verified</button>
+          <button class="ghost" onclick="macClear()">Clear the AI's entries</button>
+          <span style="font-size:12px;color:var(--ink-3)" id="macStat"></span>
+        </div>
+        <div id="macOut" class="hide" style="margin-top:11px;padding:11px;background:var(--chalk);border:1px solid var(--rule);border-radius:var(--r);font-size:12.5px;line-height:1.55"></div>
+        <div class="macro3" style="margin-top:12px">
+          <label class="f u u-p" data-unit="%"><span>Central bank rate</span><input type="text" class="min" data-m="cbr" inputmode="decimal" autocomplete="off"></label>
+          <label class="f u u-p" data-unit="%"><span>91-day Treasury bill</span><input type="text" class="min" data-m="tb91" inputmode="decimal" autocomplete="off"></label>
+          <label class="f u u-p" data-unit="%"><span>Inflation <em>latest, year on year</em></span><input type="text" class="min" data-m="infl" inputmode="decimal" autocomplete="off"></label>
+          <label class="f u u-s" data-unit="KES per USD"><span>Dollar now</span><input type="text" class="min" data-m="usd" inputmode="decimal" autocomplete="off"></label>
+          <label class="f u u-s" data-unit="KES per USD"><span>Dollar a year ago</span><input type="text" class="min" data-m="usdYr" inputmode="decimal" autocomplete="off"></label>
+          <label class="f"><span>As at</span><input type="date" class="dtin min" data-m="asOf"></label>
+        </div>
+        <p class="cp" style="margin:0 0 10px">The 364-day Treasury bill rate the desk uses is set in section 02 under the rates (now <b id="macRf"></b>).</p>
+        <label class="f"><span>How does this company relate to rates and the shilling?</span><select id="expoSel" onchange="expoSet(this.value)">
+          <option value="">Work it out from the sector</option><option value="bank">It lends money (a bank)</option><option value="ins">It invests insurance or fund money</option><option value="exp">It earns dollars (exports)</option><option value="imp">It buys in dollars (imports)</option><option value="both">Both: it imports inputs and exports products</option><option value="dom">Mostly local: shillings in, shillings out</option><option value="rate">Its value follows interest rates (property, funds)</option></select></label>
+        <div id="macRead"></div>
+      </div>
     </section>
 
     <!-- 05 EVIDENCE -->
     <section id="s-evidence" class="closed">
       <div class="head" aria-controls="s-evidence" role="button" tabindex="0" aria-expanded="false"><span class="n">05</span><h2>Evidence file</h2><span class="r" id="evR">nothing on SCOM yet</span></div>
       <p class="sub">The half of the decision that isn't arithmetic. A profit warning, a chairman leaving, a regulator's letter, a screenshot of the price chart. Add it, label it, and say whether it makes you more or less willing to buy. Your rating is what feeds the score.</p>
+
+      <div class="card" id="c-chk" style="border-color:var(--bottle)">
+        <div class="chead"><h3 class="ch" style="color:var(--bottle-lite)">Research checklist <em class="unit" id="chkKind"></em></h3><span class="fillpill" id="fp-chk"></span></div>
+        <p class="cp">The steps worth taking before you rely on the score, matched to what kind of company this is. Tick each one as you do it and the date is kept. The checklist is yours; nothing here is scored.</p>
+        <div id="chkList"></div>
+        <div class="btnrow" style="margin-top:10px"><button class="ghost" onclick="chkReset()">Start this checklist again</button></div>
+      </div>
+
+      <div class="card" id="c-prof" style="border-color:var(--bottle)">
+        <div class="chead"><h3 class="ch" style="color:var(--bottle-lite)">Company profile <em class="unit">who runs it, who owns it, what is new</em></h3><span class="fillpill" id="fp-prof"></span></div>
+        <p class="cp">The part of research the ratios cannot do. Who is in charge, who really owns the company, what the board looks like and what has happened lately. Fill it by hand from the annual report and the NSE announcements, or let the AI search for it.</p>
+        <div class="note" style="border-left-color:var(--brick);margin-bottom:10px"><b style="color:var(--brick)">Names change.</b> An AI search can name last year's CEO or a director who has since left. Everything it fills is marked amber and counted as unchecked until you open its sources and confirm it. Look at the date it gives.</div>
+        <div class="btnrow">
+          <button class="go" id="profBtn" onclick="aiProfile()">Look up leadership and news</button>
+          <button class="ghost" onclick="profVerify()">I have checked these, mark them verified</button>
+          <button class="ghost" onclick="profClearAi()">Clear the AI's entries</button>
+          <span style="font-size:12px;color:var(--ink-3)" id="profStat"></span>
+        </div>
+        <div id="profOut" class="hide" style="margin-top:11px;padding:11px;background:var(--chalk);border:1px solid var(--rule);border-radius:var(--r);font-size:12.5px;line-height:1.55"></div>
+        <div class="lnks" id="lnk-prof" style="margin-top:12px"></div>
+        <label class="f"><span>What it does <em>one or two plain sentences</em></span><textarea class="pin" data-p="biz" rows="2" maxlength="400"></textarea></label>
+        <div class="pgrid">
+          <label class="f"><span>Chief executive</span><input type="text" class="pin" data-p="ceo" maxlength="120" autocomplete="off" placeholder=""></label>
+          <label class="f"><span>Chairman</span><input type="text" class="pin" data-p="chair" maxlength="120" autocomplete="off" placeholder=""></label>
+          <label class="f"><span>Finance director (CFO)</span><input type="text" class="pin" data-p="cfo" maxlength="120" autocomplete="off" placeholder=""></label>
+          <label class="f"><span>Company secretary</span><input type="text" class="pin" data-p="sec" maxlength="120" autocomplete="off" placeholder=""></label>
+          <label class="f"><span>Auditor</span><input type="text" class="pin" data-p="auditor" maxlength="120" autocomplete="off" placeholder=""></label>
+          <label class="f"><span>Financial year-end</span><input type="text" class="pin" data-p="yearEnd" maxlength="120" autocomplete="off" placeholder="31 December"></label>
+          <label class="f"><span>Head office</span><input type="text" class="pin" data-p="hq" maxlength="120" autocomplete="off" placeholder=""></label>
+          <label class="f"><span>Website</span><input type="text" class="pin" data-p="web" maxlength="120" autocomplete="off" placeholder="https://"></label>
+        </div>
+        <label class="f"><span>Board of directors <em>one per line: Name - role</em></span><textarea class="pin" data-p="dirs" rows="5" placeholder="Jane Wanjiru - Chairman&#10;John Otieno - Independent non-executive director"></textarea></label>
+        <label class="f"><span>Major shareholders <em>one per line: Name - 12.5%</em></span><textarea class="pin" data-p="holders" rows="3"></textarea></label>
+        <label class="f"><span>Latest news and announcements <em>one per line: 2026-11-02 | headline | link</em></span><textarea class="pin" data-p="news" rows="4"></textarea></label>
+        <ul class="pnews" id="profNews"></ul>
+        <label class="f"><span>Risks the company or the press has disclosed <em>one per line, facts only</em></span><textarea class="pin" data-p="risks" rows="3"></textarea></label>
+        <div class="pmeta" id="profMeta"></div>
+        <div id="profRead"></div>
+      </div>
+
+      <div class="card" id="c-thesis" style="border-color:var(--bottle)">
+        <div class="chead"><h3 class="ch" style="color:var(--bottle-lite)">My thesis and review <em class="unit">why you would own it, and what would make you leave</em></h3><span class="fillpill" id="fp-thesis"></span></div>
+        <p class="cp">Write the reasons down now, while the price is not pushing on you. A rule written before you own something is far easier to follow than one made up on a bad day. This is your own note: nothing here is scored or sent anywhere.</p>
+        <label class="f"><span>Why I would own it <em>the two or three reasons that matter</em></span><textarea class="tin" data-t="why" rows="3" maxlength="600"></textarea></label>
+        <label class="f"><span>What would make me sell <em>facts, not feelings: a dividend cut, a profit warning, a change in who controls it</em></span><textarea class="tin" data-t="sell" rows="3" maxlength="600"></textarea></label>
+        <div class="grid g3">
+          <label class="f u u-s" data-unit="KES / share"><span>I would buy below</span><input type="text" class="tin" data-t="buy" inputmode="decimal" autocomplete="off"></label>
+          <label class="f"><span>Review this again on</span><input type="date" class="tin" data-t="rev"></label>
+          <div style="align-self:end;padding-bottom:10px"><button class="go" onclick="thMark()">Mark as reviewed today</button></div>
+        </div>
+        <div id="thRead"></div>
+      </div>
+
+      <div class="card" id="c-src">
+        <div class="chead"><h3 class="ch">Where the figures came from <em class="unit">a source for each one</em></h3><span class="fillpill" id="fp-src"></span></div>
+        <p class="cp">A number you cannot trace is a number you cannot defend. Record where each figure came from: a page, a report, a broker table. When the AI fills figures, the sources it names are recorded here automatically and marked as the AI's.</p>
+        <div id="srcCover"></div>
+        <div class="grid g3">
+          <label class="f"><span>Which figure</span><select id="srF"></select></label>
+          <label class="f"><span>Link <em>optional</em></span><input type="text" id="srU" maxlength="280" autocomplete="off" placeholder="https://"></label>
+          <label class="f"><span>What it is <em>e.g. Annual report 2025, page 34</em></span><input type="text" id="srN" maxlength="120" autocomplete="off"></label>
+        </div>
+        <button class="go" onclick="srcAdd()">Record the source</button>
+        <div id="srcList" style="margin-top:10px"></div>
+      </div>
 
       <div class="card" id="c-facts">
         <div class="chead"><h3 class="ch">Things that either happened or didn't</h3><span class="fillpill " id="fp-facts"></span></div>
@@ -1406,7 +1678,8 @@ EQTY      16.30  4.25  65.00"></textarea>
           <button class="ghost" onclick="document.getElementById(&#39;loadFile&#39;).click()">Open a saved file</button>
           <input type="file" id="loadFile" accept=".json" class="hide" onchange="loadFileIn(this.files[0])">
           <button class="ghost" onclick="exportCsv()">Export the sector table as CSV</button>
-          <button class="ghost" onclick="window.print()">Print the desk</button>
+          <button class="ghost" onclick="printOnePage()">Print a brief to share</button>
+          <button class="ghost" onclick="window.print()">Print the whole desk</button>
           <button class="danger" onclick="wipe()" style="margin-left:auto">Clear everything</button>
         </div>
         <div style="margin-top:11px;font-size:12.5px;color:var(--ink-3)" id="fileStat">0 counters with figures · 0 evidence items · 2.2 KB if saved now</div>
@@ -1759,7 +2032,7 @@ const SOURCES = [
 ];
 
 /* ============ STATE ============ */
-let DB = { counters:{}, evidence:{}, extra:[], events:[], ai:{}, hist:{}, facts:{}, hold:{}, log:{}, pos:'', coe:'', grow:'', rf:'', rfSet:'', erp:'', comm:'', wht:'', version:10 };
+let DB = { counters:{}, evidence:{}, extra:[], events:[], ai:{}, hist:{}, facts:{}, prof:{}, yrs:{}, thesis:{}, acts:{}, chk:{}, srcs:{}, macro:cleanMacro({}), expo:{}, hold:{}, log:{}, pos:'', coe:'', grow:'', rf:'', rfSet:'', erp:'', comm:'', wht:'', version:14 };
 let CUR = "SCOM";
 let pending = [];   // staged images
 let rateVal = 0;
@@ -2620,7 +2893,7 @@ async function doInstall(){
      notes   — loadable and correct, but worth knowing (newer version, unknown counters).
    Salvage beats refusal: a file with one broken section still holds an afternoon of work,
    and throwing all of it away because a sub-object is the wrong type would be its own bug. */
-const DB_VERSION=10;
+const DB_VERSION=14;
 const isPlain=x=>x!==null && typeof x==='object' && !Array.isArray(x);
 
 function inspectFile(o){
@@ -2653,7 +2926,7 @@ function inspectFile(o){
   const clean={...o, counters};
 
   // every sub-store must be a plain object; a wrong type would throw later, far from here
-  [['evidence','{}'],['ai','{}'],['hist','{}'],['facts','{}'],['hold','{}'],['log','{}']].forEach(([k])=>{
+  [['evidence','{}'],['ai','{}'],['hist','{}'],['facts','{}'],['prof','{}'],['yrs','{}'],['thesis','{}'],['acts','{}'],['chk','{}'],['srcs','{}'],['macro','{}'],['expo','{}'],['hold','{}'],['log','{}']].forEach(([k])=>{
     if(k in clean && clean[k]!==undefined && !isPlain(clean[k])){
       repaired.push(`The ${k} section was the wrong shape and has been reset. Anything it held is gone.`);
       clean[k]={};
@@ -3578,6 +3851,19 @@ function drawAdvice(){
     `${fmtKES(L.turn)} traded all day. A normal order will move the price against you both ways. Use limit orders, never market orders, and size accordingly.`,'#c-liq');
   const nAi=aiCount(t);
   if(nAi) add(1,`Check the ${nAi} figure${nAi===1?'':'s'} the AI supplied`,`They are marked in amber in section 02 and the score is built on them. An AI states a wrong figure in exactly the tone it states a right one, so an unchecked value is not evidence of anything. Open its sources, confirm each one, then press "I have checked these".`,'#c-ai');
+  const nP=profUCount(t);
+  if(nP) add(1,`Check the ${nP} company-profile entr${nP===1?'y':'ies'} the AI supplied`,'They are marked in amber in section 05. People change jobs and a web search can name last year\'s board, so open the sources and confirm the names and the dates before you rely on them.','#c-prof');
+  const th=(DB.thesis||{})[t]||null, thToday0=thToday();
+  if(th&&th.rev&&th.rev<=thToday0) add(1,'You asked to review this counter',`Your review date was ${th.rev}. Re-read your reasons for owning it and your sell rules in section 05, check what has happened since, then mark it reviewed.`,'#c-thesis');
+  if(DB.hold&&DB.hold[t]&&!(th&&th.sell)) add(2,'You hold this, but have no written sell rule','Write down what facts would make you sell, in section 05, while you are calm. It is much harder to decide on a day the price is falling.','#c-thesis');
+  const chg=changesSince(t);
+  if(chg&&!chg.old&&chg.list.length) add(1,`${chg.list.length} thing${chg.list.length===1?'':'s'} changed since you last reviewed`,'The list is in section 05, under your thesis. A new chief executive, a different big shareholder or a changed dividend is exactly what a review is for.','#c-thesis');
+  const yc0=yrCalc(t), nl=yc0?yc0.flags.filter(f=>f.tag==='Not like for like'):[];
+  if(nl.length) add(1,'A change in the share count affects the figures you are comparing',nl[0].txt,'#c-acts');
+  const sc0=srcCover(t);
+  if(sc0.total>=3&&sc0.you===0) add(2,'No sources recorded for these figures','You have entered figures but recorded where none of them came from. Note each source in section 05, so you can check them later and so anyone you show this to can too.','#c-src');
+  const nY=yrUCount(t);
+  if(nY) add(1,`Check the ${nY} five-year figure${nY===1?'':'s'} the AI supplied`,'They are marked in amber in section 03. Older years are where an AI search is most often wrong or mixes up restated figures, so open the annual reports and confirm them.','#c-yrs');
   // 1. is the score worth anything yet?
   let trust, tclass;
   if(v.score===null && L.band==='thin'){ trust=`No score yet — but on this counter that is the least of it. Only ${fmtKES(L.turn)} changed hands all day. Liquidity beats the score, and there is barely a market here to have an opinion about.`; tclass='b5'; }
@@ -3680,7 +3966,7 @@ function completeness(){
 
 function drawQuickStart(){ const q=$('qstart'); if(!q) return; q.style.display = Object.keys(DB.counters).some(k=>Object.keys(DB.counters[k]||{}).some(f=>!['price','asOf','vol','hi52','lo52'].includes(f)&&DB.counters[k][f]!==''&&DB.counters[k][f]!==undefined)) ? 'none' : ''; }
 let trackStarted=false;
-function drawAll(){ if(!trackStarted){ trackStarted=true; try{ trackInit(); }catch(e){} } try{ drawEvents(); drawQuickStart(); drawPosition(); }catch(e){} drawInstall(); drawSharesNote(); drawTornado(); drawScreen(); drawTiles(); drawPeers(); drawQuad(); drawCaliper(); drawCockpit(); drawDashHead(); drawRadar(); drawDashLiq(); drawDashHist(); drawBook(); syncDash(); drawMap(); drawHurdle(); drawHold(); drawConc(); drawLog(); drawOwnHead(); drawLiq(); drawHist(); drawCheckpoints(); drawFacts(); drawAssume(); drawCheck(); drawVerdict(); drawAdvice(); drawEv(); completeness(); drawMeta(); drawHeads(); drawTape(); drawAiState(); if(!$('quickBox').classList.contains('hide')) drawQuick(); markDirty(); }
+function drawAll(){ if(!trackStarted){ trackStarted=true; try{ trackInit(); }catch(e){} } try{ drawEvents(); drawQuickStart(); drawPosition(); }catch(e){} drawInstall(); drawSharesNote(); drawTornado(); drawScreen(); drawTiles(); drawPeers(); drawQuad(); drawCaliper(); drawCockpit(); drawDashHead(); drawRadar(); drawDashLiq(); drawDashHist(); drawBook(); syncDash(); drawMap(); drawHurdle(); drawHold(); drawConc(); drawLog(); drawOwnHead(); drawLiq(); drawHist(); drawCheckpoints(); drawFacts(); drawProfile(); drawYears(); drawCompare(); drawThesis(); drawDividends(); drawActs(); drawChecklist(); drawMacro(); drawSources(); drawAssume(); drawCheck(); drawVerdict(); drawAdvice(); drawEv(); completeness(); drawMeta(); drawHeads(); drawTape(); drawAiState(); if(!$('quickBox').classList.contains('hide')) drawQuick(); markDirty(); }
 function drawHeads(){
   const t=CUR, r=ratios(t), v=verdict(t), b=band(v.score), cp=completePct();
   const bits=[];
@@ -4634,7 +4920,7 @@ async function saveFile(encrypt){
 function hydrate(o){
   return {
     counters: o.counters||{}, evidence: o.evidence||{}, extra: cleanExtra(o.extra), events: cleanEvents(o.events),
-    ai: o.ai||{}, hist: o.hist||{}, facts: o.facts||{},
+    ai: o.ai||{}, hist: o.hist||{}, facts: o.facts||{}, prof: cleanProf(o.prof), yrs: cleanYrs(o.yrs), thesis: cleanThesis(o.thesis), acts: cleanActs(o.acts), chk: cleanChk(o.chk), srcs: cleanSrcs(o.srcs), macro: cleanMacro(o.macro), expo: cleanExpo(o.expo),
     pos: o.pos||'', coe: o.coe||'', grow: o.grow||'',
     rf: o.rf||'', rfSet: o.rfSet||'', erp: o.erp||'', comm: o.comm||'', wht: o.wht||'',
     hold: o.hold||{}, log: o.log||{},
@@ -4720,7 +5006,7 @@ function wipe(){
   if(!confirm('This clears every figure and every piece of evidence you have entered.\n\nA checkpoint is taken first, so this is recoverable from section 09. Continue?')) return;
   snapshotSave('wiping the desk');
   pushUndo('clearing the desk');
-  DB={counters:{},evidence:{},extra:[],events:[],ai:{},hist:{},facts:{},hold:{},log:{},pos:'',coe:'',grow:'',rf:'',rfSet:'',erp:'',comm:'',wht:'',version:10};
+  DB={counters:{},evidence:{},extra:[],events:[],ai:{},hist:{},facts:{},prof:{},yrs:{},thesis:{},acts:{},chk:{},srcs:{},macro:cleanMacro({}),expo:{},hold:{},log:{},pos:'',coe:'',grow:'',rf:'',rfSet:'',erp:'',comm:'',wht:'',version:14};
   try{ if(lsOK) localStorage.removeItem(LS); }catch(e){}   // history deliberately survives a wipe
   fillSectors(); onSector(); flush(true); toast('Desk cleared'); stats();
 }
@@ -5225,6 +5511,1313 @@ ${brief}`;
   $('aiBtn').disabled=false; drawTokens();
 }
 
+/* ============ UNIT CONVERTER ============
+   Annual reports print KES '000, KES millions or KES billions, and the desk stores millions.
+   Typing 38,600,000 into a millions box is a thousand-fold error that looks like a real number.
+   This takes the figure as printed, says what it comes to, and writes it into the box you pick. */
+function convFields(){ return [
+  ['rev','Revenue','m'],['revPrev','Revenue last year','m'],['ni','Profit after tax','m'],['eq','Total equity','m'],
+  ['debt','Debt','m'],['ca','Current assets','m'],['cl','Current liabilities','m'],['ta','Total assets','m'],
+  ['invinc','Investment income','m'],['shares','Shares issued','s'],['o_mcap','Market cap','b']]; }
+function convFill(){
+  const sel=$('cvTo'); if(!sel||sel.options.length) return;
+  sel.innerHTML=convFields().map(f=>`<option value="${f[0]}">${f[1]} (${f[2]==='b'?'KES billions':f[2]==='s'?'millions of shares':'KES millions'})</option>`).join('');
+}
+function convParse(t){
+  t=String(t||'').trim(); if(!t) return null;
+  let neg=false;
+  if(/^\(.*\)$/.test(t)){ neg=true; t=t.slice(1,-1).trim(); }
+  const m=t.match(/^(-|−|–)?\s*(?:kes|ksh|kshs|shs?)?\.?\s*(-|−)?\s*([0-9][0-9,\s]*(?:\.[0-9]+)?|\.[0-9]+)\s*(bn|billion|b|mn|million|m|k|thousand|['’]000)?\s*$/i);
+  if(!m) return {bad:true};
+  const num=parseFloat(m[3].replace(/[,\s]/g,''));
+  if(!isFinite(num)) return {bad:true};
+  const sfx=(m[4]||'').toLowerCase();
+  const unit=!sfx?null:/^(bn|billion|b)$/.test(sfx)?'b':/^(mn|million|m)$/.test(sfx)?'m':'k';
+  return {num:(neg||m[1]||m[2])?-num:num, unit};
+}
+function convNum(x){ return Number(x).toLocaleString('en-US',{maximumFractionDigits:6}); }
+function convCalc(){
+  const p=convParse($('cvIn').value);
+  if(!p) return {empty:true};
+  if(p.bad) return {bad:true};
+  const F={k:1e3,m:1e6,b:1e9,o:1}, names={k:"thousands",m:"millions",b:"billions",o:"plain shillings"};
+  const from=p.unit||$('cvUnit').value, key=$('cvTo').value;
+  const f=convFields().find(x=>x[0]===key)||convFields()[0];
+  const to=f[2]==='b'?'b':'m', toName=f[2]==='b'?'KES billions':f[2]==='s'?'millions of shares':'KES millions';
+  const val=Math.round((p.num*F[from]/F[to])*1e6)/1e6;
+  const warn=[];
+  if(p.unit && p.unit!==$('cvUnit').value) warn.push(`Read as ${names[from]} because of the "${(($('cvIn').value.match(/(bn|billion|mn|million|thousand|[bmk]|['’]000)\s*\)?\s*$/i)||[])[1]||'')}" you typed, not the menu.`);
+  if(val!==0 && to==='m' && f[2]!=='s' && Math.abs(val)<1) warn.push('That is under KES 1 million. If the report is in billions or thousands, change the menu.');
+  if(val!==0 && to==='m' && Math.abs(val)>5e7) warn.push('That is larger than any company on the board. Plain shillings entered as millions?');
+  const cur=d(CUR)[key];
+  if(has(cur) && Number(cur)!==0 && val!==0){
+    const r=Math.abs(val/Number(cur));
+    if(r>=50||r<=0.02) warn.push(`The box holds ${convNum(cur)} now. This is about ${r>=1?convNum(Math.round(r))+' times bigger':convNum(Math.round(1/r))+' times smaller'}. If that surprises you, check the unit.`);
+  }
+  return {ok:true,val,key,label:f[1],toName,from,fromName:names[from],typed:p.num,warn};
+}
+function convDraw(){
+  const o=$('cvOut'); if(!o) return;
+  const r=convCalc();
+  $('cvGo').disabled=!r.ok;
+  o.className='convout';
+  if(r.empty){ o.textContent='Type a figure to see it converted.'; return; }
+  if(r.bad){ o.className='convout bad'; o.textContent='That does not read as a number. Use digits, with commas if you like, for example 38,600,000 or 38.6bn.'; return; }
+  o.className='convout'+(r.warn.length?' warn':'');
+  o.innerHTML=`${esc(convNum(r.typed))} ${esc(r.fromName)} comes to <b class="big">${esc(convNum(r.val))}</b> ${esc(r.toName)}, for <b>${esc(r.label)}</b>.`+r.warn.map(w=>`<span class="w">${esc(w)}</span>`).join('');
+}
+function convApply(){
+  const r=convCalc();
+  if(!r.ok) return toast('Type a figure first');
+  pushUndo('a converted figure');
+  d(CUR)[r.key]=r.val;
+  if(DB.ai&&DB.ai[CUR]) delete DB.ai[CUR][r.key];
+  fillForm(); drawAll();
+  toast(r.label+' set to '+convNum(r.val));
+  const el=document.querySelector('.fin[data-k="'+r.key+'"]');
+  if(el){ el.classList.remove('cvflash'); void el.offsetWidth; el.classList.add('cvflash'); }
+  $('cvIn').value=''; convDraw();
+}
+function convClear(){ $('cvIn').value=''; convDraw(); $('cvIn').focus(); }
+convFill(); convDraw();
+document.querySelectorAll('.fin').forEach(el=>el.addEventListener('focus',()=>{
+  const k=el.dataset.k; if(convFields().some(f=>f[0]===k)){ $('cvTo').value=k; convDraw(); }
+}));
+
+/* ============ COMPANY PROFILE ============
+   People and events, not numbers: who runs it, who owns it, who sits on the board, what was
+   announced lately. Same rule as the figures: whatever the AI supplies is held as unchecked
+   (DB.prof[t].u) until a person confirms it, and typing over a field takes ownership of it.
+   Everything is cleaned on the way in AND escaped on the way out, because this text comes from
+   a web search or from a file somebody else made. The cleaners are function declarations on
+   purpose: hydrate() can run before this part of the script has finished. */
+function profSpec(){ return {
+  str:[['biz','what it does',400],['ceo','CEO',90],['cfo','finance director',90],['chair','chairman',90],['sec','company secretary',90],['auditor','auditor',90],['yearEnd','year-end',40],['hq','head office',120],['web','website',120]],
+  lists:[['dirs','directors'],['holders','major shareholders'],['news','news'],['risks','risks']] }; }
+function pPlain(x){ return x!==null && typeof x==='object' && !Array.isArray(x); }
+function pTxt(v,max){ return String(v==null?'':v).replace(/<[^>]*>/g,'').replace(/[\u0000-\u001f<>`]/g,' ').replace(/\s+/g,' ').trim().slice(0,max); }
+function pUrl(v){ v=String(v==null?'':v).trim(); return /^https?:\/\/[^\s<>"'`]{4,280}$/i.test(v)?v:''; }
+function pDate(v){ v=String(v==null?'':v).trim(); return /^\d{4}-\d{2}(-\d{2})?$/.test(v)?v:''; }
+function pEx(x){ return /EXAMPLE|example\.com/i.test(x); }
+function cleanProfOne(o){
+  const out={u:{}}; if(!pPlain(o)) return out;
+  const sp=profSpec();
+  sp.str.forEach(x=>{ const t=pTxt(o[x[0]],x[2]); if(t&&!pEx(t)) out[x[0]]=t; });
+  const arr=(v,max)=>Array.isArray(v)?v.slice(0,max):[];
+  out.dirs=arr(o.dirs,25).map(x=>pPlain(x)?{n:pTxt(x.n,90),r:pTxt(x.r,80)}:{n:pTxt(x,90),r:''}).filter(x=>x.n&&!pEx(x.n+x.r));
+  out.holders=arr(o.holders,15).map(x=>{ if(!pPlain(x)) return null; const p=parseFloat(x.p); return {n:pTxt(x.n,100),p:(isFinite(p)&&p>=0&&p<=100)?Math.round(p*100)/100:null}; }).filter(x=>x&&x.n&&!pEx(x.n));
+  out.news=arr(o.news,12).map(x=>pPlain(x)?{d:pDate(x.d),h:pTxt(x.h,200),u:pUrl(x.u)}:null).filter(x=>x&&x.h&&!pEx(x.h+x.u));
+  out.risks=arr(o.risks,8).map(x=>pTxt(x,200)).filter(x=>x&&!pEx(x));
+  out.asOf=pDate(o.asOf);
+  out.src=arr(o.src,10).map(pUrl).filter(Boolean);
+  out.note=pTxt(o.note,400);
+  if(pPlain(o.u)){
+    const ok=sp.str.map(x=>x[0]).concat(sp.lists.map(x=>x[0]));
+    ok.forEach(k=>{ const v=out[k]; if((o.u[k]===1||o.u[k]===true) && v && (!Array.isArray(v)||v.length)) out.u[k]=1; });
+  }
+  return out;
+}
+function profHas(p){ return !!p && (profSpec().str.some(x=>p[x[0]]) || profSpec().lists.some(x=>p[x[0]]&&p[x[0]].length)); }
+function cleanProf(all){
+  const out={}; if(!pPlain(all)) return out;
+  Object.keys(all).slice(0,400).forEach(t=>{
+    const k=String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,'').slice(0,14); if(!k) return;
+    const p=cleanProfOne(all[t]); if(profHas(p)) out[k]=p;
+  });
+  return out;
+}
+function profGet(t){ return (DB.prof&&DB.prof[t])||null; }
+function profW(t){ if(!DB.prof) DB.prof={}; if(!DB.prof[t]) DB.prof[t]={u:{}}; if(!DB.prof[t].u) DB.prof[t].u={}; return DB.prof[t]; }
+function profUCount(t){ const p=profGet(t); return p&&p.u?Object.keys(p.u).length:0; }
+function profFilled(p){ if(!p) return 0; const sp=profSpec(); return sp.str.filter(x=>p[x[0]]).length+sp.lists.filter(x=>p[x[0]]&&p[x[0]].length).length; }
+function profLabel(k){ const sp=profSpec(); const a=sp.str.concat(sp.lists).find(x=>x[0]===k); return a?a[1]:k; }
+function parseProfList(k,txt){
+  const lines=String(txt||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(k==='dirs') return lines.slice(0,25).map(l=>{ const a=l.split(/\s+[—–\-]\s+/); return {n:pTxt(a[0],90),r:pTxt(a.slice(1).join(' - '),80)}; }).filter(x=>x.n);
+  if(k==='holders') return lines.slice(0,15).map(l=>{ const m=l.match(/^(.*?)\s*[—–\-|:]\s*([0-9]+(?:\.[0-9]+)?)\s*%?\s*$/); return m?{n:pTxt(m[1],100),p:Math.min(100,parseFloat(m[2]))}:{n:pTxt(l,100),p:null}; }).filter(x=>x.n);
+  if(k==='news') return lines.slice(0,12).map(l=>{ let d='',h='',u=''; l.split('|').map(x=>x.trim()).forEach(x=>{ if(!d&&pDate(x)) d=pDate(x); else if(!u&&pUrl(x)) u=pUrl(x); else if(!h) h=pTxt(x,200); }); return {d,h,u}; }).filter(x=>x.h);
+  return lines.slice(0,8).map(l=>pTxt(l,200)).filter(Boolean);
+}
+function fmtProfList(k,a){
+  if(!Array.isArray(a)) return '';
+  if(k==='dirs') return a.map(x=>x.n+(x.r?' - '+x.r:'')).join('\n');
+  if(k==='holders') return a.map(x=>x.n+(x.p!=null?' - '+x.p+'%':'')).join('\n');
+  if(k==='news') return a.map(x=>[x.d,x.h,x.u].filter(Boolean).join(' | ')).join('\n');
+  return a.join('\n');
+}
+function profInput(el){
+  const k=el.dataset.p, v=el.value, sp=profSpec(), p=profW(CUR);
+  const st=sp.str.find(x=>x[0]===k);
+  p[k]=st?pTxt(v,st[2]):parseProfList(k,v);
+  if(p.u[k]){ delete p.u[k]; el.classList.remove('aival'); }
+  if(!profHas(p)) delete DB.prof[CUR];
+  markDirty(); drawProfileBits();
+}
+document.querySelectorAll('.pin').forEach(el=>el.addEventListener('input',()=>profInput(el)));
+function drawProfile(){
+  const box=$('c-prof'); if(!box) return;
+  const p=profGet(CUR)||{u:{}}, sp=profSpec();
+  box.querySelectorAll('.pin').forEach(el=>{
+    const k=el.dataset.p;
+    if(document.activeElement!==el) el.value = sp.str.some(x=>x[0]===k) ? (p[k]||'') : fmtProfList(k,p[k]);
+    el.classList.toggle('aival', !!(p.u&&p.u[k]));
+  });
+  drawProfileBits();
+}
+function drawProfileBits(){
+  const box=$('c-prof'); if(!box) return;
+  const p=profGet(CUR)||{u:{}}, m=meta(CUR), nU=profUCount(CUR), fl=profFilled(p);
+  const pill=$('fp-prof');
+  pill.textContent = nU ? nU+' unchecked' : fl ? fl+' of 13 filled' : '';
+  pill.className = 'fillpill '+(nU?'part':fl?'done':'');
+  const P=prov(), on=$('apiKey').value.trim().length>10;
+  $('profStat').textContent = !on ? 'Link an account in section 10 first'
+    : !P.search ? P.label+' cannot search, switch to Gemini or Claude'
+    : nU ? nU+' entr'+(nU===1?'y':'ies')+' waiting to be checked' : 'Ready. '+P.label+' will search';
+  const nw=(p.news||[]);
+  $('profNews').innerHTML = nw.map(x=>`<li><span class="d">${esc(x.d||'no date')}</span><span>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.h)} &#8599;</a>`:esc(x.h)}</span></li>`).join('');
+  const nm=m?m[1]:CUR, q=encodeURIComponent;
+  $('lnk-prof').innerHTML =
+    `<a href="https://www.google.com/search?q=${q('"'+nm+'" board of directors CEO chairman')}" target="_blank" rel="noopener">${esc(nm)} leadership &#8599;</a>`+
+    `<a href="https://www.google.com/search?q=${q('"'+nm+'" Kenya news')}" target="_blank" rel="noopener">${esc(nm)} latest news &#8599;</a>`+
+    `<a href="https://www.google.com/search?q=${q('"'+nm+'" annual report filetype:pdf')}" target="_blank" rel="noopener">Annual report (directors, shareholders) &#8599;</a>`+
+    `<a href="https://www.nse.co.ke/listed-company-announcements/" target="_blank" rel="noopener">NSE announcements &#8599;</a>`;
+  const src=(p.src||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,46))} &#8599;</a>`).join(' ');
+  drawProfRead();
+  $('profMeta').innerHTML = (p.asOf?`Information as at ${esc(p.asOf)}. `:'')+(p.note?`The AI's note: ${esc(p.note)} `:'')+(src?`<br>Sources it gave: ${src}`:'');
+}
+function profVerify(){
+  const nU=profUCount(CUR);
+  if(!nU) return toast('Nothing is waiting to be checked');
+  if(!confirm(`Mark all ${nU} AI-supplied profile entries for ${CUR} as checked?\n\nOnly do this once you have opened the sources and confirmed the names and the dates.`)) return;
+  pushUndo('marking the profile checked');
+  profW(CUR).u={}; drawProfile(); markDirty(); toast('Marked as checked');
+}
+function profClearAi(){
+  const p=profGet(CUR), ks=p&&p.u?Object.keys(p.u):[];
+  if(!ks.length) return toast('No AI entries to clear');
+  pushUndo("the AI's profile entries");
+  const w=profW(CUR), lists=profSpec().lists.map(x=>x[0]);
+  ks.forEach(k=>{ if(lists.includes(k)) w[k]=[]; else delete w[k]; });
+  w.u={}; w.asOf=''; w.src=[]; w.note='';
+  if(!profHas(w)) delete DB.prof[CUR];
+  drawProfile(); markDirty(); toast('AI entries removed');
+}
+function profJson(x){
+  let t=String(x||''); if(t.includes('```')) t=stripFence(t);
+  const a=t.indexOf('{'); if(a<0) return null;
+  const tryP=str=>{ try{ return JSON.parse(str); }catch(e){ try{ return JSON.parse(str.replace(/,\s*([}\]])/g,'$1')); }catch(e2){ return undefined; } } };
+  const b=t.lastIndexOf('}');
+  if(b>a){ const g=tryP(t.slice(a,b+1)); if(g!==undefined) return g; }
+  // cut off mid-reply: close the string, then every bracket still open
+  const body=t.slice(a), st=[]; let inS=false, bs=false;
+  for(const ch of body){
+    if(inS){ if(bs) bs=false; else if(ch==='\\') bs=true; else if(ch==='"') inS=false; }
+    else if(ch==='"') inS=true;
+    else if(ch==='{'||ch==='[') st.push(ch);
+    else if(ch==='}'||ch===']') st.pop();
+  }
+  let fix=body+(inS?'"':''); fix=fix.replace(/,\s*$/,'').replace(/,?\s*"[^"]*"\s*:\s*$/,'');
+  fix+=st.reverse().map(c=>c==='{'?'}':']').join('');
+  const g=tryP(fix); return g===undefined?null:g;
+}
+async function aiProfile(){
+  const key=$('apiKey').value.trim(), out=$('profOut');
+  if(key.length<10){ toast('Link an AI account in section 10 first'); return openSection('s-ai',true); }
+  const P=prov(), model=$('aiModel').value.trim()||P.model;
+  out.classList.remove('hide');
+  if(!P.search){
+    out.innerHTML='<b style="color:var(--brick)">'+esc(P.label)+' cannot search from here.</b><div style="margin-top:6px;color:var(--ink-2)">Without a search it would name people from memory, and memory is where stale boards come from. Switch to Gemini or Claude in section 10, or fill this by hand from the links above.</div>';
+    return;
+  }
+  const b=parseFloat($('budget').value)||0;
+  if(b&&spent>=b) return toast('Token budget used up. Raise it in section 10.');
+  const m=meta(CUR);
+  const prompt=`Find current, sourced company information for ${m[1]} (ticker ${m[0]}), listed on the Nairobi Securities Exchange, Kenya, sector ${m[2]}.
+Search the web. Prefer, in order: the company's own website (investor relations, board of directors, annual report), NSE announcements (nse.co.ke), the Capital Markets Authority, then reputable Kenyan financial media (Business Daily, The Star, Nation, Capital FM, The Standard) and African Financials.
+
+Return ONLY a JSON object. No prose, no markdown fences, nothing else. Here is the shape, shown with EXAMPLE values you must replace:
+{"biz":"EXAMPLE one or two plain sentences on what the company does and how it earns",
+ "ceo":"EXAMPLE full name","cfo":null,"chair":null,"sec":null,"auditor":null,"yearEnd":"31 December","hq":null,"web":null,
+ "dirs":[{"n":"EXAMPLE full name","r":"Chairman"}],
+ "holders":[{"n":"EXAMPLE holder","p":12.5}],
+ "news":[{"d":"2026-01-31","h":"EXAMPLE headline","u":"https://example.com/story"}],
+ "risks":["EXAMPLE risk"],
+ "asOf":"2026-01-31","sources":["https://..."],"unsure":["ceo"],"notes":""}
+Replace every EXAMPLE with real findings, or use null or an empty list when you could not confirm it. Keep every key exactly as shown.
+
+What each field means:
+  biz: what the business does, neutral and factual, no marketing language.
+  ceo, cfo, chair, sec: the CURRENT holders of those posts, full name only. auditor: the audit firm. yearEnd: financial year-end date. hq: town or city of the head office. web: the company website.
+  dirs: every current board member you can confirm, each with his or her role (Chairman, Chief Executive, Executive Director, Independent Non-Executive Director, Non-Executive Director). Up to 20.
+  holders: shareholders of 5% or more from the latest annual report or shareholder list, with p as a percentage number. Up to 10.
+  news: up to 6 items from the last 12 months, newest first. Results, dividends, profit warnings, board or CEO changes, rights issues, acquisitions, regulatory actions, court cases. Each needs d (the article's date, YYYY-MM-DD), h (a short neutral headline in your own words) and u (the real address of a page you opened).
+  risks: up to 5 risks that the company's own filings or credible reporting disclose, such as litigation, regulatory action, debt covenants or customer concentration. Short and factual.
+  asOf: the date of the newest source you relied on for the people. sources: every page you used.
+
+Rules, because a wrong name attached to a company is worse than a blank:
+- NEVER guess, infer or fill from memory. If you cannot find a name in a source, use null. There is no reward for filling every field.
+- WRONG COMPANY: tickers and names collide across markets and groups. Only report people and events you have confirmed belong to the Nairobi-listed entity ${m[1]}, not a parent, a subsidiary or a namesake.
+- DATES: people change jobs. If the newest board information you can find is more than 12 months old, say so in "notes". Today is ${new Date().toISOString().slice(0,10)}.
+- NEWS: report what happened, not what anyone expects. No buy or sell opinions, no price targets, no forecasts, and no stock-tip articles. Every item needs a page you opened.
+- CONFLICT: if two sources disagree about a name, use null and say so in "notes".
+- List in "unsure" the keys you are less than confident about.`;
+  $('profBtn').disabled=true;
+  out.innerHTML='<span style="color:var(--ink-3)">'+esc(P.label)+' is searching…</span>';
+  const note=t=>{ out.innerHTML='<span style="color:var(--ochre-lite)">'+esc(t)+'</span>'; };
+  try{
+    const body=P.researchBody(model,prompt);
+    if(body.max_tokens) body.max_tokens=4500;
+    if(body.generationConfig) body.generationConfig.maxOutputTokens=4500;
+    const j=await callAPI(P,model,key,body,note);
+    const raw=P.text(j); spent+=P.used(j)||0; searches+=(P.searches?P.searches(j):0); drawTokens();
+    const o=profJson(raw);
+    if(!pPlain(o)) throw new Error('The reply was not usable JSON. Raw start: '+String(raw).slice(0,140));
+    const inc=cleanProfOne(Object.assign({},o,{u:null,src:o.sources,note:o.notes}));
+    if(!profHas(inc)) throw new Error('It found nothing it could confirm. That is a fair answer for a small or thinly covered company. Fill this by hand from the links above.');
+    pushUndo('the AI company profile');
+    const w=profW(CUR), got=[], kept=[], keys=profSpec().str.map(x=>x[0]).concat(profSpec().lists.map(x=>x[0]));
+    keys.forEach(k=>{
+      const v=inc[k]; if(!v||(Array.isArray(v)&&!v.length)) return;
+      const cur=w[k], has_=cur&&(!Array.isArray(cur)||cur.length);
+      if(has_ && !w.u[k]){ kept.push(k); return; }    // what you typed outranks an AI guess
+      w[k]=v; w.u[k]=1; got.push(k);
+    });
+    if(inc.asOf) w.asOf=inc.asOf;
+    w.src=(inc.src||[]).concat(w.src||[]).filter((u,i,a)=>a.indexOf(u)===i).slice(0,10);
+    if(inc.note) w.note=inc.note;
+    drawProfile(); markDirty();
+    const unsure=(Array.isArray(o.unsure)?o.unsure:[]).map(String).filter(k=>got.includes(k));
+    out.innerHTML=
+      `<b style="color:var(--bottle-lite)">${got.length} item${got.length===1?'':'s'} filled, none of them checked yet</b>
+       <div style="margin-top:6px;color:var(--ink-2)">${got.map(k=>esc(profLabel(k))).join(', ')||'nothing new'}</div>
+       ${kept.length?`<div style="margin-top:8px;color:var(--ink-3)">Left alone because you had already typed them: ${kept.map(k=>esc(profLabel(k))).join(', ')}.</div>`:''}
+       ${unsure.length?`<div style="margin-top:8px;color:var(--brick)"><b>It flagged these as shaky:</b> ${unsure.map(k=>esc(profLabel(k))).join(', ')}. Check those first.</div>`:''}
+       ${inc.note?`<div style="margin-top:8px;color:var(--ink-3)">Its note: ${esc(inc.note)}</div>`:''}
+       ${inc.src.length?'':'<div style="margin-top:9px;color:var(--brick)">It gave no sources. Treat every name here as unproven.</div>'}`;
+    toast(got.length+' profile items filled by AI, all unchecked');
+  }catch(err){
+    const why=explain429(err.info);
+    out.innerHTML='<b style="color:var(--brick)">'+esc(String(err.message).slice(0,300))+'</b>'
+      +(why?'<div style="margin-top:8px;color:var(--ink-2)">'+why+'</div>':'')
+      +'<div style="margin-top:8px;color:var(--ink-3)">Nothing was changed. You can fill the profile by hand from the links above.</div>';
+  }
+  $('profBtn').disabled=false; drawProfileBits();
+}
+
+/* ============ FIVE-YEAR RECORD ============
+   Five slots, newest first. Each slot: a year and five figures. Anything the AI fills carries a flag
+   inside its own row (row.u), so sorting the rows can never separate a figure from its flag. The
+   record is read-only analysis: it never feeds the score. Cleaners are function declarations
+   because hydrate() can call them before this part of the script has run. */
+function yrFields(){ return ['rev','ni','eps','dps','eq']; }
+function yNum(v){ if(v===null||v===undefined||v==='') return null; const x=typeof v==='number'?v:parseFloat(String(v).replace(/[,\s]/g,'')); return (isFinite(x)&&Math.abs(x)<1e12)?x:null; }
+function yYear(v){ const x=parseInt(v,10); return (isFinite(x)&&x>=1990&&x<=2100)?x:null; }
+function yBlank(){ return {y:null,rev:null,ni:null,eps:null,dps:null,eq:null,u:{}}; }
+function yHas(r){ return !!r && (r.y!==null || yrFields().some(f=>r[f]!==null)); }
+function cleanYrsOne(o){
+  const out={rows:[],asOf:'',src:[],note:''};
+  const src=(o&&Array.isArray(o.rows))?o.rows.slice(0,10):[];
+  for(let i=0;i<10;i++){
+    const r=src[i], c=yBlank();
+    if(r&&typeof r==='object'&&!Array.isArray(r)){
+      c.y=yYear(r.y); yrFields().forEach(f=>{ c[f]=yNum(r[f]); });
+      if(r.u&&typeof r.u==='object') yrFields().forEach(f=>{ if((r.u[f]===1||r.u[f]===true)&&c[f]!==null) c.u[f]=1; });
+    }
+    out.rows.push(c);
+  }
+  if(o&&typeof o==='object'){
+    out.asOf=/^\d{4}-\d{2}(-\d{2})?$/.test(String(o.asOf||''))?String(o.asOf):'';
+    out.src=(Array.isArray(o.src)?o.src:[]).slice(0,10).map(u=>String(u||'').trim()).filter(u=>/^https?:\/\/[^\s<>"'`]{4,280}$/i.test(u));
+    out.note=String(o.note==null?'':o.note).replace(/<[^>]*>/g,'').replace(/[\u0000-\u001f<>`]/g,' ').replace(/\s+/g,' ').trim().slice(0,400);
+  }
+  return out;
+}
+function cleanYrs(all){
+  const out={}; if(!all||typeof all!=='object'||Array.isArray(all)) return out;
+  Object.keys(all).slice(0,400).forEach(t=>{
+    const k=String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,'').slice(0,14); if(!k) return;
+    const c=cleanYrsOne(all[t]); if(c.rows.some(yHas)) out[k]=c;
+  });
+  return out;
+}
+function yrGet(t){ return (DB.yrs&&DB.yrs[t])||null; }
+function yrW(t){ if(!DB.yrs) DB.yrs={}; if(!DB.yrs[t]) DB.yrs[t]=cleanYrsOne({}); return DB.yrs[t]; }
+function yrUCount(t){ const y=yrGet(t); return y?y.rows.reduce((a,r)=>a+Object.keys(r.u||{}).length,0):0; }
+function yrSortRows(w){ w.rows.sort((a,b)=>(b.y===null?-1:b.y)-(a.y===null?-1:a.y)); }
+document.querySelectorAll('.yin').forEach(el=>el.addEventListener('input',()=>{
+  const i=+el.dataset.i, f=el.dataset.f, w=yrW(CUR), r=w.rows[i];
+  r[f]=(f==='y')?yYear(el.value):yNum(el.value);
+  if(r.u[f]){ delete r.u[f]; el.classList.remove('aival'); }
+  if(!w.rows.some(yHas)) delete DB.yrs[CUR];
+  markDirty(); drawYearsCalc();
+}));
+function pctTxt(v,dp){ return has(v)?(v>0?'+':'')+fmt(v,dp===undefined?1:dp)+'%':'n/a'; }
+function cagr(list,f){
+  const a=list.filter(r=>r[f]!==null); if(a.length<2) return null;
+  const nw=a[0], od=a[a.length-1];
+  if(!(nw[f]>0&&od[f]>0)) return null;
+  const yrs=(nw.y!==null&&od.y!==null&&nw.y>od.y)?(nw.y-od.y):(list.indexOf(od)-list.indexOf(nw));
+  if(yrs<1) return null;
+  return (Math.pow(nw[f]/od[f],1/yrs)-1)*100;
+}
+function yrCalc(t){
+  const y=yrGet(t); if(!y) return null;
+  const list=y.rows.filter(yHas).map(r=>Object.assign({},r)).sort((a,b)=>(b.y===null?-1:b.y)-(a.y===null?-1:a.y));
+  if(!list.length) return null;
+  const lab=r=>r.y!==null?String(r.y):'a year with no label';
+  const adjOn=actAdjOn(t);
+  list.forEach(r=>{
+    r.marg=(r.ni!==null&&r.rev!==null&&r.rev>0)?r.ni/r.rev*100:null;
+    const f=adjOn?actRowFactor(t,r):1; r._f=f;
+    if(f!==1){ if(r.eps!==null) r.eps=r.eps*f; if(r.dps!==null) r.dps=r.dps*f; }
+  });
+  list.forEach((r,i)=>{
+    r.pay=(r.dps!==null&&r.eps!==null&&r.eps>0)?r.dps/r.eps*100:null;
+    r.cover=(r.dps!==null&&r.dps>0&&r.eps!==null)?r.eps/r.dps:null;
+    r.roe=(r.ni!==null&&r.eq!==null&&r.eq>0)?r.ni/r.eq*100:null;
+    const old=list.slice(i+1).find(x=>x.dps!==null);
+    r.dchg=(r.dps!==null&&old&&old.dps>0)?(r.dps-old.dps)/old.dps*100:null;
+    r._old=old||null;
+  });
+  const flags=[];
+  list.forEach(r=>{
+    if(r.dps!==null&&r._old&&r._old.dps>0){
+      if(r.dps===0) flags.push({c:'r',tag:'Skipped',txt:`No dividend for ${lab(r)}, after ${fmt(r._old.dps,2)} the year before. A skipped dividend usually means the company could not afford it or needed the cash.`});
+      else if(r.dps<r._old.dps*0.999) flags.push({c:'r',tag:'Cut',txt:`Dividend cut in ${lab(r)}, from ${fmt(r._old.dps,2)} to ${fmt(r.dps,2)} (${pctTxt(r.dchg,0)}).`});
+    }
+    if(r.dps!==null&&r.dps>0&&r.eps!==null&&r.eps<=0) flags.push({c:'r',tag:'Loss',txt:`Paid ${fmt(r.dps,2)} a share in ${lab(r)} while earning nothing. Dividends paid from reserves cannot go on for ever.`});
+    else if(r.pay!==null&&r.pay>100) flags.push({c:'r',tag:'Uncovered',txt:`Paid out ${fmt(r.pay,0)}% of earnings in ${lab(r)}. More went out than came in.`});
+    else if(r.pay!==null&&r.pay>85) flags.push({c:'y',tag:'Tight',txt:`Paid out ${fmt(r.pay,0)}% of earnings in ${lab(r)}, which leaves little room for a bad year.`});
+    if((r.ni!==null&&r.ni<0)||(r.eps!==null&&r.eps<0)) flags.push({c:'r',tag:'Loss year',txt:`A loss in ${lab(r)}.`});
+  });
+  // how many years in a row the dividend was held or raised, counting back from the newest
+  let streak=0; const dl=list.filter(r=>r.dps!==null);
+  for(let i=0;i<dl.length-1;i++){ if(dl[i].dps>0 && dl[i].dps>=dl[i+1].dps*0.999) streak++; else break; }
+  const paid=dl.filter(r=>r.dps>0).length;
+  const g={rev:cagr(list,'rev'),ni:cagr(list,'ni'),eps:cagr(list,'eps'),dps:cagr(list,'dps')};
+  if(g.ni!==null&&g.ni<0) flags.push({c:'y',tag:'Shrinking',txt:`Profit has fallen by about ${fmt(-g.ni,1)}% a year over the period.`});
+  if(g.rev!==null&&g.ni!==null&&g.ni<g.rev-8) flags.push({c:'y',tag:'Margins',txt:`Revenue grew ${fmt(g.rev,1)}% a year but profit only ${fmt(g.ni,1)}%. Costs are growing faster than sales.`});
+  if(streak>=3) flags.unshift({c:'g',tag:'Steady',txt:`The dividend was held or raised ${streak} years running, counting back from ${lab(dl[0])}.`});
+  actWarn(t,list).forEach(w=>flags.push(w));
+  const filled=list.length;
+  if(filled<3) flags.push({c:'y',tag:'Thin',txt:`Only ${filled} year${filled===1?'':'s'} entered. Growth rates need at least three.`});
+  const roes=list.map(r=>r.roe).filter(v=>has(v)), mg=list.filter(r=>r.marg!==null);
+  return {list,flags,g,paid,dn:dl.length,streak,adjOn,
+    roeAvg:roes.length?roes.reduce((a,b)=>a+b,0)/roes.length:null,
+    margNew:mg.length?mg[0].marg:null, margOld:mg.length>1?mg[mg.length-1].marg:null};
+}
+function yrBars(list,f,title,dp){
+  const chron=list.slice().reverse(), vals=chron.map(r=>r[f]);
+  const mx=Math.max(1e-9,...vals.filter(v=>v!==null).map(Math.abs));
+  const bars=chron.map(r=>{ const v=r[f]; if(v===null) return '<i class="nil" style="height:2px"></i>'; return `<i class="${v<0?'neg':''}" style="height:${Math.max(3,Math.round(Math.abs(v)/mx*44))}px" title="${esc(r.y!==null?r.y:'')}: ${esc(fmt(v,dp))}"></i>`; }).join('');
+  const a=chron[0], b=chron[chron.length-1];
+  return `<div class="yb"><div class="t">${title}</div><div class="bs">${bars}</div><div class="c"><span>${a.y!==null?a.y:''}</span><span>${b.y!==null?b.y:''}</span></div></div>`;
+}
+function drawYearsCalc(){
+  const c=yrCalc(CUR), rd=$('yrRead'); if(!rd) return;
+  for(let i=0;i<10;i++){ ['pay','cov','roe','mar','rg','eg'].forEach(k=>{ const e=$('yc-'+k+'-'+i); if(e) e.innerHTML='&mdash;'; }); }
+  const w=yrGet(CUR);
+  if(w){
+    w.rows.forEach((r,i)=>{
+      if(!yHas(r)) return;
+      const pay=(r.dps!==null&&r.eps!==null&&r.eps>0)?r.dps/r.eps*100:null;
+      const cov=(r.dps!==null&&r.dps>0&&r.eps!==null)?r.eps/r.dps:null;
+      const roe=(r.ni!==null&&r.eq!==null&&r.eq>0)?r.ni/r.eq*100:null;
+      if(has(pay)) $('yc-pay-'+i).textContent=fmt(pay,0)+'%';
+      if(has(cov)) $('yc-cov-'+i).textContent=fmt(cov,1)+'×';
+      if(has(roe)) $('yc-roe-'+i).textContent=fmt(roe,1)+'%';
+      const mar=(r.ni!==null&&r.rev!==null&&r.rev>0)?r.ni/r.rev*100:null;
+      if(has(mar)) $('yc-mar-'+i).textContent=fmt(mar,1)+'%';
+      const oR=w.rows.slice(i+1).find(x=>x.rev!==null), oE=w.rows.slice(i+1).find(x=>x.eps!==null);
+      if(r.rev!==null&&oR&&oR.rev>0) $('yc-rg-'+i).textContent=pctTxt((r.rev-oR.rev)/oR.rev*100);
+      if(r.eps!==null&&oE&&oE.eps>0) $('yc-eg-'+i).textContent=pctTxt((r.eps-oE.eps)/oE.eps*100);
+    });
+  }
+  const pill=$('fp-yrs'), n=w?w.rows.filter(yHas).length:0, nU=yrUCount(CUR);
+  pill.textContent=nU?nU+' unchecked':n?n+(n===1?' year':' years'):''; pill.className='fillpill '+(nU?'part':n?'done':'');
+  const P=prov(), on=$('apiKey').value.trim().length>10;
+  $('yrStat').textContent=!on?'Link an account in section 10 first':!P.search?P.label+' cannot search, switch to Gemini or Claude':nU?nU+' figure'+(nU===1?'':'s')+' waiting to be checked':'Ready. '+P.label+' will search';
+  const m=meta(CUR), nm=m?m[1]:CUR, q=encodeURIComponent;
+  $('lnk-yrs').innerHTML=
+    `<a href="https://www.google.com/search?q=${q('"'+nm+'" annual report financial highlights five year')}" target="_blank" rel="noopener">${esc(nm)} five-year summary &#8599;</a>`+
+    `<a href="https://africanfinancials.com/?s=${q(nm)}" target="_blank" rel="noopener">African Financials &#8599;</a>`+
+    `<a href="https://www.nse.co.ke/annual-reports/" target="_blank" rel="noopener">NSE annual reports &#8599;</a>`+
+    `<a href="https://www.google.com/search?q=${q('"'+nm+'" dividend history')}" target="_blank" rel="noopener">${esc(nm)} dividend history &#8599;</a>`;
+  if(!c||c.list.length<2){ rd.innerHTML=''; return; }
+  const L=c.list;
+  const stat=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+  rd.innerHTML=actBanner(CUR,c)+
+    `<div class="yrstats">${stat(pctTxt(c.g.rev),'revenue growth a year')}${stat(pctTxt(c.g.ni),'profit growth a year')}${stat(pctTxt(c.g.eps),'EPS growth a year')}${stat(pctTxt(c.g.dps),'dividend growth a year')}${c.dn?stat(c.paid+' of '+c.dn,'years a dividend was paid'):''}${c.roeAvg!==null?stat(fmt(c.roeAvg,1)+'%','average return on equity'):''}${c.margNew!==null?stat(fmt(c.margNew,1)+'%'+(c.margOld!==null?' ('+(c.margNew-c.margOld>=0?'+':'')+fmt(c.margNew-c.margOld,1)+' pts)':''),'latest profit margin, and change'):''}</div>`+
+    `<div class="yrbars">${yrBars(L,'rev','Revenue',0)}${yrBars(L,'ni','Profit',0)}${yrBars(L,'eps','EPS',2)}${yrBars(L,'dps','Dividend',2)}${yrBars(L,'roe','Return on equity %',1)}${yrBars(L,'marg','Profit margin %',1)}</div>`+
+    (c.flags.length?`<ul class="yrflags">${c.flags.map(f=>`<li><span class="pill ${f.c}">${esc(f.tag)}</span><span>${esc(f.txt)}</span></li>`).join('')}</ul>`:'<p class="cp">Nothing in these years stands out as a warning.</p>')+
+    `<p class="cp" style="margin:10px 0 0">Growth rates compare the oldest and newest year entered, so one unusual year at either end moves them a lot. Look at the bars as well as the percentages.</p>`;
+}
+function drawYears(){
+  const box=$('c-yrs'); if(!box) return;
+  const w=yrGet(CUR), top=new Date().getFullYear()-1;
+  if(w&&w.rows.slice(5).some(yHas)) yrShow(true);
+  box.querySelectorAll('.yin').forEach(el=>{
+    const i=+el.dataset.i, f=el.dataset.f, r=w?w.rows[i]:yBlank();
+    if(f==='y') el.placeholder=String(top-i);
+    if(document.activeElement!==el) el.value=(r[f]===null||r[f]===undefined)?'':r[f];
+    el.classList.toggle('aival', !!(r.u&&r.u[f]));
+  });
+  drawYearsCalc();
+}
+function yrFromMain(){
+  const c=d(CUR), r0=ratios(CUR);
+  const per=String(c.period||'').match(/(20\d\d)/);
+  let year=per?+per[1]:null;
+  if(!year){ const a=prompt('Which financial year do these figures belong to? For example 2025','' + (new Date().getFullYear()-1)); if(a===null) return; year=yYear(a); }
+  if(!year) return toast('That is not a year');
+  const w=yrW(CUR);
+  let slot=w.rows.findIndex(r=>r.y===year);
+  if(slot<0) slot=w.rows.findIndex(r=>!yHas(r));
+  if(slot<0){ if(!w.rows.some(yHas)) delete DB.yrs[CUR]; return toast('All five rows are in use. Change a year or clear a row first.'); }
+  pushUndo('copying this year into the five-year record');
+  const row=w.rows[slot]; row.y=year;
+  const src={rev:n(c.rev),ni:has(r0._ni)?r0._ni:null,eps:has(r0._eps)?r0._eps:null,dps:n(c.dps),eq:n(c.eq)};
+  let k=0;
+  yrFields().forEach(f=>{ if(has(src[f]) && (row[f]===null||row.u[f])){ row[f]=src[f]; delete row.u[f]; k++; } });
+  yrSortRows(w); drawYears(); markDirty();
+  toast(k?`Copied ${k} figure${k===1?'':'s'} into ${year}`:'Nothing to copy, or the row already had your figures');
+}
+function yrVerify(){
+  const nU=yrUCount(CUR);
+  if(!nU) return toast('Nothing is waiting to be checked');
+  if(!confirm(`Mark all ${nU} AI-supplied figures in the five-year record for ${CUR} as checked?\n\nOnly do this once you have compared them with the annual reports.`)) return;
+  pushUndo('marking the five-year record checked');
+  yrGet(CUR).rows.forEach(r=>{ r.u={}; }); drawYears(); markDirty(); toast('Marked as checked');
+}
+function yrClearAi(){
+  if(!yrUCount(CUR)) return toast('No AI entries to clear');
+  pushUndo("the AI's five-year figures");
+  const w=yrGet(CUR);
+  w.rows.forEach(r=>{ Object.keys(r.u).forEach(f=>{ r[f]=null; }); r.u={}; if(!yrFields().some(f=>r[f]!==null)) r.y=null; });
+  w.asOf=''; w.src=[]; w.note='';
+  if(!w.rows.some(yHas)) delete DB.yrs[CUR];
+  drawYears(); markDirty(); toast('AI entries removed');
+}
+async function aiYears(N){
+  N=(N===10)?10:5;
+  const key=$('apiKey').value.trim(), out=$('yrOut');
+  if(key.length<10){ toast('Link an AI account in section 10 first'); return openSection('s-ai',true); }
+  const P=prov(), model=$('aiModel').value.trim()||P.model;
+  out.classList.remove('hide');
+  if(!P.search){
+    out.innerHTML='<b style="color:var(--brick)">'+esc(P.label)+' cannot search from here.</b><div style="margin-top:6px;color:var(--ink-2)">Without a search it would recall five years of figures from memory, and old figures are the ones memory gets wrong. Switch to Gemini or Claude in section 10, or fill the table from the annual reports.</div>';
+    return;
+  }
+  const b=parseFloat($('budget').value)||0;
+  if(b&&spent>=b) return toast('Token budget used up. Raise it in section 10.');
+  const m=meta(CUR), bank=isBank(CUR), ins=isIns(CUR);
+  const prompt=`Find the last ${N===10?'ten':'five'} completed financial years of results for ${m[1]} (ticker ${m[0]}), listed on the Nairobi Securities Exchange, Kenya, sector ${m[2]}.
+Search the web. Prefer, in order: the company's own annual reports and results announcements, NSE filings (nse.co.ke), African Financials, then reputable Kenyan financial media.
+
+Return ONLY a JSON object. No prose, no markdown fences. Here is the shape, shown with EXAMPLE values you must replace:
+{"rows":[{"y":2025,"rev":1234.5,"ni":null,"eps":0,"dps":0,"eq":0}],
+ "asOf":"2026-03-31","sources":["https://..."],"unsure":["2023.dps"],"notes":""}
+Give up to ${N===10?'ten':'five'} rows, newest first. Replace every EXAMPLE number with a real figure, or use null when you could not confirm it.
+
+What each field means, and the units, which matter:
+  y: the calendar year in which that financial year ENDED, for example 2025.
+  rev: ${bank?'total operating income (net interest income plus non-interest income)':ins?'gross written premium':'revenue'}, in KES MILLIONS.
+  ni: profit after tax attributable to ordinary shareholders, in KES MILLIONS. A loss is a negative number.
+  eps: basic earnings per share, in KES, to full precision. A loss is negative.
+  dps: TOTAL dividend per share declared for that financial year (interim plus final), in KES, to full precision. Use 0 only if you confirmed that no dividend was declared. Use null if you do not know.
+  eq: total equity attributable to ordinary shareholders at year-end, in KES MILLIONS.
+
+Rules, because a wrong number here becomes somebody's money:
+- NEVER guess, estimate or fill from memory. null is a good answer. If you can only find three years, return three rows.
+- If a figure was restated in a later report, use the most recent restated figure and say so in "notes".
+- If figures are printed in KES thousands or billions, convert to millions. Unit errors are the commonest way this goes wrong.
+- NEVER round per-share figures. An EPS of 5.83 must be 5.83.
+- WRONG COMPANY: only figures for the Nairobi-listed entity ${m[1]}, not a parent, subsidiary or namesake on another market.
+- If the financial year does not end in December, say so in "notes".
+- List in "unsure" any figure you are less than confident about, as year.field, for example "2023.dps".
+Today is ${new Date().toISOString().slice(0,10)}.`;
+  $('yrBtn').disabled=true; $('yrBtn10').disabled=true;
+  out.innerHTML='<span style="color:var(--ink-3)">'+esc(P.label)+' is searching…</span>';
+  const note=t=>{ out.innerHTML='<span style="color:var(--ochre-lite)">'+esc(t)+'</span>'; };
+  try{
+    const body=P.researchBody(model,prompt);
+    if(body.max_tokens) body.max_tokens=N===10?6500:4000;
+    if(body.generationConfig) body.generationConfig.maxOutputTokens=N===10?6500:4000;
+    const j=await callAPI(P,model,key,body,note);
+    const raw=P.text(j); spent+=P.used(j)||0; searches+=(P.searches?P.searches(j):0); drawTokens();
+    const o=profJson(raw);
+    if(!o||typeof o!=='object'||!Array.isArray(o.rows)) throw new Error('The reply was not usable JSON. Raw start: '+String(raw).slice(0,140));
+    const inc=cleanYrsOne({rows:o.rows.map(r=>(r&&typeof r==='object')?Object.assign({},r,{u:null}):null),asOf:o.asOf,src:o.sources,note:o.notes});
+    const usable=inc.rows.filter(r=>r.y!==null&&yrFields().some(f=>r[f]!==null));
+    if(!usable.length) throw new Error('It found no year it could confirm. Fill the table by hand from the links above.');
+    pushUndo('the AI five-year record');
+    const w=yrW(CUR); let got=0, kept=0;
+    usable.forEach(ir=>{
+      let slot=w.rows.findIndex(r=>r.y===ir.y);
+      if(slot<0) slot=w.rows.findIndex(r=>!yHas(r));
+      if(slot<0) return;
+      const row=w.rows[slot]; row.y=ir.y;
+      yrFields().forEach(f=>{
+        if(ir[f]===null) return;
+        if(row[f]!==null && !row.u[f]){ kept++; return; }   // what you typed outranks an AI figure
+        row[f]=ir[f]; row.u[f]=1; got++;
+      });
+    });
+    yrSortRows(w);
+    if(inc.asOf) w.asOf=inc.asOf;
+    w.src=(inc.src||[]).concat(w.src||[]).filter((u,i,a)=>a.indexOf(u)===i).slice(0,10);
+    if(inc.note) w.note=inc.note;
+    drawYears(); markDirty();
+    const unsure=(Array.isArray(o.unsure)?o.unsure:[]).map(x=>String(x).slice(0,20));
+    out.innerHTML=
+      `<b style="color:var(--bottle-lite)">${got} figure${got===1?'':'s'} filled across ${usable.length} year${usable.length===1?'':'s'}, none of them checked yet</b>
+       ${kept?`<div style="margin-top:8px;color:var(--ink-3)">${kept} figure${kept===1?'':'s'} you had typed ${kept===1?'was':'were'} left alone.</div>`:''}
+       ${unsure.length?`<div style="margin-top:8px;color:var(--brick)"><b>It flagged these as shaky:</b> ${unsure.map(esc).join(', ')}. Check those first.</div>`:''}
+       ${inc.note?`<div style="margin-top:8px;color:var(--ink-3)">Its note: ${esc(inc.note)}</div>`:''}
+       ${inc.src.length?`<div style="margin-top:9px;color:var(--ink-3);font-size:11.5px">Where it says it got them. Open these and check:</div><div class="lnks" style="margin-top:5px">${inc.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,44))} &#8599;</a>`).join('')}</div>`:'<div style="margin-top:9px;color:var(--brick)">It gave no sources. Treat every figure here as unproven.</div>'}`;
+    toast(got+' figures filled by AI, all unchecked');
+  }catch(err){
+    const why=explain429(err.info);
+    out.innerHTML='<b style="color:var(--brick)">'+esc(String(err.message).slice(0,300))+'</b>'
+      +(why?'<div style="margin-top:8px;color:var(--ink-2)">'+why+'</div>':'')
+      +'<div style="margin-top:8px;color:var(--ink-3)">Nothing was changed. You can fill the table by hand from the links above.</div>';
+  }
+  $('yrBtn').disabled=false; $('yrBtn10').disabled=false; drawYearsCalc();
+}
+
+/* ============ COMPARE SIDE BY SIDE ============
+   Any counters, any sector, one table. Picks live in memory: a comparison is a question you are
+   asking right now, not part of your research record. Until you choose, it offers the three best
+   scoring peers in the sector. */
+let CMP={picks:['','',''],auto:true,forCur:null};
+function cmpFill(){
+  const opts='<option value="">none</option>'+allCounters().slice().sort((a,b)=>a[0].localeCompare(b[0])).map(c=>`<option value="${esc(c[0])}">${esc(c[0])} - ${esc(c[1])}</option>`).join('');
+  ['cmpA','cmpB','cmpC'].forEach(id=>{ const e=$(id); if(e && e.options.length!==allCounters().length+1) e.innerHTML=opts; });
+}
+function cmpPick(){
+  CMP.picks=['cmpA','cmpB','cmpC'].map(id=>$(id).value);
+  CMP.auto=false; drawCompare();
+}
+function cmpAuto(){
+  const sec=sectorOf(CUR);
+  const peers=allCounters().filter(c=>c[2]===sec&&c[0]!==CUR).map(c=>({t:c[0],sc:coreScore(c[0])}));
+  peers.sort((a,b)=>(b.sc===null?-1:b.sc)-(a.sc===null?-1:a.sc));
+  CMP.picks=[0,1,2].map(i=>peers[i]?peers[i].t:'');
+}
+function drawCompare(){
+  const tb=$('cmpTbl'); if(!tb) return;
+  cmpFill();
+  if(CMP.auto && CMP.forCur!==CUR){ cmpAuto(); }
+  CMP.forCur=CUR;
+  ['cmpA','cmpB','cmpC'].forEach((id,i)=>{ const e=$(id); if(e && document.activeElement!==e) e.value=CMP.picks[i]||''; });
+  const ts=[CUR].concat(CMP.picks.filter(x=>x&&x!==CUR)).filter((x,i,a)=>a.indexOf(x)===i);
+  const R=ts.map(t=>({t,r:ratios(t),sc:coreScore(t),c:d(t),L:liquidity(t)}));
+  const anyBank=ts.some(isBank), anyIns=ts.some(isIns);
+  const rows=[
+    ['Price, KES',x=>x.c.price,2,'','',x=>isFX(x.t)?' <span class="pill y">'+curOf(x.t)+'</span>':''],
+    ['Market cap, KES bn',x=>x.r.mcap,1,'',''],
+    ['P/E',x=>x.r.pe,2,'×','lo'],['P/B',x=>x.r.pb,2,'×','lo'],
+    ['Dividend yield',x=>x.r.yld,1,'%','hi'],['Payout',x=>x.r.pay,0,'%',''],
+    ['Return on equity',x=>x.r.roe,1,'%','hi'],['Profit margin',x=>x.r.marg,1,'%','hi'],
+    ['Revenue growth',x=>x.r.rg,1,'%','hi'],['Earnings growth',x=>x.r.eg,1,'%','hi'],
+    ['Debt to equity',x=>x.r.de,2,'×','lo']];
+  if(anyBank) rows.push(['Bad loans (NPL)',x=>x.r.npl,1,'%','lo'],['Capital adequacy',x=>x.r.car,1,'%','hi'],['Cost to income',x=>x.r.cti,1,'%','lo'],['Net interest margin',x=>x.r.nim,1,'%','hi']);
+  if(anyIns) rows.push(['Combined ratio',x=>x.r.combined,1,'%','lo'],['Solvency',x=>x.r.solv,0,'%','hi']);
+  rows.push(['Desk score',x=>x.sc,0,'','hi']);
+  let h='<thead><tr><th>Measure</th>'+R.map(x=>{ const m=meta(x.t); return `<th class="${x.t===CUR?'me':''}">${esc(x.t)}<small>${esc(m?m[1]:'')}</small></th>`; }).join('')+'</tr></thead><tbody>';
+  rows.forEach(([lab,get,dp,suf,dir,extra])=>{
+    const vals=R.map(x=>{ const v=get(x); return (has(v)&&!(lab==='P/E'&&v===-1))?Number(v):null; });
+    const ok=vals.filter(v=>v!==null);
+    let best=null; if(dir&&ok.length>=2) best=dir==='lo'?Math.min(...ok.filter(v=>v>0||lab!=='P/E'&&lab!=='P/B')):Math.max(...ok);
+    if(best!==null&&!isFinite(best)) best=null;
+    h+=`<tr><td>${esc(lab)}</td>`+R.map((x,i)=>{
+      const raw=get(x), v=vals[i];
+      const txt = (lab==='P/E'&&raw===-1)?'<span class="pill r">loss</span>':(v===null?'&mdash;':fmt(v,dp)+suf+(extra?extra(x):''));
+      return `<td class="num ${best!==null&&v===best?'best':''}">${txt}</td>`;
+    }).join('')+'</tr>';
+  });
+  h+='<tr><td>Can you sell it?</td>'+R.map(x=>{ const b=x.L&&x.L.band; return `<td class="num">${b?({thin:'<span class="pill r">THIN</span>',light:'<span class="pill y">light</span>',ok:'ok',deep:'deep'})[b]:'&mdash;'}</td>`; }).join('')+'</tr></tbody>';
+  tb.innerHTML=h;
+  const mixed=new Set(ts.map(sectorOf)).size>1;
+  $('cmpNote').textContent=(ts.length<2?'Pick at least one other counter. ':'')+(mixed?'These counters are in different sectors. P/E, P/B and debt mean different things for a bank, a brewer and a telecom, so compare like with like where you can. ':'')+'A dash means the figure has not been entered for that counter.';
+}
+cmpFill();
+
+/* ---------- ten-year toggle ---------- */
+function yrShow(on){
+  document.querySelectorAll('#yrTbl tr.yx').forEach(tr=>{ tr.hidden=!on; });
+  const b=$('yrMoreBtn'); if(b) b.textContent=on?'Hide years 6 to 10':'Show years 6 to 10';
+}
+function yrMore(){ const hidden=document.querySelector('#yrTbl tr.yx')&&document.querySelector('#yrTbl tr.yx').hidden; yrShow(!!hidden); }
+
+/* ============ CORPORATE ACTIONS ============
+   Bonus, rights, splits and consolidations change the share count, so EPS, dividends and prices
+   from before them are not comparable with later ones. The factor is what an older per-share
+   figure is multiplied by to put it on today's share count. It is arithmetic on the terms you
+   enter; check the company's circular for the exact terms. */
+function actTypes(){ return {bonus:'Bonus issue',rights:'Rights issue',split:'Share split',cons:'Share consolidation',other:'Other'}; }
+function cleanActs(all){
+  const out={}; if(!all||typeof all!=='object'||Array.isArray(all)) return out;
+  Object.keys(all).slice(0,400).forEach(t=>{
+    const k=String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,'').slice(0,14); if(!k) return;
+    const src=all[t]; if(!src||typeof src!=='object'||Array.isArray(src)) return;
+    const list=(Array.isArray(src.list)?src.list:[]).slice(0,12).map(x=>{
+      if(!x||typeof x!=='object') return null;
+      const type=actTypes()[x.type]?x.type:null, d=/^\d{4}-\d{2}-\d{2}$/.test(String(x.d||''))?String(x.d):'';
+      if(!type||!d) return null;
+      const pos=v=>{ const z=yNum(v); return (z!==null&&z>0)?z:null; };
+      return {type,d,a:pos(x.a),b:pos(x.b),r:pos(x.r),p:pos(x.p),note:String(x.note==null?'':x.note).replace(/<[^>]*>/g,'').replace(/[\u0000-\u001f<>`]/g,' ').trim().slice(0,120)};
+    }).filter(Boolean).sort((a,b)=>a.d<b.d?1:-1);
+    if(list.length) out[k]={adj:!!src.adj,list};
+  });
+  return out;
+}
+function actW(t){ if(!DB.acts) DB.acts={}; if(!DB.acts[t]) DB.acts[t]={adj:false,list:[]}; return DB.acts[t]; }
+function actFactor(x,t){
+  if(x.type==='bonus'&&x.a&&x.b) return x.b/(x.a+x.b);
+  if(x.type==='split'&&x.a) return 1/x.a;
+  if(x.type==='cons'&&x.a) return x.a;
+  if(x.type==='rights'&&x.a&&x.b&&x.r){
+    const P=x.p||n(d(t).price); if(!has(P)||P<=0) return null;
+    const terp=(x.b*P+x.a*x.r)/(x.a+x.b); return terp/P;
+  }
+  return 1;
+}
+function actAdjOn(t){ const a=DB.acts&&DB.acts[t]; return !!(a&&a.adj&&a.list.length); }
+function actRowFactor(t,row){
+  const a=DB.acts[t]; let f=1;
+  a.list.forEach(x=>{ const fx=actFactor(x,t), yd=parseInt(x.d.slice(0,4),10); if(fx&&row.y!==null&&row.y<yd) f*=fx; });
+  return f;
+}
+function actDesc(x,t){
+  const T=actTypes()[x.type];
+  if(x.type==='bonus') return `${T}: ${x.a} new for every ${x.b} held`;
+  if(x.type==='rights') return `${T}: ${x.a} new for every ${x.b} held at KES ${fmt(x.r,2)}`;
+  if(x.type==='split') return `${T}: 1 share became ${x.a}`;
+  if(x.type==='cons') return `${T}: ${x.a} shares became 1`;
+  return T;
+}
+function actWarn(t,list){
+  const a=DB.acts&&DB.acts[t], out=[]; if(!a||!a.list.length) return out;
+  a.list.forEach(x=>{
+    const fx=actFactor(x,t); if(fx===1&&x.type==='other') return;
+    const yd=parseInt(x.d.slice(0,4),10);
+    const aff=list.filter(r=>r.y!==null&&r.y<yd&&(r.eps!==null||r.dps!==null)).map(r=>r.y);
+    if(!aff.length) return;
+    if(a.adj) out.push({c:'g',tag:'Adjusted',txt:`${actDesc(x,t)} on ${x.d}. EPS and dividends for ${aff.join(', ')} are adjusted by ${fmt(fx,4)} so they compare with today's share count.`});
+    else out.push({c:'y',tag:'Not like for like',txt:`${actDesc(x,t)} on ${x.d}. EPS and dividends for ${aff.join(', ')} were on a different share count${fx?` (multiply by about ${fmt(fx,4)} to compare)`:''}. Tick the adjustment box under Corporate actions to apply it.`});
+  });
+  return out;
+}
+function actBanner(t,c){
+  const a=DB.acts&&DB.acts[t]; if(!a||!a.list.length||!c) return '';
+  const w=c.flags.filter(f=>f.tag==='Not like for like');
+  return w.length?`<div class="note" style="margin-top:12px"><b>Share count changed.</b> ${esc(w[0].txt)}${w.length>1?' (and '+(w.length-1)+' more below)':''}</div>`:'';
+}
+function actForm(){
+  const ty=$('acType').value;
+  $('acBw').hidden=(ty==='split'||ty==='cons'||ty==='other'); $('acAw').hidden=(ty==='other');
+  $('acRights').hidden=(ty!=='rights');
+  $('acAl').textContent = ty==='split'?'One share becomes':ty==='cons'?'Shares that become one':'New shares';
+  $('acBl').textContent = 'for every ... held';
+  $('acHint').textContent = ty==='bonus'?'Example: a 1-for-5 bonus is 1 new share for every 5 held.':ty==='rights'?'Example: 1 new share for every 4 held, at KES 20.':ty==='split'?'Example: each share becomes 10.':ty==='cons'?'Example: 10 shares become 1.':'Recorded as a note only. No figures are adjusted.';
+}
+function actAdd(){
+  const ty=$('acType').value, dd=$('acDate').value, a=yNum($('acA').value), b=yNum($('acB').value), r=yNum($('acR').value), p=yNum($('acP').value);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dd)) return toast('Pick the date it took effect');
+  if(ty!=='other'&&!(a>0)) return toast('Enter the number of shares');
+  if((ty==='bonus'||ty==='rights')&&!(b>0)) return toast('Enter how many shares it applies to');
+  if(ty==='rights'&&!(r>0)) return toast('Enter the rights price');
+  pushUndo('adding a corporate action');
+  const w=actW(CUR);
+  w.list.push({type:ty,d:dd,a:ty==='other'?null:a,b:(ty==='bonus'||ty==='rights')?b:null,r:ty==='rights'?r:null,p:ty==='rights'&&p>0?p:null,note:String($('acN').value||'').replace(/<[^>]*>/g,'').replace(/[<>`]/g,' ').trim().slice(0,120)});
+  w.list.sort((x,y)=>x.d<y.d?1:-1); w.list=w.list.slice(0,12);
+  ['acA','acB','acR','acP','acN'].forEach(i=>{ $(i).value=''; });
+  drawAll(); markDirty(); toast('Corporate action recorded');
+}
+function actDel(i){ const w=actW(CUR); pushUndo('removing a corporate action'); w.list.splice(i,1); if(!w.list.length) delete DB.acts[CUR]; drawAll(); markDirty(); }
+function actAdjToggle(on){ const w=actW(CUR); w.adj=!!on; drawAll(); markDirty(); }
+function drawActs(){
+  const box=$('c-acts'); if(!box) return;
+  actForm();
+  const a=DB.acts&&DB.acts[CUR], list=a?a.list:[];
+  $('fp-acts').textContent=list.length?list.length+(list.length===1?' recorded':' recorded'):''; $('fp-acts').className='fillpill '+(list.length?'done':'');
+  $('acList').innerHTML=list.map((x,i)=>{ const fx=actFactor(x,CUR);
+    return `<li><b class="mono">${esc(x.d)}</b><span>${esc(actDesc(x,CUR))}${x.note?' &middot; '+esc(x.note):''}<br><span style="color:var(--ink-3)">${fx===null?'Needs the share price before the issue to work out the factor.':x.type==='other'?'No adjustment.':`Per-share figures from before this date &times; ${esc(fmt(fx,4))} to compare with today's.`}</span></span><button class="ghost x" onclick="actDel(${i})">Remove</button></li>`; }).join('');
+  $('acAdjW').hidden=!list.length; $('acAdjW').style.display=list.length?'flex':'none'; $('acAdj').checked=!!(a&&a.adj);
+  // the price history is not adjusted, so say so where it is shown
+  const hb=$('histOut');
+  if(hb&&list.length){
+    const h=hist(CUR); if(h.length>1){
+      const inside=list.filter(x=>x.d>=h[0].d&&x.d<=h[h.length-1].d);
+      if(inside.length) hb.insertAdjacentHTML('beforeend',`<div class="liqrow bad"><span class="lbl">Share count changed</span><span style="color:var(--ink-2);font-size:12.5px">${esc(actDesc(inside[0],CUR))} on ${esc(inside[0].d)} falls inside these snapshots. Prices before it are not adjusted, so the price moves above are unreliable across that date.</span></div>`);
+    }
+  }
+}
+
+/* ============ DIVIDEND HISTORY ============ */
+function divEvents(t){ return (DB.events||[]).filter(e=>e.tk===t&&/dividend|book/i.test(e.type)); }
+function drawDividends(){
+  const tb=$('divTbl'); if(!tb) return;
+  const c=yrCalc(CUR), ev=divEvents(CUR), pill=$('fp-div');
+  const up=ev.map(e=>({e,k:daysTo(e.date)})).filter(x=>x.k>=0).sort((a,b)=>a.k-b.k)[0];
+  $('divNext').innerHTML = up
+    ? `<p class="cp" style="margin:0 0 10px"><span class="pill g">Next</span> ${esc(up.e.type)} on <b class="mono">${esc(up.e.date)}</b>, ${esc(whenWords(up.k))}${up.e.note?' &middot; '+esc(up.e.note):''}.</p>`
+    : `<p class="cp" style="margin:0 0 10px">No dividend date on the calendar for ${esc(CUR)}. Add one so the next payment does not catch you out.</p>`;
+  const rows=c?c.list.filter(r=>r.y!==null&&(r.dps!==null||r.eps!==null)):[];
+  if(!rows.length){ tb.innerHTML=''; $('divRead').innerHTML='<p class="cp">Enter dividends in the record above and the history builds here.</p>'; pill.textContent=''; pill.className='fillpill'; return; }
+  const used=new Set();
+  let h='<thead><tr><th>Year</th><th>Dividend, KES</th><th>Change</th><th>Payout</th><th>Cover</th><th>What happened</th><th style="text-align:left">Dates on your calendar</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    const old=r._old;
+    let st=['n','No dividend figure'];
+    if(r.dps!==null){
+      if(r.dps===0) st=old&&old.dps>0?['r','Skipped']:['n','None paid'];
+      else if(!old) st=['n','First on record'];
+      else if(r.dps<old.dps*0.999) st=['r','Cut'];
+      else if(r.dps>old.dps*1.001) st=['g','Raised'];
+      else st=['y','Held'];
+    }
+    const evs=ev.filter(e=>parseInt(e.date.slice(0,4),10)===r.y+1); evs.forEach(e=>used.add(e));
+    h+=`<tr><td>${r.y}</td><td class="num">${r.dps===null?'&mdash;':esc(fmt(r.dps,2))}</td><td class="num">${r.dchg===null||r.dchg===undefined?'&mdash;':esc(pctTxt(r.dchg,0))}</td><td class="num">${r.pay===null?'&mdash;':esc(fmt(r.pay,0))+'%'}</td><td class="num">${r.cover===null?'&mdash;':esc(fmt(r.cover,1))+'×'}</td><td><span class="divst ${st[0]}">${esc(st[1])}</span></td><td class="dts">${evs.length?evs.map(e=>esc(e.date)+' '+esc(e.type.split('/')[0].trim().toLowerCase())).join('<br>'):'&mdash;'}</td></tr>`;
+  });
+  tb.innerHTML=h+'</tbody>';
+  const other=ev.filter(e=>!used.has(e));
+  const paidN=c.paid, dn=c.dn;
+  const pays=rows.map(r=>r.pay).filter(v=>has(v));
+  $('divRead').innerHTML=
+    `<ul class="yrflags">`+
+    (dn?`<li><span class="pill g">Record</span><span>A dividend was paid in ${paidN} of the ${dn} years entered${c.streak>=2?`, and it was held or raised ${c.streak} years running up to the latest`:''}.</span></li>`:'')+
+    (pays.length?`<li><span class="pill y">Payout</span><span>On average ${esc(fmt(pays.reduce((a,b)=>a+b,0)/pays.length,0))}% of earnings went out as dividend. Over 100% is paid from reserves; under about 60% leaves room to grow.</span></li>`:'')+
+    (c.g.dps!==null?`<li><span class="pill ${c.g.dps>=0?'g':'r'}">Trend</span><span>The dividend has grown ${esc(pctTxt(c.g.dps))} a year over the period${c.adjOn?' (adjusted for share-count changes)':''}.</span></li>`:'')+
+    c.flags.filter(f=>f.tag==='Cut'||f.tag==='Skipped'||f.tag==='Uncovered'||f.tag==='Loss').slice(0,5).map(f=>`<li><span class="pill ${f.c}">${esc(f.tag)}</span><span>${esc(f.txt)}</span></li>`).join('')+
+    `</ul>`+
+    (other.length?`<p class="cp" style="margin:10px 0 0">Other dividend dates on your calendar: ${other.map(e=>esc(e.date)+' ('+esc(e.type)+')').join('; ')}.</p>`:'');
+  pill.textContent=dn?paidN+' of '+dn+' paid':''; pill.className='fillpill '+(dn&&c.flags.some(f=>f.tag==='Cut'||f.tag==='Skipped')?'part':dn?'done':'');
+}
+function divAddDate(){
+  openSection('s-dates',true);
+  setTimeout(()=>{ const t=$('dtTk'), ty=$('dtType'); if(t) t.value=CUR; if(ty){ const o=[...ty.options].find(x=>/dividend/i.test(x.text)); if(o) ty.value=o.value||o.text; } const d=$('dtDate'); if(d) d.focus(); },350);
+}
+
+/* ============ THESIS AND REVIEW ============
+   Your own words, per counter. Plain text only, cleaned on the way in (and escaped on the way out).
+   "Mark as reviewed" freezes today's price, score and ratios, so next time you can see what moved. */
+function thToday(){ const x=new Date(); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
+function cleanThesisOne(o){
+  const out={why:'',sell:'',buy:null,rev:'',saw:null};
+  if(!o||typeof o!=='object'||Array.isArray(o)) return out;
+  const tx=(v,m)=>String(v==null?'':v).replace(/<[^>]*>/g,'').replace(/\r/g,'').replace(/[\u0000-\u0009\u000b-\u001f<>`]/g,' ').trim().slice(0,m);
+  out.why=tx(o.why,600); out.sell=tx(o.sell,600);
+  const b=yNum(o.buy); out.buy=(b!==null&&b>0)?b:null;
+  out.rev=/^\d{4}-\d{2}-\d{2}$/.test(String(o.rev||''))?String(o.rev):'';
+  const w=o.saw;
+  if(w&&typeof w==='object'&&!Array.isArray(w)&&/^\d{4}-\d{2}-\d{2}$/.test(String(w.d||''))){
+    out.saw={d:String(w.d)}; ['price','score','pe','pb','yld','roe'].forEach(k=>{ out.saw[k]=yNum(w[k]); }); out.saw.p=cleanSig(w.p);
+  }
+  return out;
+}
+function thHas(t){ return !!t&&(t.why||t.sell||t.buy!==null||t.rev||t.saw); }
+function cleanThesis(all){
+  const out={}; if(!all||typeof all!=='object'||Array.isArray(all)) return out;
+  Object.keys(all).slice(0,400).forEach(t=>{
+    const k=String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,'').slice(0,14); if(!k) return;
+    const c=cleanThesisOne(all[t]); if(thHas(c)) out[k]=c;
+  });
+  return out;
+}
+function thW(t){ if(!DB.thesis) DB.thesis={}; if(!DB.thesis[t]) DB.thesis[t]=cleanThesisOne({}); return DB.thesis[t]; }
+document.querySelectorAll('.tin').forEach(el=>el.addEventListener('input',()=>{
+  const k=el.dataset.t, w=thW(CUR), v=el.value;
+  if(k==='buy'){ const b=yNum(v); w.buy=(b!==null&&b>0)?b:null; }
+  else if(k==='rev') w.rev=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
+  else w[k]=String(v).replace(/<[^>]*>/g,'').replace(/[<>`]/g,' ').slice(0,600);
+  if(!thHas(w)) delete DB.thesis[CUR];
+  markDirty(); drawThesisBits();
+}));
+function thSnap(t){
+  const r=ratios(t), v=verdict(t);
+  return {d:thToday(),price:n(d(t).price),score:v.score===null?null:Math.round(v.score),pe:has(r.pe)&&r.pe!==-1?r.pe:null,pb:has(r.pb)?r.pb:null,yld:has(r.yld)?r.yld:null,roe:has(r.roe)?r.roe:null,p:profSig(t)};
+}
+function thMark(){
+  const w=thW(CUR); pushUndo('marking this counter reviewed');
+  w.saw=thSnap(CUR); drawThesis(); markDirty();
+  toast('Reviewed today. Next time you will see what has moved.');
+}
+function drawThesis(){
+  const box=$('c-thesis'); if(!box) return;
+  const w=(DB.thesis&&DB.thesis[CUR])||null;
+  box.querySelectorAll('.tin').forEach(el=>{
+    if(document.activeElement===el) return;
+    const k=el.dataset.t; el.value = w ? (w[k]===null||w[k]===undefined?'':w[k]) : '';
+  });
+  drawThesisBits();
+}
+function drawThesisBits(){
+  const out=$('thRead'); if(!out) return;
+  const w=(DB.thesis&&DB.thesis[CUR])||null, today=thToday(), pill=$('fp-thesis');
+  const due=w&&w.rev&&w.rev<=today;
+  const chg=changesSince(CUR), nc=(chg&&!chg.old)?chg.list.length:0;
+  pill.textContent = due?'review due':nc?nc+' changed':(w&&(w.why||w.sell)?'written':''); pill.className='fillpill '+((due||nc)?'part':(w&&(w.why||w.sell)?'done':''));
+  let h='';
+  const price=n(d(CUR).price);
+  if(w&&w.buy!==null&&has(price)){
+    const gap=(price-w.buy)/w.buy*100;
+    h+=`<p class="cp" style="margin:8px 0 0">${gap<=0?`<span class="pill g">At or below your level</span> The price, ${esc(fmt(price,2))}, is ${esc(fmt(-gap,1))}% under the ${esc(fmt(w.buy,2))} you said you would buy below.`:`<span class="pill y">Above your level</span> The price, ${esc(fmt(price,2))}, is ${esc(fmt(gap,1))}% over the ${esc(fmt(w.buy,2))} you said you would buy below.`}</p>`;
+  }
+  if(chg){
+    if(chg.old) h+='<p class="cp" style="margin:10px 0 0">Your last review did not keep the profile, so changes cannot be listed yet. Press <b>Mark as reviewed today</b> again to start tracking them.</p>';
+    else if(chg.list.length) h+=`<div class="ch" style="margin:12px 0 2px">What changed since you last looked (${esc(w.saw.d)})</div><ul class="yrflags">${chg.list.slice(0,12).map(x=>`<li><span class="pill ${x.c}">${esc(x.tag)}</span><span>${esc(x.txt)}</span></li>`).join('')}</ul>${chg.list.length>12?`<p class="cp" style="margin:4px 0 0">and ${chg.list.length-12} more.</p>`:''}`;
+    else h+=`<p class="cp" style="margin:10px 0 0"><span class="pill g">No change</span> Nothing in the profile, the dividend or the share count has changed since ${esc(w.saw.d)}.</p>`;
+  }
+  if(w&&w.saw){
+    const now=thSnap(CUR), s0=w.saw, ch=(a,b,dp,suf,hi)=>{ if(a===null||b===null) return ['n/a','n/a','']; const df=b-a; return [fmt(a,dp)+suf,fmt(b,dp)+suf,(Math.abs(df)<Math.pow(10,-dp)/2?'':((df>0)===hi?'up':'dn'))+'|'+(df>0?'+':'')+fmt(df,dp)+suf]; };
+    const rows=[['Price','price',2,'',true],['Desk score','score',0,'',true],['P/E','pe',2,'×',false],['P/B','pb',2,'×',false],['Yield','yld',1,'%',true],['ROE','roe',1,'%',true]];
+    h+=`<div class="ch" style="margin:12px 0 2px">Since you last reviewed, on ${esc(s0.d)}</div><div class="thread"><span class="h">Measure</span><span class="h v">Then</span><span class="h v">Now</span><span class="h v">Change</span>`+
+      rows.map(r=>{ const c=ch(s0[r[1]],now[r[1]],r[2],r[3],r[4]), p=c[2].split('|'); return `<span>${r[0]}</span><span class="v">${esc(c[0])}</span><span class="v">${esc(c[1])}</span><span class="v ${p[0]||''}">${esc(p[1]||'')}</span>`; }).join('')+'</div>'+
+      '<p class="cp" style="margin:4px 0 0">Green means the change is in the direction usually read as better, red the other way. It says what moved, not whether to act.</p>';
+  } else if(w&&(w.why||w.sell)) h+='<p class="cp" style="margin:8px 0 0">Press <b>Mark as reviewed today</b> when you have read this through. It keeps today&rsquo;s figures so you can see what changed next time.</p>';
+  const ev=(DB.events||[]).map(e=>({e,k:daysTo(e.date)})).filter(x=>x.e.tk===CUR&&x.k>=0).sort((a,b)=>a.k-b.k).slice(0,4);
+  h+=ev.length?`<div class="ch" style="margin:12px 0 2px">Coming up for ${esc(CUR)}</div><ul class="thlist">${ev.map(x=>`<li><b class="mono">${esc(x.e.date)}</b> &middot; ${esc(x.e.type)} &middot; ${esc(whenWords(x.k))}${x.e.note?' &middot; '+esc(x.e.note):''}</li>`).join('')}</ul>`
+    :`<p class="cp" style="margin:12px 0 0">No dates added for ${esc(CUR)} yet. <a href="#s-dates" style="color:var(--bottle-lite)" onclick="openSection('s-dates',true);return false">Add results dates and book closures</a>.</p>`;
+  const others=Object.keys(DB.thesis||{}).filter(k=>k!==CUR).map(k=>({k,c:changesSince(k)})).filter(x=>x.c&&!x.c.old&&x.c.list.length);
+  if(others.length) h+=`<div class="ch" style="margin:12px 0 4px">Other counters with changes since you last looked</div><div class="chips">${others.slice(0,8).map(x=>`<button class="ghost" style="padding:3px 9px" onclick="jump('${esc(x.k)}')">${esc(x.k)} (${x.c.list.length})</button>`).join('')}</div>`;
+  out.innerHTML=h;
+}
+
+/* ============ WHAT CHANGED SINCE I LAST LOOKED ============ */
+function cleanSig(o){
+  if(!o||typeof o!=='object'||Array.isArray(o)) return null;
+  const arr=(v,m)=>Array.isArray(v)?v.slice(0,m):[];
+  const dp=(o.dps&&typeof o.dps==='object')?{y:yYear(o.dps.y),v:yNum(o.dps.v)}:null;
+  return {ceo:pTxt(o.ceo,90),chair:pTxt(o.chair,90),cfo:pTxt(o.cfo,90),auditor:pTxt(o.auditor,90),
+    holders:arr(o.holders,15).map(h=>(h&&typeof h==='object')?{n:pTxt(h.n,100),p:yNum(h.p)}:null).filter(h=>h&&h.n),
+    dirs:arr(o.dirs,25).map(x=>pTxt(x,90)).filter(Boolean), news:arr(o.news,12).map(x=>pTxt(x,200)).filter(Boolean),
+    risks:arr(o.risks,8).map(x=>pTxt(x,200)).filter(Boolean), dps:(dp&&dp.v!==null)?dp:null, acts:arr(o.acts,12).map(x=>pTxt(x,40)).filter(Boolean)};
+}
+function profSig(t){
+  const p=profGet(t)||{}, y=yrGet(t);
+  const r=y?y.rows.filter(x=>x.dps!==null&&x.y!==null).sort((a,b)=>b.y-a.y)[0]:null;
+  return {ceo:p.ceo||'',chair:p.chair||'',cfo:p.cfo||'',auditor:p.auditor||'',
+    holders:(p.holders||[]).map(h=>({n:h.n,p:h.p})), dirs:(p.dirs||[]).map(x=>x.n),
+    news:(p.news||[]).map(x=>x.u||x.h), risks:(p.risks||[]).slice(),
+    dps:r?{y:r.y,v:r.dps}:null,
+    acts:(DB.acts&&DB.acts[t])?DB.acts[t].list.map(a=>a.type+'|'+a.d):[]};
+}
+function changesSince(t){
+  const th=DB.thesis&&DB.thesis[t]; if(!th||!th.saw) return null;
+  const o=th.saw.p; if(!o) return {old:true,list:[]};
+  const now=profSig(t), L=[], nm=x=>String(x).toLowerCase().trim();
+  [['ceo','Chief executive'],['chair','Chairman'],['cfo','Finance director'],['auditor','Auditor']].forEach(([k,lab])=>{
+    if(o[k]&&now[k]&&nm(o[k])!==nm(now[k])) L.push({c:'r',tag:'Changed',txt:`${lab} changed from ${o[k]} to ${now[k]}.`});
+    else if(o[k]&&!now[k]) L.push({c:'y',tag:'Removed',txt:`${lab} (${o[k]}) is no longer in the profile. Check whether the entry was cleared or the person left.`});
+  });
+  const od=new Set(o.dirs.map(nm)), nd=new Set(now.dirs.map(nm));
+  if(o.dirs.length){
+    now.dirs.filter(x=>!od.has(nm(x))).forEach(x=>L.push({c:'y',tag:'Board',txt:`${x} is new on the board.`}));
+    o.dirs.filter(x=>!nd.has(nm(x))).forEach(x=>L.push({c:'y',tag:'Board',txt:`${x} is no longer listed on the board.`}));
+  }
+  const oh={}, nh={}; o.holders.forEach(h=>{ oh[nm(h.n)]=h; }); now.holders.forEach(h=>{ nh[nm(h.n)]=h; });
+  if(o.holders.length){
+    now.holders.forEach(h=>{ const b=oh[nm(h.n)];
+      if(!b) L.push({c:'y',tag:'Shareholder',txt:`${h.n} is a new major shareholder${h.p!==null?' with '+fmt(h.p,1)+'%':''}.`});
+      else if(h.p!==null&&b.p!==null&&Math.abs(h.p-b.p)>=1) L.push({c:'y',tag:'Shareholder',txt:`${h.n}'s stake moved from ${fmt(b.p,1)}% to ${fmt(h.p,1)}%.`}); });
+    o.holders.forEach(h=>{ if(!nh[nm(h.n)]) L.push({c:'y',tag:'Shareholder',txt:`${h.n} is no longer listed as a major shareholder.`}); });
+  }
+  const pr=profGet(t), on=new Set(o.news.map(nm)); let nn=0;
+  ((pr&&pr.news)||[]).forEach(x=>{ if(!on.has(nm(x.u||x.h)) && nn<5){ nn++; L.push({c:'y',tag:'News',txt:(x.d?x.d+': ':'')+x.h}); } });
+  const orr=new Set(o.risks.map(nm)); ((pr&&pr.risks)||[]).forEach(x=>{ if(!orr.has(nm(x))) L.push({c:'y',tag:'Risk',txt:'New risk noted: '+x}); });
+  if(o.dps&&now.dps&&(o.dps.y!==now.dps.y||Math.abs(o.dps.v-now.dps.v)>Math.abs(o.dps.v)*0.005))
+    L.push({c:now.dps.v<o.dps.v?'r':'g',tag:'Dividend',txt:`Latest dividend on record is ${fmt(now.dps.v,2)}${now.dps.y?' for '+now.dps.y:''}, against ${fmt(o.dps.v,2)}${o.dps.y?' for '+o.dps.y:''} when you last reviewed.`});
+  const oa=new Set(o.acts);
+  now.acts.filter(x=>!oa.has(x)).forEach(x=>{ const z=x.split('|'); L.push({c:'y',tag:'Share count',txt:`${actTypes()[z[0]]||'A corporate action'} on ${z[1]} was recorded. Per-share figures and prices from before it are not like for like.`}); });
+  return {old:false,list:L};
+}
+
+/* ============ RESEARCH CHECKLIST ============ */
+function chkKind(t){ const sc=sectorOf(t); return isBank(t)?'bank':isIns(t)?'ins':sc==='REITs'?'reit':sc==='Exchange Traded Funds'?'etf':'op'; }
+function chkSteps(t){
+  const S=[], kind=chkKind(t), add=(g,id,tx,why,o)=>S.push(Object.assign({g,id,tx,why},o||{}));
+  const A='For every counter';
+  add(A,'ar','Read the latest annual report: the chairman\'s statement and the chief executive\'s review','It is where management says what happened and what comes next. Read what they stress and what they leave out.',{q:'{n} annual report filetype:pdf'});
+  add(A,'aud','Check the auditor\'s opinion: clean, qualified, or a going-concern warning','A qualified opinion or going-concern doubt outweighs every ratio on this page.',{q:'{n} auditor\'s report opinion going concern'});
+  add(A,'half','Read the latest half-year results and set them against the same half last year','The annual figures are old by the time you read them. The half-year tells you the direction since.',{q:'{n} half year results'});
+  add(A,'ann','Read the NSE announcements for the last 12 months: profit warnings, cautionary notices, suspensions','The company has to tell the market about these, so they are the cleanest early warning there is.',{nse:1});
+  add(A,'board','Check changes to the board and senior management in the last 12 months','A new chief executive or finance director can change direction, and a sudden exit is a warning.',{j:'c-prof',q:'{n} CEO OR chairman OR director appointed OR resigns'});
+  add(A,'aud2','Check whether the auditor has changed, and why','Auditors rarely walk away from fees for no reason.',{j:'c-prof'});
+  add(A,'div','Check the dividend history: was it paid, covered by profit, and ever cut','A dividend that earnings do not cover is a payout from reserves.',{j:'c-div'});
+  add(A,'trend','Look at five years of revenue, profit and margins, not just the latest year','One good year is a fact. Five is a trend.',{j:'c-yrs'});
+  add(A,'own','Check who owns it: the largest holders, the free float, any state ownership','A holder with control decides what happens to everyone else\'s shares.',{j:'c-prof'});
+  add(A,'act','Check for bonus, rights or split issues so old prices and EPS are not compared wrongly','A change in the share count makes earlier per-share figures look better or worse than they were.',{j:'c-acts'});
+  add(A,'rel','Read the notes on related-party transactions and contingent liabilities','This is where dealings with insiders and unresolved claims are disclosed.',{q:'{n} related party transactions contingent liabilities'});
+  add(A,'sell','Check whether you could sell: daily volume against the size you would hold','A good score does not help if there is nobody to sell to.',{j:'c-liq'});
+  add(A,'peer','Compare it with two or three companies in the same sector','A P/E means little until you know what the sector trades on.',{j:'c-cmp'});
+  add(A,'src','Record where each figure came from','So you, and anyone you show this to, can check it.',{j:'c-src'});
+  add(A,'thesis','Write your reasons for owning it and what would make you sell','A rule written beforehand is far easier to keep than one made up under pressure.',{j:'c-thesis'});
+  if(kind==='bank'){
+    const B='For a bank';
+    add(B,'b_npl','Check the bad-loan ratio over several years, and how much of it is covered by provisions','Rising bad loans are the first sign that lending has gone wrong.',{q:'{n} non-performing loans ratio coverage'});
+    add(B,'b_car','Check capital adequacy against the central bank minimums, with the room to spare','A thin buffer limits dividends and can force a rights issue.',{q:'{n} capital adequacy ratio CBK minimum'});
+    add(B,'b_cti','Check the cost-to-income trend','A bank spending more of each shilling earned is losing efficiency.',{});
+    add(B,'b_gov','Check how much of its balance sheet is in government securities, and what that means if rates move','Many Kenyan banks earn a large share of their income from government paper.',{j:'c-macro'});
+    add(B,'b_conc','Check large-loan and insider-lending concentration in the notes','A few big borrowers, or loans to insiders, can sink a bank quickly.',{});
+    add(B,'b_cbk','Check for central bank penalties, directives or restrictions','These are published and are rarely trivial.',{q:'{n} CBK penalty OR directive OR sanction'});
+  } else if(kind==='ins'){
+    const I='For an insurer';
+    add(I,'i_comb','Check the combined ratio over several years: is it making money on insurance itself?','Over 100% means it loses money on claims and costs and relies on investment income.',{});
+    add(I,'i_solv','Check the solvency margin against the insurance regulator\'s requirement','Below the requirement, the regulator can restrict the business.',{q:'{n} solvency margin IRA'});
+    add(I,'i_res','Check claims reserving and any comment from the auditor or actuary','Under-reserving flatters profit now and hurts later.',{});
+    add(I,'i_rein','Check how much it relies on reinsurers, and who they are',' A reinsurer that cannot pay leaves the insurer to carry the claim.',{});
+    add(I,'i_inv','Check the investment mix: bills and bonds, equities, property, unlisted holdings','Illiquid or overvalued assets can hide losses.',{j:'c-macro'});
+  } else if(kind==='reit'){
+    const R='For a property trust';
+    add(R,'r_nav','Compare the price with net asset value per unit','A large discount may be a bargain or a warning. Find out why.',{});
+    add(R,'r_dist','Check whether distributions are covered by rental income','A distribution paid from borrowing or from sales of property cannot continue.',{});
+    add(R,'r_ltv','Check borrowings against property value, and when the loans fall due','Debt that has to be refinanced at higher rates squeezes distributions.',{j:'c-macro'});
+    add(R,'r_occ','Check occupancy, rent collection and the length of leases','Empty buildings and late rent show up in income before they show up in the price.',{});
+    add(R,'r_mgr','Check the manager\'s fees and the valuations','Fees paid on asset value reward growth in assets, not in returns to holders.',{});
+  } else if(kind==='etf'){
+    const E='For a fund';
+    add(E,'e_track','Check what it tracks and how closely it has followed it','A fund that drifts from its benchmark is not delivering what it says.',{});
+    add(E,'e_fee','Check the fees and the spread when you buy and sell','Costs come out of your return every year.',{});
+    add(E,'e_liq','Check how often it trades','A fund you cannot sell at a fair price is a trap.',{j:'c-liq'});
+  } else {
+    const O='For an operating company';
+    add(O,'o_debt','Check borrowings: how much, when they fall due, and any covenants','Debt that falls due in a bad year is how good businesses get into trouble.',{});
+    add(O,'o_cash','Check that cash from operations follows profit','Profit that never turns into cash is a reason to ask questions.',{});
+    add(O,'o_conc','Check dependence on a few customers, products or suppliers','Losing one of them can change the whole picture.',{});
+    add(O,'o_fx','Check how much of its cost or revenue is in dollars, and what that means for the shilling','A weak shilling helps exporters and hurts importers.',{j:'c-macro'});
+    add(O,'o_reg','Check for regulatory, tax or court risk in the notes','These can arrive as a single large bill.',{});
+  }
+  return S;
+}
+function chkKindLabel(k){ return ({bank:'for a bank',ins:'for an insurer',reit:'for a property trust',etf:'for a fund',op:'for an operating company'})[k]; }
+function goCard(id){
+  const el=$(id); if(!el) return;
+  const sec=el.closest('section'); if(sec) openSection(sec.id,false);
+  if(el.classList.contains('folded')) el.classList.remove('folded');
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),250);
+}
+function cleanChk(all){
+  const out={}; if(!all||typeof all!=='object'||Array.isArray(all)) return out;
+  Object.keys(all).slice(0,400).forEach(t=>{
+    const k=String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,'').slice(0,14); if(!k) return;
+    const m=all[t]; if(!m||typeof m!=='object'||Array.isArray(m)) return;
+    const o={}; Object.keys(m).slice(0,60).forEach(id=>{ if(/^[a-z0-9_]{1,24}$/.test(id)&&/^\d{4}-\d{2}-\d{2}$/.test(String(m[id]||''))) o[id]=String(m[id]); });
+    if(Object.keys(o).length) out[k]=o;
+  });
+  return out;
+}
+function chkToggle(id,on){
+  if(!/^[a-z0-9_]{1,24}$/.test(id)) return;
+  if(!DB.chk) DB.chk={}; const m=DB.chk[CUR]||(DB.chk[CUR]={});
+  if(on) m[id]=thToday(); else delete m[id];
+  if(!Object.keys(m).length) delete DB.chk[CUR];
+  drawChecklist(); markDirty();
+}
+function chkReset(){
+  if(!(DB.chk&&DB.chk[CUR])) return toast('Nothing ticked yet');
+  if(!confirm('Clear every tick on the checklist for '+CUR+'?')) return;
+  pushUndo('clearing the checklist'); delete DB.chk[CUR]; drawChecklist(); markDirty();
+}
+function chkProgress(t){
+  const st=chkSteps(t), done=(DB.chk&&DB.chk[t])||{};
+  return {total:st.length,done:st.filter(x=>done[x.id]).length,left:st.filter(x=>!done[x.id])};
+}
+function drawChecklist(){
+  const box=$('chkList'); if(!box) return;
+  const st=chkSteps(CUR), done=(DB.chk&&DB.chk[CUR])||{}, nm=(meta(CUR)||[CUR,CUR])[1], q=encodeURIComponent;
+  $('chkKind').textContent=chkKindLabel(chkKind(CUR));
+  let g='', h='', k=0;
+  st.forEach(x=>{
+    if(x.g!==g){ g=x.g; h+=`<div class="chkg">${esc(g)}</div>`; }
+    const d=done[x.id]; if(d) k++;
+    const L=[];
+    if(x.j) L.push(`<button type="button" onclick="goCard('${x.j}')">Open it here</button>`);
+    if(x.q) L.push(`<a href="https://www.google.com/search?q=${q(x.q.replace('{n}','"'+nm+'"'))}" target="_blank" rel="noopener">Search for it</a>`);
+    if(x.nse) L.push('<a href="https://www.nse.co.ke/listed-company-announcements/" target="_blank" rel="noopener">NSE announcements</a>');
+    h+=`<div class="chkrow ${d?'done':''}"><input type="checkbox" ${d?'checked':''} onchange="chkToggle('${x.id}',this.checked)" aria-label="${esc(x.tx)}"><div class="b"><b>${esc(x.tx)}</b><span class="w">${esc(x.why)}</span>${L.length?`<div class="l">${L.join('')}</div>`:''}</div><span class="dt">${d?esc(d):''}</span></div>`;
+  });
+  box.innerHTML=h;
+  const p=$('fp-chk'); p.textContent=k+' of '+st.length; p.className='fillpill '+(k===st.length?'done':k?'part':'');
+}
+
+/* ============ RATES AND THE SHILLING ============ */
+function cleanMacro(o){
+  const out={cbr:null,tb91:null,infl:null,usd:null,usdYr:null,asOf:'',src:[],note:'',u:{}};
+  if(!o||typeof o!=='object'||Array.isArray(o)) return out;
+  ['cbr','tb91','infl','usd','usdYr'].forEach(k=>{ const v=yNum(o[k]); out[k]=(v!==null&&Math.abs(v)<1e5)?v:null; });
+  out.asOf=/^\d{4}-\d{2}-\d{2}$/.test(String(o.asOf||''))?String(o.asOf):'';
+  out.src=(Array.isArray(o.src)?o.src:[]).slice(0,10).map(pUrl).filter(Boolean);
+  out.note=pTxt(o.note,400);
+  if(o.u&&typeof o.u==='object') ['cbr','tb91','infl','usd','usdYr'].forEach(k=>{ if((o.u[k]===1||o.u[k]===true)&&out[k]!==null) out.u[k]=1; });
+  return out;
+}
+function macW(){ if(!DB.macro||typeof DB.macro!=='object'||DB.macro.cbr===undefined) DB.macro=cleanMacro(DB.macro); if(!DB.macro.u) DB.macro.u={}; return DB.macro; }
+function macUCount(){ return DB.macro&&DB.macro.u?Object.keys(DB.macro.u).length:0; }
+function cleanExpo(o){
+  const out={}; if(!o||typeof o!=='object'||Array.isArray(o)) return out;
+  const ok=['bank','ins','exp','imp','both','dom','rate'];
+  Object.keys(o).slice(0,400).forEach(t=>{ const k=String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,'').slice(0,14); if(k&&ok.includes(o[t])) out[k]=o[t]; });
+  return out;
+}
+function expoDefault(t){
+  if(isBank(t)) return 'bank'; if(isIns(t)) return 'ins';
+  return ({'Agricultural':'exp','Automobiles & Accessories':'imp','Energy & Petroleum':'imp','Manufacturing & Allied':'both','Construction & Allied':'both','Telecommunication':'both','Commercial & Services':'dom','REITs':'rate','Investment':'rate','Investment Services':'rate','Exchange Traded Funds':'rate'})[sectorOf(t)]||'dom';
+}
+function expoOf(t){ return (DB.expo&&DB.expo[t])||expoDefault(t); }
+function expoSet(v){ if(!DB.expo) DB.expo={}; if(v) DB.expo[CUR]=v; else delete DB.expo[CUR]; drawMacro(); markDirty(); }
+document.querySelectorAll('.min').forEach(el=>el.addEventListener('input',()=>{
+  const k=el.dataset.m, w=macW();
+  if(k==='asOf') w.asOf=/^\d{4}-\d{2}-\d{2}$/.test(el.value)?el.value:'';
+  else { const v=yNum(el.value); w[k]=(v!==null&&Math.abs(v)<1e5)?v:null; if(w.u[k]){ delete w.u[k]; el.classList.remove('aival'); } }
+  markDirty(); drawMacroRead();
+}));
+function macroLines(t){
+  const m=DB.macro||cleanMacro({}), ex=expoOf(t), rfv=rf(), facts=[];
+  if(m.cbr!==null) facts.push('central bank rate '+fmt(m.cbr,2)+'%');
+  if(m.tb91!==null) facts.push('91-day bill '+fmt(m.tb91,2)+'%');
+  facts.push('364-day bill '+fmt(rfv,2)+'%');
+  if(m.infl!==null) facts.push('inflation '+fmt(m.infl,1)+'%');
+  let usdl='';
+  if(m.usd!==null&&m.usdYr!==null&&m.usdYr>0){ const pc=(m.usd-m.usdYr)/m.usdYr*100; usdl=`The dollar went from ${fmt(m.usdYr,2)} to ${fmt(m.usd,2)} shillings over the year (${pc>=0?'+':''}${fmt(pc,1)}%, so the shilling is ${pc>0.05?'weaker':pc<-0.05?'stronger':'about unchanged'}).`; }
+  else if(m.usd!==null) usdl=`The dollar is at ${fmt(m.usd,2)} shillings.`;
+  if(m.usd!==null) facts.push('dollar '+fmt(m.usd,2));
+  const real=(m.infl!==null)?rfv-m.infl:null;
+  const T={
+    bank:`Banks earn the gap between what they lend at and what they pay depositors, and many hold a large share of their assets in government paper. With the bill at ${fmt(rfv,1)}%, ask how much of its income is interest on government securities, and whether borrowers are coping at these rates. Rising bad loans (see the NPL ratio) are the usual price of high rates.`,
+    ins:`Insurers earn on the investments behind their reserves, so a higher bill and bond yield lifts investment income over time. Rising yields also cut the market value of bonds already held. Ask what mix of bills, bonds, shares and property it holds.`,
+    exp:`This company earns dollars. A weaker shilling raises its shilling revenue if its costs are in shillings, and a stronger one does the opposite. ${usdl} Check which currency it sells in, how much of its cost is in dollars, and whether it hedges.`,
+    imp:`This company buys in dollars. A weaker shilling raises its costs, and the question is whether it can pass that on in its prices. ${usdl} Check how much of its cost of sales is imported and whether it has foreign-currency loans.`,
+    both:`This company both imports inputs and exports products, so a move in the shilling hits cost and revenue at once. ${usdl} Check which side is bigger and whether it hedges.`,
+    dom:`Mostly shillings in and shillings out, so the exchange rate matters less directly. Interest rates still matter through its borrowing costs and through what customers can afford to spend.`,
+    rate:`The value of property and funds tends to move against interest rates: when the risk-free bill yield rises, income from a building or a fund looks less attractive beside it. Compare its distribution yield with the ${fmt(rfv,1)}% bill.`};
+  let text=T[ex]||'';
+  const r=ratios(t);
+  if(!isBank(t)&&!isIns(t)&&has(r.de)&&r.de>1) text+=` Its debt is ${fmt(r.de,2)} times its equity, so changes in interest rates reach its profit more strongly.`;
+  return {facts:facts.join(', '),text,real,ex,usdl};
+}
+function drawMacroRead(){
+  const el=$('macRead'); if(!el) return;
+  const m=DB.macro||cleanMacro({}), L=macroLines(CUR), nU=macUCount();
+  const have=['cbr','tb91','infl','usd','usdYr'].filter(k=>m[k]!==null).length;
+  el.innerHTML=
+    `<ul class="yrflags">`+
+    `<li><span class="pill y">Now</span><span>${esc(L.facts.charAt(0).toUpperCase()+L.facts.slice(1))}.${m.asOf?' As at '+esc(m.asOf)+'.':''}</span></li>`+
+    (L.real!==null?`<li><span class="pill ${L.real>=0?'g':'r'}">Real return</span><span>The 364-day bill pays ${esc(fmt(L.real,1))} percentage points ${L.real>=0?'above':'below'} inflation. A share has to beat that, as well as the bill itself, to be worth the extra risk.</span></li>`:'')+
+    `<li><span class="pill g">${esc(({bank:'A lender',ins:'An investor',exp:'An exporter',imp:'An importer',both:'Imports and exports',dom:'Mostly local',rate:'Rate-sensitive'})[L.ex])}</span><span>${esc(L.text)}</span></li>`+
+    (nU?'<li><span class="pill y">Unchecked</span><span>Some of the figures above came from the AI and have not been checked.</span></li>':'')+
+    `</ul><p class="cp" style="margin:6px 0 0">${have<5?'Enter the rest of the figures above for a fuller picture. ':''}These are general tendencies, not a forecast and not advice about this company.</p>`;
+}
+function drawMacro(){
+  const box=$('c-macro'); if(!box) return;
+  const m=DB.macro||cleanMacro({});
+  box.querySelectorAll('.min').forEach(el=>{ const k=el.dataset.m; if(document.activeElement!==el) el.value=(m[k]===null||m[k]===undefined||m[k]==='')?'':m[k]; el.classList.toggle('aival',!!(m.u&&m.u[k])); });
+  $('macRf').textContent=fmt(rf(),2)+'%';
+  $('expoSel').value=(DB.expo&&DB.expo[CUR])||'';
+  const nU=macUCount(), have=['cbr','tb91','infl','usd','usdYr'].filter(k=>m[k]!==null).length, pill=$('fp-macro');
+  pill.textContent=nU?nU+' unchecked':have?have+' of 5':''; pill.className='fillpill '+(nU?'part':have===5?'done':'');
+  const P=prov(), on=$('apiKey').value.trim().length>10;
+  $('macStat').textContent=!on?'Link an account in section 10 first':!P.search?P.label+' cannot search, switch to Gemini or Claude':nU?nU+' waiting to be checked':'Ready. '+P.label+' will search';
+  drawMacroRead();
+}
+function macVerify(){
+  const nU=macUCount(); if(!nU) return toast('Nothing is waiting to be checked');
+  if(!confirm(`Mark the ${nU} AI-supplied rate figures as checked?\n\nOnly do this once you have compared them with the Central Bank of Kenya and the statistics bureau.`)) return;
+  pushUndo('marking the rates checked'); macW().u={}; drawMacro(); markDirty(); toast('Marked as checked');
+}
+function macClear(){
+  if(!macUCount()) return toast('No AI entries to clear');
+  pushUndo("the AI's rate figures"); const w=macW(); Object.keys(w.u).forEach(k=>{ w[k]=null; }); w.u={}; w.src=[]; w.note=''; drawMacro(); markDirty(); toast('AI entries removed');
+}
+async function aiMacro(){
+  const key=$('apiKey').value.trim(), out=$('macOut');
+  if(key.length<10){ toast('Link an AI account in section 10 first'); return openSection('s-ai',true); }
+  const P=prov(), model=$('aiModel').value.trim()||P.model;
+  out.classList.remove('hide');
+  if(!P.search){ out.innerHTML='<b style="color:var(--brick)">'+esc(P.label)+' cannot search from here.</b><div style="margin-top:6px;color:var(--ink-2)">Rates change every few weeks, and a model answering from memory will give old ones. Switch to Gemini or Claude in section 10, or type the figures in from the Central Bank of Kenya.</div>'; return; }
+  const b=parseFloat($('budget').value)||0; if(b&&spent>=b) return toast('Token budget used up. Raise it in section 10.');
+  const prompt=`Find the current Kenyan interest-rate and exchange-rate figures below. Search the web and prefer the Central Bank of Kenya (centralbank.go.ke) for rates and the shilling, and the Kenya National Bureau of Statistics (knbs.or.ke) for inflation.
+
+Return ONLY a JSON object. No prose, no markdown fences. Shape, with EXAMPLE numbers you must replace:
+{"cbr":0.0,"tb91":0.0,"infl":0.0,"usd":0.0,"usdYr":0.0,"asOf":"2026-01-31","sources":["https://..."],"unsure":["usdYr"],"notes":""}
+
+Meanings:
+  cbr: the Central Bank Rate set by the Monetary Policy Committee at its latest meeting, in percent.
+  tb91: the average yield on the 91-day Treasury bill at the most recent auction, in percent.
+  infl: Kenya's overall consumer price inflation for the latest month published, year on year, in percent.
+  usd: the Central Bank's indicative mean exchange rate, shillings per one US dollar, latest available.
+  usdYr: the same rate about twelve months before that date.
+  asOf: the date of the newest figure you used, YYYY-MM-DD.
+
+Rules: use null for anything you cannot confirm in a source. Do NOT estimate or use memory. Give each number to the precision the source gives. List in "unsure" any key you are less than confident about. Today is ${new Date().toISOString().slice(0,10)}.`;
+  $('macBtn').disabled=true; out.innerHTML='<span style="color:var(--ink-3)">'+esc(P.label)+' is searching…</span>';
+  const note=t=>{ out.innerHTML='<span style="color:var(--ochre-lite)">'+esc(t)+'</span>'; };
+  try{
+    const body=P.researchBody(model,prompt);
+    if(body.max_tokens) body.max_tokens=2500; if(body.generationConfig) body.generationConfig.maxOutputTokens=2500;
+    const j=await callAPI(P,model,key,body,note);
+    const raw=P.text(j); spent+=P.used(j)||0; searches+=(P.searches?P.searches(j):0); drawTokens();
+    const o=profJson(raw); if(!o||typeof o!=='object'||Array.isArray(o)) throw new Error('The reply was not usable JSON. Raw start: '+String(raw).slice(0,140));
+    const inc=cleanMacro(Object.assign({},o,{u:null,src:o.sources,note:o.notes}));
+    const keys=['cbr','tb91','infl','usd','usdYr'], any=keys.some(k=>inc[k]!==null);
+    if(!any) throw new Error('It found no figure it could confirm. Type them in from the Central Bank of Kenya instead.');
+    pushUndo('the AI rate figures'); const w=macW(), got=[], kept=[];
+    keys.forEach(k=>{ if(inc[k]===null) return; if(w[k]!==null&&!w.u[k]){ kept.push(k); return; } w[k]=inc[k]; w.u[k]=1; got.push(k); });
+    if(inc.asOf&&got.length) w.asOf=inc.asOf;
+    w.src=(inc.src||[]).concat(w.src||[]).filter((u,i,a)=>a.indexOf(u)===i).slice(0,10); if(inc.note) w.note=inc.note;
+    drawMacro(); markDirty();
+    const lab={cbr:'central bank rate',tb91:'91-day bill',infl:'inflation',usd:'dollar now',usdYr:'dollar a year ago'};
+    const un=(Array.isArray(o.unsure)?o.unsure:[]).map(String).filter(k=>got.includes(k));
+    out.innerHTML=`<b style="color:var(--bottle-lite)">${got.length} figure${got.length===1?'':'s'} filled, none checked yet</b><div style="margin-top:6px;color:var(--ink-2)">${got.map(k=>esc(lab[k])).join(', ')||'nothing new'}</div>`+
+      (kept.length?`<div style="margin-top:8px;color:var(--ink-3)">Left alone because you had typed them: ${kept.map(k=>esc(lab[k])).join(', ')}.</div>`:'')+
+      (un.length?`<div style="margin-top:8px;color:var(--brick)"><b>It flagged these as shaky:</b> ${un.map(k=>esc(lab[k])).join(', ')}.</div>`:'')+
+      (inc.note?`<div style="margin-top:8px;color:var(--ink-3)">Its note: ${esc(inc.note)}</div>`:'')+
+      (inc.src.length?`<div class="lnks" style="margin-top:8px">${inc.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,44))} &#8599;</a>`).join('')}</div>`:'<div style="margin-top:8px;color:var(--brick)">It gave no sources. Treat these as unproven.</div>');
+  }catch(err){
+    const why=explain429(err.info);
+    out.innerHTML='<b style="color:var(--brick)">'+esc(String(err.message).slice(0,300))+'</b>'+(why?'<div style="margin-top:8px;color:var(--ink-2)">'+why+'</div>':'')+'<div style="margin-top:8px;color:var(--ink-3)">Nothing was changed.</div>';
+  }
+  $('macBtn').disabled=false; drawMacro();
+}
+
+/* ============ SOURCE LOG ============ */
+function cleanSrcs(all){
+  const out={}; if(!all||typeof all!=='object'||Array.isArray(all)) return out;
+  Object.keys(all).slice(0,400).forEach(t=>{
+    const k=String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,'').slice(0,14); if(!k||!Array.isArray(all[t])) return;
+    const list=all[t].slice(0,60).map(e=>{
+      if(!e||typeof e!=='object') return null;
+      const fs=(Array.isArray(e.fs)?e.fs:[]).slice(0,30).map(x=>String(x)).filter(x=>/^[A-Za-z0-9_*]{1,16}$/.test(x));
+      const u=pUrl(e.u), n=pTxt(e.n,120), d=/^\d{4}-\d{2}-\d{2}$/.test(String(e.d||''))?String(e.d):'';
+      if(!fs.length||!(u||n)) return null;
+      return {fs,u,n,d,by:e.by==='ai'?'ai':'you'};
+    }).filter(Boolean);
+    if(list.length) out[k]=list;
+  });
+  return out;
+}
+function srcLabel(k){ if(k==='*') return 'all figures'; if(k==='yrs') return 'the financial record'; if(k==='prof') return 'the company profile'; return FLD[k]||((typeof AIFIELDS!=='undefined'&&AIFIELDS[k])?AIFIELDS[k].split(',')[0]:k); }
+function srcCover(t){
+  const keys=Object.keys(aiFields(t)).filter(k=>k!=='asOf'&&k!=='period'&&has(d(t)[k]));
+  const E=(DB.srcs&&DB.srcs[t])||[];
+  const cov=(k,by)=>E.some(e=>(!by||e.by===by)&&(e.fs.includes(k)||e.fs.includes('*')));
+  const you=keys.filter(k=>cov(k,'you')), aiOnly=keys.filter(k=>!cov(k,'you')&&cov(k,'ai')), none=keys.filter(k=>!cov(k));
+  return {total:keys.length,you:you.length,aiOnly:aiOnly.length,none};
+}
+function srcAdd(){
+  const f=$('srF').value, u=String($('srU').value||'').trim(), nn=pTxt($('srN').value,120);
+  if(u&&!pUrl(u)) return toast('The link must start with http:// or https://');
+  if(!u&&!nn) return toast('Add a link or say what the source is');
+  if(!DB.srcs) DB.srcs={}; const w=DB.srcs[CUR]||(DB.srcs[CUR]=[]);
+  w.unshift({fs:[f],u:pUrl(u),n:nn,d:thToday(),by:'you'}); DB.srcs[CUR]=w.slice(0,60);
+  $('srU').value=''; $('srN').value=''; drawSources(); markDirty(); toast('Source recorded');
+}
+function srcDel(i){ const w=(DB.srcs&&DB.srcs[CUR])||[]; pushUndo('removing a source'); w.splice(i,1); if(!w.length) delete DB.srcs[CUR]; drawSources(); markDirty(); }
+function srcRecordAI(t,got,urls){
+  const fs=(got||[]).filter(k=>k!=='asOf'&&k!=='period'); if(!fs.length) return;
+  const list=(Array.isArray(urls)?urls:[]).map(pUrl).filter(Boolean).slice(0,6);
+  if(!DB.srcs) DB.srcs={}; const w=DB.srcs[t]||(DB.srcs[t]=[]);
+  (list.length?list:['']).forEach(u=>w.unshift({fs:fs.slice(0,30),u,n:u?'Named by the AI search':'AI search that named no source',d:thToday(),by:'ai'}));
+  DB.srcs[t]=w.slice(0,60); drawSources(); markDirty();
+}
+function drawSources(){
+  const box=$('c-src'); if(!box) return;
+  const sel=$('srF'), keep=sel.value;
+  const opts=[['*','All the figures on this counter'],['yrs','The financial record'],['prof','The company profile']].concat(Object.keys(aiFields(CUR)).filter(k=>k!=='asOf'&&k!=='period').map(k=>[k,srcLabel(k)]));
+  sel.innerHTML=opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join(''); if(opts.some(o=>o[0]===keep)) sel.value=keep;
+  const c=srcCover(CUR), E=(DB.srcs&&DB.srcs[CUR])||[];
+  $('srcCover').innerHTML = !c.total ? '<p class="cp">Enter some figures first, then record where they came from.</p>'
+    : `<p class="cp" style="margin:0 0 4px"><b>${c.you} of ${c.total}</b> figures have a source you recorded${c.aiOnly?`, and ${c.aiOnly} only have a source the AI named`:''}. ${c.none.length?`${c.none.length} have none.`:'Every figure has a source.'}</p>`+
+      (c.none.length?`<div class="chips">${c.none.slice(0,16).map(k=>`<button class="ghost" style="padding:2px 8px;font-size:11.5px" onclick="$('srF').value='${esc(k)}';$('srN').focus()">${esc(srcLabel(k))}</button>`).join('')}${c.none.length>16?`<span class="cp">and ${c.none.length-16} more</span>`:''}</div>`:'');
+  $('srcList').innerHTML=E.map((e,i)=>`<div class="srcrow"><span class="mono">${esc(e.d||'')}</span><span class="pill ${e.by==='ai'?'y':'g'}">${e.by==='ai'?'AI':'You'}</span><span>${e.fs.includes('*')?'All figures':esc(e.fs.slice(0,6).map(srcLabel).join(', '))+(e.fs.length>6?' and '+(e.fs.length-6)+' more':'')}</span><span>${e.u?`<a href="${esc(e.u)}" target="_blank" rel="noopener noreferrer" style="color:var(--bottle-lite)">${esc(e.n||e.u.replace(/^https?:\/\/(www\.)?/,'').slice(0,48))} &#8599;</a>`:esc(e.n)}</span><button class="ghost x" onclick="srcDel(${i})">Remove</button></div>`).join('');
+  const p=$('fp-src'); p.textContent=c.total?(c.you+c.aiOnly)+' of '+c.total:''; p.className='fillpill '+(c.total&&c.none.length===0&&c.aiOnly===0?'done':c.total&&c.you+c.aiOnly>0?'part':'');
+}
+
+/* ============ OWNERSHIP AND GOVERNANCE READ ============
+   Facts read off the profile you (or the AI, unchecked) entered. These are prompts to look closer,
+   never a verdict, and every one says what it was worked out from. */
+function profInsights(t){
+  const p=profGet(t), f=[]; if(!p) return f;
+  const hs=(p.holders||[]).filter(x=>x.p!==null).slice().sort((a,b)=>b.p-a.p);
+  if(hs.length){
+    const top=hs[0], sum=hs.reduce((a,x)=>a+x.p,0);
+    if(top.p>=50) f.push({c:'y',tag:'Control',txt:`${top.n} holds ${fmt(top.p,1)}%, which is enough to carry any ordinary vote on its own. Other shareholders have little say in who runs the company.`});
+    else if(top.p>=25) f.push({c:'y',tag:'Blocking stake',txt:`${top.n} holds ${fmt(top.p,1)}%. A special resolution needs 75% of the votes, so a holder with more than a quarter can block one.`});
+    if(sum<=100) f.push({c:sum>=70?'y':'g',tag:'Free float',txt:`The holders listed add up to ${fmt(sum,1)}%, which leaves about ${fmt(100-sum,1)}% with smaller shareholders. That is the part most likely to trade. It is only as right as your list is complete.`});
+    if(hs.some(x=>/government|treasury|national social security|nssf|state corporation|public service/i.test(x.n))) f.push({c:'y',tag:'State owner',txt:'A government body or state fund is a major owner. Policy and politics can affect dividends, pricing and appointments.'});
+  }
+  const ds=p.dirs||[];
+  if(ds.length>=3 && !ds.some(x=>/independent/i.test(x.r))) f.push({c:'y',tag:'Independence',txt:`${ds.length} directors are listed and none is described as independent. Check the roles in the annual report.`});
+  if(ds.length&&ds.length<5) f.push({c:'y',tag:'Small board',txt:`Only ${ds.length} director${ds.length===1?'':'s'} listed. Either the list is incomplete or the board is small.`});
+  if(p.ceo&&p.chair&&p.ceo.toLowerCase()===p.chair.toLowerCase()) f.push({c:'r',tag:'One person',txt:'The chairman and the chief executive are the same person, so no one on the board is placed to challenge the executive.'});
+  const nu=profUCount(t); if(f.length&&nu) f.push({c:'y',tag:'Unchecked',txt:'Some of what these points rest on came from the AI and has not been checked.'});
+  return f;
+}
+function drawProfRead(){
+  const el=$('profRead'); if(!el) return;
+  const f=profInsights(CUR);
+  el.innerHTML=f.length?`<div class="ch" style="margin:14px 0 2px">What the profile suggests looking at</div><ul class="yrflags">${f.map(x=>`<li><span class="pill ${x.c}">${esc(x.tag)}</span><span>${esc(x.txt)}</span></li>`).join('')}</ul>`:'';
+}
+
+/* ============ ONE-PAGE SUMMARY ============ */
+function printOnePage(){
+  const t=CUR, m=meta(t), v=verdict(t), b=band(v.score), r=ratios(t), c=d(t), L=liquidity(t), E=expectedReturn(t);
+  const p=profGet(t), th=(DB.thesis||{})[t]||null, Y=yrCalc(t);
+  const nUnch=aiCount(t)+profUCount(t)+yrUCount(t);
+  const wide=v.score!==null&&v.spread>14;
+  const sc=v.score===null?'No score yet':(wide?Math.round(v.lo)+'–'+Math.round(v.hi)+' (too little to call)':Math.round(v.score)+' / 100 – '+b.t);
+  const F=(v,dp,suf)=>has(v)?fmt(v,dp)+(suf||''):'\u2014';
+  const rowsR=[['Price, KES',F(n(c.price),2)],['Market cap, KES bn',F(r.mcap,1)],['P/E',r.pe===-1?'loss':F(r.pe,2,'\u00d7')],['P/B',F(r.pb,2,'\u00d7')],['Dividend yield',F(r.yld,1,'%')],['Payout',F(r.pay,0,'%')],['Return on equity',F(r.roe,1,'%')],['Profit margin',F(r.marg,1,'%')],['Revenue growth',F(r.rg,1,'%')],['Debt to equity',F(r.de,2,'\u00d7')]];
+  if(isBank(t)) rowsR.push(['Bad loans (NPL)',F(r.npl,1,'%')],['Capital adequacy',F(r.car,1,'%')],['Cost to income',F(r.cti,1,'%')]);
+  if(isIns(t)) rowsR.push(['Combined ratio',F(r.combined,1,'%')],['Solvency',F(r.solv,0,'%')]);
+  const tbl=rowsR.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`).join('');
+  let yr='';
+  if(Y&&Y.list.length){
+    yr=`<h2>Five-year record</h2><table><tr><th>Year</th><th>Revenue (KES m)</th><th>Profit (KES m)</th><th>EPS</th><th>Dividend</th><th>Payout</th></tr>`+
+      Y.list.map(x=>`<tr><td>${x.y===null?'':x.y}</td><td>${x.rev===null?'—':esc(fmt(x.rev,0))}</td><td>${x.ni===null?'—':esc(fmt(x.ni,0))}</td><td>${x.eps===null?'—':esc(fmt(x.eps,2))}</td><td>${x.dps===null?'—':esc(fmt(x.dps,2))}</td><td>${x.pay===null?'—':esc(fmt(x.pay,0))+'%'}</td></tr>`).join('')+'</table>'+
+      (Y.flags.length?'<ul>'+Y.flags.slice(0,6).map(f=>`<li>${esc(f.txt)}</li>`).join('')+'</ul>':'');
+  }
+  let pr='';
+  if(p&&profHas(p)){
+    const who=[['Chief executive',p.ceo],['Chairman',p.chair],['Finance director',p.cfo],['Auditor',p.auditor],['Year-end',p.yearEnd],['Head office',p.hq]].filter(a=>a[1]);
+    pr=`<h2>The company</h2>${p.biz?`<p>${esc(p.biz)}</p>`:''}`+(who.length?`<p>${who.map(a=>`<b>${esc(a[0])}:</b> ${esc(a[1])}`).join(' &nbsp;&middot;&nbsp; ')}</p>`:'')+
+      ((p.holders||[]).length?`<p><b>Major shareholders:</b> ${p.holders.map(h=>esc(h.n)+(h.p!==null?' '+esc(fmt(h.p,1))+'%':'')).join('; ')}</p>`:'')+
+      ((p.dirs||[]).length?`<p><b>Board:</b> ${p.dirs.map(h=>esc(h.n)+(h.r?' ('+esc(h.r)+')':'')).join('; ')}</p>`:'')+
+      ((p.news||[]).length?`<p><b>Recent news:</b></p><ul>${p.news.slice(0,5).map(x=>`<li>${x.d?esc(x.d)+' – ':''}${esc(x.h)}</li>`).join('')}</ul>`:'')+
+      ((p.risks||[]).length?`<p><b>Disclosed risks:</b></p><ul>${p.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(p.asOf?`<p style="color:#555">Profile information as at ${esc(p.asOf)}.</p>`:'');
+  }
+  let tn='';
+  if(th&&(th.why||th.sell||th.buy!==null||th.rev)){
+    const nl=x=>esc(x).replace(/\n/g,'<br>');
+    tn=`<h2>My thesis</h2>${th.why?`<p><b>Why I would own it:</b><br>${nl(th.why)}</p>`:''}${th.sell?`<p><b>What would make me sell:</b><br>${nl(th.sell)}</p>`:''}`+
+      (th.buy!==null?`<p><b>I would buy below:</b> KES ${esc(fmt(th.buy,2))}</p>`:'')+(th.rev?`<p><b>Review on:</b> ${esc(th.rev)}</p>`:'');
+  }
+  const liq=L&&L.band?({thin:'thin: selling may be hard',light:'light',ok:'tradeable',deep:'deep'})[L.band]:'not known';
+  const er=E?`${fmt(E.er,1)}% a year, against ${fmt(rf(),1)}% on a 364-day Treasury bill`:'not enough entered';
+  const yc=yrCalc(t), ac=(DB.acts&&DB.acts[t])?DB.acts[t].list:[], ml=macroLines(t), mm=DB.macro||cleanMacro({}), cp=chkProgress(t), cg=changesSince(t), scv=srcCover(t);
+  const divP=(yc&&yc.dn)?`<h2>Dividend record</h2><p>A dividend was paid in ${yc.paid} of the ${yc.dn} years entered${yc.g.dps!==null?'; it has grown '+esc(pctTxt(yc.g.dps))+' a year':''}.</p>${yc.flags.filter(f=>f.tag==='Cut'||f.tag==='Skipped'||f.tag==='Uncovered').length?'<ul>'+yc.flags.filter(f=>f.tag==='Cut'||f.tag==='Skipped'||f.tag==='Uncovered').slice(0,4).map(f=>'<li>'+esc(f.txt)+'</li>').join('')+'</ul>':''}`:'';
+  const actP=ac.length?`<h2>Corporate actions</h2><ul>${ac.slice(0,5).map(x=>'<li>'+esc(x.d)+': '+esc(actDesc(x,t))+'</li>').join('')}</ul>`:'';
+  const hasM=['cbr','tb91','infl','usd'].some(k=>mm[k]!==null);
+  const macP=hasM?`<h2>Rates and the shilling</h2><p>${esc(ml.facts.charAt(0).toUpperCase()+ml.facts.slice(1))}${mm.asOf?' (as at '+esc(mm.asOf)+')':''}.</p><p>${esc(ml.text)}</p>`:'';
+  const chkP=cp.done?`<h2>Research checklist</h2><p>${cp.done} of ${cp.total} steps done.${cp.left.length?' Still to do: '+esc(cp.left.slice(0,6).map(x=>x.tx.replace(/:.*$/,'')).join('; '))+(cp.left.length>6?' and '+(cp.left.length-6)+' more':'')+'.':''}</p>`:'';
+  const chgP=(cg&&!cg.old&&cg.list.length)?`<h2>Changed since the last review (${esc(((DB.thesis||{})[t]||{saw:{}}).saw.d)})</h2><ul>${cg.list.slice(0,8).map(x=>'<li>'+esc(x.txt)+'</li>').join('')}</ul>`:'';
+  const urls=[]; ((DB.srcs&&DB.srcs[t])||[]).forEach(e=>{ if(e.u) urls.push(e.u); }); ((p&&p.src)||[]).forEach(u=>urls.push(u)); ((yrGet(t)&&yrGet(t).src)||[]).forEach(u=>urls.push(u));
+  const uq=urls.filter((u,i,a)=>a.indexOf(u)===i).slice(0,8);
+  const srcP=(scv.total||uq.length)?`<h2>Sources</h2><p>${scv.total?scv.you+' of '+scv.total+' figures have a source recorded by the person who printed this'+(scv.aiOnly?'; '+scv.aiOnly+' more only have one named by an AI search':'')+'.':''}</p>${uq.length?'<ul>'+uq.map(u=>'<li>'+esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,80))+'</li>').join('')+'</ul>':''}`:'';
+  let op=document.getElementById('onepage'); if(!op){ op=document.createElement('div'); op.id='onepage'; document.body.appendChild(op); }
+  op.innerHTML=`<h1>${esc(m?m[1]:t)} (${esc(t)})</h1><p class="sub">${esc(sectorOf(t))} &middot; Nairobi Securities Exchange &middot; printed ${esc(thToday())} from The Counter Desk</p>
+    ${nUnch?`<div class="warn">${nUnch} figure${nUnch===1?'':'s'} on this page came from an AI and ${nUnch===1?'has':'have'} not been checked. Confirm against the sources before relying on ${nUnch===1?'it':'them'}.</div>`:''}
+    <div class="two"><div><div class="big">${esc(sc)}</div><p>Can you sell it: ${esc(liq)}</p><p>Expected return: ${esc(er)}</p></div><div><table>${tbl}</table></div></div>
+    ${yr}${divP}${actP}${pr}${macP}${tn}${chgP}${chkP}${srcP}
+    <div class="foot">Research notes, not financial advice. The score is arithmetic on the figures entered by the person who printed this page and is only as good as those figures. The Counter Desk is independent and is not affiliated with the Nairobi Securities Exchange or any listed company.</div>`;
+  document.body.classList.add('opp');
+  const done=()=>{ document.body.classList.remove('opp'); window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done);
+  setTimeout(()=>{ try{ window.print(); }catch(e){ done(); } },60);
+}
+
 /* ============ AI RESEARCH ============
    The AI does the fetching and reading. It does not get to be believed. Every value it
    returns is held as "unchecked" until a human confirms it, the fields are marked, and
@@ -5346,6 +6939,7 @@ Rules — a wrong number here becomes somebody's money, so read these:
     if(o.asOf && /^\d{4}-\d{2}-\d{2}$/.test(o.asOf)){ c.asOf=o.asOf; map.asOf=1; got.push('asOf'); }
     if(o.period){ c.period=String(o.period).slice(0,12); map.period=1; got.push('period'); }
     fillForm(); drawAll();
+    try{ srcRecordAI(CUR,got,o.sources); }catch(e){}
     const srcs=(o.sources||[]).filter(u=>/^https?:\/\//.test(u)).slice(0,8);
     const unsure=(o.unsure||[]).filter(x=>got.includes(x));
     $('aiFillOut').innerHTML =
@@ -6162,7 +7756,7 @@ if(DB.ext&&DB.ext.prefs&&window.__setPrefs)window.__setPrefs(DB.ext.prefs);if(wi
 <li><b>AI options.</b> Gemini first, a free local model through Ollama with a setup guide, and a no-key Google AI Mode route.</li>
 <li><b>Dashboard hero, treemap and chart upgrades</b>, a left sidebar with icons, and a new app icon.</li></ul>
 <div class="row"><button type="button" id="wnX" class="pri">Got it</button></div></div></div>
-<div class="disc2" id="disc2">Counter Desk is an independent research aid. It is not affiliated with or endorsed by the Nairobi Securities Exchange, and it is not financial advice. Check every figure against the company's filings. <a href="terms.html" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a> &middot; <span id="verTxt"></span></div>
+<div class="disc2" id="disc2">Counter Desk is an independent research aid. It is not affiliated with or endorsed by the Nairobi Securities Exchange, and it is not financial advice. Check every figure against the company's filings. <a href="terms" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a> &middot; <span id="verTxt"></span></div>
 <div id="abt"><h3>About</h3><p class="stat" id="abV"></p><div class="row"><button class="btn" id="abW" type="button">What is new</button><button class="btn" id="abU" type="button">Check for updates</button></div><p class="stat" id="abS"></p></div>
 <script>
 (function(){

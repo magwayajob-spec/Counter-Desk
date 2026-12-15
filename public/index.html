@@ -98,7 +98,7 @@ header.top.stuck{border-bottom-color:var(--line)}
 .tile h4{margin:0 0 8px;font:600 12.5px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
 .tile .big{font:700 34px Georgia,serif;color:var(--ink);line-height:1.1}.tile .big small{font:500 15px system-ui;color:var(--ink3)}
 .tile .say{font-size:14.5px;margin:8px 0 0;color:var(--ink2)}.tile .cant{font-size:12.5px;color:var(--ink3);margin:8px 0 0;border-top:1px dashed var(--line);padding-top:8px}
-.tile .badge{position:absolute;right:14px;top:14px;font-size:11.5px;font-weight:700;color:var(--st);border:1px solid var(--st);border-radius:99px;padding:2px 9px}
+.tile .thead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 12px;margin:0 0 8px}.tile .thead h4{margin:0;flex:1 1 150px;min-width:0}.tile .badge{flex:none;white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--st);border:1px solid var(--st);border-radius:99px;padding:2px 9px}
 .note{font-size:13px;color:var(--ink3);margin-top:14px}
 .get{background:radial-gradient(900px 400px at 85% 0,var(--glow),transparent 60%),var(--bg)}
 .gsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}.gs{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative;transition:.3s}
@@ -268,7 +268,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
       <div class="card"><span class="ic">▣</span><h3>Stored on your device</h3><p>Without an account, your figures, notes and holdings stay in your browser. We never receive them.</p></div>
       <div class="card"><span class="ic">☁</span><h3>Accounts are optional</h3><p>An account keeps a copy of your desk on our server so it follows you across devices. That copy is not end-to-end encrypted. You can delete it any time.</p></div>
       <div class="card"><span class="ic">◍</span><h3>No ads, no snooping</h3><p>We count anonymous visits and installs, never what you type. Browsers that send &ldquo;Do Not Track&rdquo; are not counted.</p></div>
-      <div class="card"><span class="ic">⚑</span><h3>Honest limits</h3><p>It says when it knows too little, marks anything unchecked, and says plainly that it is not advice. Read the <a href="/app/privacy.html">Privacy notice</a>.</p></div>
+      <div class="card"><span class="ic">⚑</span><h3>Honest limits</h3><p>It says when it knows too little, marks anything unchecked, and says plainly that it is not advice. Read the <a href="/app/privacy">Privacy notice</a>.</p></div>
     </div></div>
 </section>
 
@@ -278,7 +278,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
     <div class="gsteps rv">
       <div class="gs open" id="gs1"><div class="num">1</div><h3>Try the demo</h3><p id="gs1t">Change the price, earnings and dividend in <a href="#demo">the demo above</a>.</p></div>
       <div class="gs locked" id="gs2"><div class="num">2</div><h3>Read the one important thing</h3>
-        <label class="agree"><input type="checkbox" id="agree" disabled><span>I understand Counter Desk is a research tool and not financial advice, and I accept the <a href="/app/terms.html" target="_blank" rel="noopener">Terms of use</a> and <a href="/app/privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</span></label></div>
+        <label class="agree"><input type="checkbox" id="agree" disabled><span>I understand Counter Desk is a research tool and not financial advice, and I accept the <a href="/app/terms" target="_blank" rel="noopener">Terms of use</a> and <a href="/app/privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label></div>
       <div class="gs locked" id="gs3"><div class="num">3</div><h3>Install</h3><p id="gs3t">Unlocks after steps 1 and 2.</p><button class="btn primary lg" id="installBtn" type="button" disabled>Install Counter Desk</button></div>
     </div>
     <div class="plat rv" id="plat">
@@ -305,13 +305,23 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
       <details><summary>Which devices does it work on?</summary><p>Android, iPhone and iPad, and Windows, Mac or Linux computers, in a current browser. Installing is optional.</p></details>
       <details><summary>Is it connected to the NSE?</summary><p>No. Counter Desk is independent and is not affiliated with, endorsed by or sponsored by the Nairobi Securities Exchange or any listed company.</p></details>
       <details><summary>Can I delete my data?</summary><p>Yes. Without an account your data is only in your browser; clearing it removes it. With an account you can delete the account and its saved copy from the account window.</p></details>
-      <details><summary>How do I report a problem or suggest something?</summary><p>Use the <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">feedback form</a>, or email <a href="mailto:jobkaranjamaigwa@gmail.com">jobkaranjamaigwa@gmail.com</a>.</p></details>
+      <details><summary>How do I report a problem or suggest something?</summary><p>Use the <a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">feedback form</a>, or email <a href="mailto:counterdesk.support@gmail.com">counterdesk.support@gmail.com</a>.</p></details>
     </div></div>
 </section>
 
 <section id="new">
   <div class="wrap"><div class="center rv"><span class="eyebrow">What&rsquo;s new</span><h2>Recent updates.</h2></div>
     <div class="tl rv">
+      <div><b>A research checklist for each counter</b><p>The steps a careful reader takes, different for a bank, an insurer, a property trust or an ordinary company: the annual report, the auditor, the board, the dividend, who owns it.</p></div>
+      <div><b>Dividend history and corporate actions</b><p>Ten years of dividends with payout, cover and any cut, joined to your calendar, and notes for bonus and rights issues so old per-share figures are not compared wrongly.</p></div>
+      <div><b>What changed since you last looked</b><p>A new chief executive, a different big shareholder, fresh news or a changed dividend, listed for each counter you have reviewed.</p></div>
+      <div><b>Rates, the shilling and a source log</b><p>The central bank rate, bills, inflation and the dollar beside each counter, and a record of where every figure came from.</p></div>
+      <div><b>Your thesis, and a review date</b><p>Write down why you would own a counter and what would make you sell, then see what has moved since you last reviewed it.</p></div>
+      <div><b>A one-page printed summary</b><p>The verdict, key ratios, five-year record, company profile and your notes on one page, with a warning if anything came from an unchecked AI lookup.</p></div>
+      <div><b>A five-year record</b><p>Five years of revenue, profit, earnings and dividends, with growth, payout and dividend cover worked out, and a warning when a dividend was cut or skipped.</p></div>
+      <div><b>Compare counters side by side</b><p>Put up to four counters from any sector in one table, with the best figure in each row shaded.</p></div>
+      <div><b>A company profile</b><p>Who runs the company, who owns it, who sits on the board and what has been announced lately. Fill it in by hand, or let the optional AI lookup search for it. Anything the AI fills is marked unchecked until you confirm it.</p></div>
+      <div><b>A unit converter for the accounts</b><p>Type a figure the way the annual report prints it, in thousands, millions or billions, and it is converted to the unit each box expects.</p></div>
       <div><b>A website and an install guide</b><p>Counter Desk now has its own website, and the app lives at /app/. Your saved desk is kept.</p></div>
       <div><b>A clear welcome, Terms and Privacy notice</b><p>On first launch the app says it is a research tool, asks you to accept the Terms, and lets you choose whether to make an account.</p></div>
       <div><b>Optional accounts</b><p>Sign in with an email and password to keep your desk in step across devices.</p></div>
@@ -322,7 +332,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
 
 <section style="background:var(--bg2);border-top:1px solid var(--line);padding:70px 0">
   <div class="wrap center rv"><span class="eyebrow">Talk to us</span><h2>Found a bug? Missing something?</h2><p class="lead">Tell us what is wrong, confusing or missing. Real people read it.</p>
-    <div class="contact"><a class="btn primary lg" href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Send feedback</a><a class="btn lg" href="mailto:jobkaranjamaigwa@gmail.com">Email us</a></div></div>
+    <div class="contact"><a class="btn primary lg" href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Send feedback</a><a class="btn lg" href="mailto:counterdesk.support@gmail.com">Email us</a></div></div>
 </section>
 </main>
 
@@ -331,7 +341,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
     <div class="fgrid">
       <div><a class="brand" href="#top"><img src="/app/icon-192.png" alt="" width="36" height="36"><span>Counter Desk</span></a><p style="margin:12px 0 0;max-width:36ch">Plain-language research for people studying NSE-listed companies.</p></div>
       <ul><li><a href="/app/">Open the app</a></li><li><a href="#get">Install</a></li><li><a href="#faq">FAQ</a></li></ul>
-      <ul><li><a href="/app/terms.html">Terms of use</a></li><li><a href="/app/privacy.html">Privacy notice</a></li><li><a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a></li></ul>
+      <ul><li><a href="/app/terms">Terms of use</a></li><li><a href="/app/privacy">Privacy notice</a></li><li><a href="https://forms.gle/ZDHZuTKcsfHvHHMR7" target="_blank" rel="noopener">Feedback</a></li></ul>
     </div>
     <p class="disc"><b>Research tool, not financial advice.</b> Nothing on this website or in the app is an offer, a recommendation, or a solicitation to buy or sell any security, and nothing is legal or tax advice. Investments can fall in value. Check figures against company filings and speak to a licensed adviser before you invest. Counter Desk is independent and is not affiliated with, endorsed by or sponsored by the Nairobi Securities Exchange or the Capital Markets Authority. Company names and tickers belong to their owners and are used only to identify them.</p>
     <p class="disc">&copy; 2026 Job Karanja Maigwa. All rights reserved.</p>
@@ -385,7 +395,7 @@ function calc(i){var p=i.price,r={ok:isFinite(p)&&p>0};
   r.payout=(i.eps>0&&isFinite(i.dps))?i.dps/i.eps*100:null;
   r.pb=(i.bv>0&&p>0)?p/i.bv:null;r.roe=(i.bv>0&&isFinite(i.eps))?i.eps/i.bv*100:null;return r;}
 function f1(x){return x.toFixed(1);}
-function tile(id,cls,badge,h,big,say,cant){var el=$(id);el.className='tile '+cls;el.innerHTML='<span class="badge">'+badge+'</span><h4>'+h+'</h4><div class="big">'+big+'</div><p class="say">'+say+'</p><p class="cant">'+cant+'</p>';}
+function tile(id,cls,badge,h,big,say,cant){var el=$(id);el.className='tile '+cls;el.innerHTML='<div class="thead"><h4>'+h+'</h4><span class="badge">'+badge+'</span></div><div class="big">'+big+'</div><p class="say">'+say+'</p><p class="cant">'+cant+'</p>';}
 function renderDemo(){
   var i={price:parseFloat($('inPrice').value),eps:parseFloat($('inEps').value),dps:parseFloat($('inDps').value),bv:parseFloat($('inBv').value),tb:parseFloat($('inTb').value)},r=calc(i),tb=isFinite(i.tb)?i.tb:0;
   if(!r.ok){['tPE','tDY','tPO','tPB'].forEach(function(id){$(id).className='tile na';$(id).innerHTML='<h4>Waiting</h4><p class="say">Enter a share price above zero.</p>';});return r;}
