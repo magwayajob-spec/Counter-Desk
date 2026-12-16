@@ -12,65 +12,16 @@ src/auth.js            optional accounts (email + password) and saved desks, in 
 wrangler.jsonc         Worker settings (name must match your Worker: my-nse-research-app)
 
 WHAT CHANGED IN 1.6.0
-  - App: "Research checklist" card (section 05). A list of steps per counter - read the annual report, check the
-    auditor's opinion, board changes, dividend history, who owns it, can you sell it - with extra steps for
-    banks, insurers, property trusts, funds and ordinary companies. Tick steps off; each shows the date. Many
-    steps open the right card or run a search.
-  - App: "Dividend history" card (section 03), joined to the dates calendar in section 13. Each year shows the
-    dividend, change, payout, cover and whether it was raised, held, cut or skipped, plus the next book closure.
-  - App: the financial record now takes up to ten years, adds margin, revenue growth and EPS growth columns, and
-    small ROE and margin charts. "Look up ten years" uses the optional AI search (everything it fills is unchecked).
-  - App: "Corporate actions" card (section 03). Record bonus issues, rights issues, splits and consolidations.
-    Older EPS and dividends can be adjusted to today's share count, and the desk warns when they are not.
-  - App: "What changed since you last looked" (inside the thesis card). After "Mark as reviewed today" it lists a
-    new chief executive, chairman, finance director or auditor, board and shareholder changes, new news items and
-    risks, a changed dividend and new corporate actions, and shows other counters that have changed.
-  - App: "Rates and the shilling" card (section 04). Central bank rate, 91-day bill, inflation and the dollar rate
-    (typed, or from the optional AI search, unchecked until you confirm), with a plain note for each counter on
-    how rates and the shilling tend to affect a bank, an insurer, an importer, an exporter or a property trust.
-  - App: "Where the figures came from" source log (section 05). Record a link or note for each figure; it counts
-    how many figures have a source, and AI lookups record the sources they name automatically.
-  - App: the one-page brief now also carries the dividend record, corporate actions, rates context, checklist
-    progress, what changed and sources. Desk files are format version 14.
-
-WHAT CHANGED IN 1.5.4
-  - App: "My thesis and review" card (section 05). Per counter, in your own words: why you would own it, what
-    would make you sell, a price you would buy below, and a date to review again. "Mark as reviewed today" keeps
-    that day's price, score, P/E, P/B, yield and ROE, and next time shows what has moved since. It also lists
-    the dates you added for that counter. The to-do list reminds you when a review is due, and when you hold a
-    counter but have written no sell rule. Nothing in it is scored.
-  - App: the company profile now reads off what is entered and points out things worth a closer look: a holder
-    with control or a blocking stake, a rough free-float figure, a state owner, no independent director named,
-    a very small board, and chairman and CEO being the same person. These are prompts, not verdicts.
-  - App: "Print a one-page summary" (section 09). Verdict, ratios, five-year record, company profile and your
-    thesis on a single printed page, with a warning if any figure came from an AI and is unchecked, and the
-    research-tool notice. The existing "Print the whole desk" button is still there.
-  - Desk file format is now version 13 (adds the thesis notes).
-
-WHAT CHANGED IN 1.5.3
-  - App: Five-year record (section 03). Five financial years of revenue, profit, EPS, dividend per share and
-    equity, newest first. The desk works out growth a year, payout, dividend cover and ROE for each year, draws
-    small bar charts, and flags a dividend that was cut or skipped, paid from a loss or more than earned, a loss
-    year, and shrinking profit. "Look up five years" lets Claude or Gemini fill it from the web; every AI figure
-    is amber and unchecked until you confirm it, and figures you typed are never overwritten. It is for reading
-    and does not change the score.
-  - App: Compare side by side (section 04). Set up to three other counters, from any sector, beside this one:
-    price, market cap, P/E, P/B, yield, payout, ROE, margin, growth, debt, bank and insurer measures, desk score
-    and how easy it is to sell. The best figure in each row is shaded. By default it offers the three best
-    scoring peers in the sector.
-  - Desk file format is now version 12 (adds the five-year record).
-
-WHAT CHANGED IN 1.5.2
-  - App: unit converter in the Accounts card (section 02). Type a figure as the report prints it
-    (38,600,000 or 38.6bn), say whether it is in thousands, millions, billions or plain shillings, and it is
-    converted and put in the box you pick. It warns when the result looks like a unit slip.
-  - App: Company profile card in section 05 - what the company does, CEO, chairman, finance director, company
-    secretary, auditor, year-end, head office, website, board of directors, major shareholders, latest news
-    with links, and disclosed risks. Fill it by hand, or press "Look up leadership and news" (Claude or Gemini
-    with your own key; they search the web). Everything the AI fills is marked amber and counted as unchecked
-    until you confirm it; what you typed yourself is never overwritten.
-  - The profile is saved in your desk file and synced with your account like everything else (desk file
-    format version 11; older copies of the app will ask before opening a version 11 file).
+  - App: new "About this company" card under the counter picker (section 01). It holds what the company does,
+    chief executive, chair, finance director, directors, largest shareholders, auditor, listing year, website,
+    recent news and "worth a closer look" items, plus your own notes. "Fill with AI" searches the web for it
+    (needs a Gemini or Claude key in section 10, like the number fill) and uses tokens from your budget.
+    Rules built in: every AI-filled part is marked "AI - unchecked" until you press "Mark as checked"; a person
+    comes with a source link and only a name, role and start year; a field you typed is never overwritten by
+    the AI; nothing is invented from memory (blanks stay blank); links are only kept if they are http(s).
+    News can be filed into the evidence log. The profile is saved in the desk file and syncs with accounts.
+    (File format version is now 11; older files open fine.)
+  - Website and Terms mention the new card and say AI names and percentages must be checked.
 
 WHAT CHANGED IN 1.5.1
   - Website: the heading and the status chip on the four result cards no longer overlap on narrow screens.
