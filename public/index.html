@@ -52,6 +52,7 @@ header.top.stuck{border-bottom-color:var(--line)}
 .nav{display:flex;align-items:center;gap:18px;height:68px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font:700 20px Georgia,serif}
 .brand img{width:36px;height:36px;border-radius:9px}.links{display:flex;gap:6px;margin-left:auto;align-items:center}
 .links a.l{color:var(--ink2);text-decoration:none;font-size:15px;padding:8px 11px;border-radius:8px}.links a.l:hover{color:var(--ink);background:var(--card)}
+.langbtn{font:700 12px/1 inherit;letter-spacing:.02em}.langbtn span{pointer-events:none}
 .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:17px}
 .menu-btn{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 20px;border-radius:12px;font:600 15.5px system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
@@ -133,6 +134,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
       <a class="btn" href="/app/" id="openApp">Open the app</a>
       <a class="btn primary" href="#get">Get the app</a>
     </nav>
+    <button class="icon-btn langbtn" id="langBtn" type="button" data-lang-toggle translate="no" aria-label="Language / Lugha" title="Language / Lugha"><span data-lang-short>EN</span></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between dark and light">◐</button>
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
   </div>
@@ -312,6 +314,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
 <section id="new">
   <div class="wrap"><div class="center rv"><span class="eyebrow">What&rsquo;s new</span><h2>Recent updates.</h2></div>
     <div class="tl rv">
+      <div><b>Kiswahili</b><p>Choose English or Kiswahili with the EN / SW button at the top of the website, on the app&rsquo;s welcome screen, in its top bar or in Settings. Menus, section titles, buttons, the checklist and the new cards are translated; long explanations and the legal pages stay in English for now.</p></div>
       <div><b>A research checklist for each counter</b><p>The steps a careful reader takes, different for a bank, an insurer, a property trust or an ordinary company: the annual report, the auditor, the board, the dividend, who owns it.</p></div>
       <div><b>Dividend history and corporate actions</b><p>Ten years of dividends with payout, cover and any cut, joined to your calendar, and notes for bonus and rights issues so old per-share figures are not compared wrongly.</p></div>
       <div><b>What changed since you last looked</b><p>A new chief executive, a different big shareholder, fresh news or a changed dividend, listed for each counter you have reviewed.</p></div>
@@ -451,5 +454,7 @@ window.__cd={calc:calc,detect:detect,TERMS_V:TERMS_V};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',trackInit);else trackInit();
 })();
 </script>
+<script src="/app/i18n-core.js" defer></script>
+<script src="/site-i18n.js" defer></script>
 </body>
 </html>

@@ -159,12 +159,12 @@
         '<label class="af"><span>Password' + (up ? ' <em>at least 8 characters</em>' : '') + '</span>' +
           '<span class="pw"><input id="acctPw" type="password" autocomplete="' + (up ? 'new-password' : 'current-password') + '" required minlength="8">' +
           '<button type="button" class="ghost sm" data-act="showpw" aria-label="Show password">Show</button></span></label>' +
-        (up && !accepted() ? '<label class="agree"><input type="checkbox" id="acctTerms"> <span>I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</span></label>' : '') +
+        (up && !accepted() ? '<label class="agree"><input type="checkbox" id="acctTerms"> <span>I accept the <a href="terms" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label>' : '') +
         '<p class="err" id="acctErr" role="alert" aria-live="assertive">' + esc(notice) + '</p>' +
         '<div class="row"><button type="button" data-act="close">Not now</button><button type="submit" class="pri" id="acctGo">' + (up ? 'Create account' : 'Sign in') + '</button></div>' +
       '</form>' +
       '<p class="fine">Signing in saves a copy of your desk under your account, so it follows you to your phone and other computers. ' +
-        'It is stored on this site&rsquo;s server and is <b>not</b> end-to-end encrypted. ' +
+        'It is stored on this site&rsquo;s server and is <b>not end-to-end encrypted</b>. ' +
         (up ? 'There is no password reset by email, so keep this password safe. Your desk on this device is not affected if you lose it.' : 'Forgot your password? There is no email reset yet. Your desk on this device is untouched, and you can save it to a file from section 09.') +
       '</p>';
   }
@@ -353,21 +353,22 @@
   /* ---------- first-run welcome ---------- */
   function welcomeHtml() {
     var can = available && !user;
-    return '<h2 id="acctT">Welcome to Counter Desk</h2>' +
+    return '<div class="langsw" translate="no" role="group" aria-label="Language / Lugha"><button type="button" data-lang-set="en">English</button><button type="button" data-lang-set="sw">Kiswahili</button></div>' +
+      '<h2 id="acctT">Welcome to Counter Desk</h2>' +
       '<p class="v" style="word-break:normal">A research tool for companies listed on the Nairobi Securities Exchange</p>' +
       '<p class="stat"><b>This is a research tool, not financial advice.</b> It organises the figures you give it and shows what they imply. ' +
         'It does not tell you what to buy or sell, and it is not connected to the NSE. Check every figure against the company&rsquo;s filings, and speak to a licensed adviser before you invest.</p>' +
       (accepted()
-        ? '<p class="stat">You already accepted the <a href="terms.html" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a> on our website.</p>'
+        ? '<p class="stat">You already accepted the <a href="terms" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy" target="_blank" rel="noopener">Privacy notice</a> on our website.</p>'
         : '<label class="agree"><input type="checkbox" id="wAgree"> <span>I understand this is a research tool and not financial advice, and I accept the ' +
-          '<a href="terms.html" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</span></label>') +
+          '<a href="terms" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label>') +
       '<p class="err" id="acctErr" role="alert" aria-live="assertive">' + esc(notice) + '</p>' +
       (can
         ? '<p class="stat" style="margin-bottom:6px"><b>Do you want an account?</b> It is optional.</p>' +
           '<div class="stack"><button type="button" class="pri" data-act="w-signup">Create an account</button>' +
           '<button type="button" data-act="w-signin">I already have an account</button>' +
           '<button type="button" data-act="w-skip">Continue without an account</button></div>' +
-          '<p class="fine">Without an account everything works and stays on this device. With one, a copy of your whole desk, including figures and holdings, is also kept on our server so it follows you to other devices. That copy is <b>not</b> end-to-end encrypted.</p>'
+          '<p class="fine">Without an account everything works and stays on this device. With one, a copy of your whole desk, including figures and holdings, is also kept on our server so it follows you to other devices. That copy is <b>not end-to-end encrypted</b>.</p>'
         : '<div class="stack"><button type="button" class="pri" data-act="w-skip">Continue</button></div>' +
           '<p class="fine">' + (user ? 'You are signed in.' : 'Everything you enter stays on this device.') + '</p>');
   }
