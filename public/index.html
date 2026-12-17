@@ -52,7 +52,6 @@ header.top.stuck{border-bottom-color:var(--line)}
 .nav{display:flex;align-items:center;gap:18px;height:68px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font:700 20px Georgia,serif}
 .brand img{width:36px;height:36px;border-radius:9px}.links{display:flex;gap:6px;margin-left:auto;align-items:center}
 .links a.l{color:var(--ink2);text-decoration:none;font-size:15px;padding:8px 11px;border-radius:8px}.links a.l:hover{color:var(--ink);background:var(--card)}
-.langbtn{font:700 12px/1 inherit;letter-spacing:.02em}.langbtn span{pointer-events:none}
 .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:17px}
 .menu-btn{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 20px;border-radius:12px;font:600 15.5px system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
@@ -134,7 +133,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
       <a class="btn" href="/app/" id="openApp">Open the app</a>
       <a class="btn primary" href="#get">Get the app</a>
     </nav>
-    <button class="icon-btn langbtn" id="langBtn" type="button" data-lang-toggle translate="no" aria-label="Language / Lugha" title="Language / Lugha"><span data-lang-short>EN</span></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between dark and light">◐</button>
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
   </div>
@@ -221,7 +219,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
             <div><span>EPS KES 4.20</span><span class="src ok">Annual report, p.38 · checked</span></div>
             <div><span>Dividend KES 1.80</span><span class="src ok">Results notice · checked</span></div>
             <div><span>Book value KES 21.5</span><span class="tag">AI-filled · unchecked</span></div></div><div class="cap">Illustration with made-up numbers.</div></div></div>
-        <div class="tabpanel" role="tabpanel" id="tp5" aria-labelledby="t5" hidden><h3>Paste the price list, skip the typing</h3><p>Paste prices from a price list and Counter Desk reads them, flagging bad rows and big jumps before anything is saved. If you want sourced lookups, you can connect your own AI key. That is optional and clearly marked.</p>
+        <div class="tabpanel" role="tabpanel" id="tp5" aria-labelledby="t5" hidden><h3>Paste the price list, skip the typing</h3><p>Paste prices from a price list and Counter Desk reads them, flagging bad rows and big jumps before anything is saved. If you want sourced lookups, you can connect your own AI key. The same lookup can draft an &ldquo;About this company&rdquo; card: what it does, who runs it, the directors and largest shareholders, and recent news, each with a source link. Everything it fills is marked unchecked until you confirm it, and anything you typed is never overwritten.</p>
           <div class="mock"><div class="ev"><div><span class="mono">EXA&nbsp; 42.50 &nbsp; +0.25</span><span class="src ok">read · saved</span></div><div><span class="mono">EXB&nbsp; 0.00</span><span class="tag">price of zero · skipped</span></div><div><span class="mono">EXC&nbsp; 88.00</span><span class="tag">moved over 25% · check</span></div></div><div class="cap">Illustration with made-up tickers.</div></div></div>
         <div class="tabpanel" role="tabpanel" id="tp6" aria-labelledby="t6" hidden><h3>Your dates, your decisions</h3><p>Keep a calendar of results and book closures, a journal of decisions to review later, and a paper portfolio to practise with no money. Price alerts are there too.</p>
           <div class="mock"><div class="ev"><div><span>Results due</span><span class="tag">in 5 days</span></div><div><span>Book closure</span><span class="src">in 3 weeks</span></div><div><span>Journal: reviewed my January note</span><span class="src ok">assumption held</span></div></div><div class="cap">Illustration with made-up entries.</div></div></div>
@@ -300,7 +298,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
     <div class="det rv">
       <details><summary>Is Counter Desk financial advice?</summary><p>No. It is a research tool. It does arithmetic on the figures you give it and points out gaps. It does not know your income, debts, goals or risk tolerance, and it never tells you to buy or sell. For advice, speak to an adviser or stockbroker licensed by the Capital Markets Authority.</p></details>
       <details><summary>Is it free?</summary><p>It is free to try today. AI lookups, if you choose to use them, use your own key with the AI provider, who may charge you.</p></details>
-      <details><summary>Where do the numbers come from?</summary><p>From you: the NSE price list, company results and announcements. If you use the optional AI lookups, anything the AI fills in is marked unchecked until you confirm it.</p></details>
+      <details><summary>Where do the numbers come from?</summary><p>From you: the NSE price list, company results and announcements. If you use the optional AI lookups, whether for figures or for leadership, shareholders and news, anything the AI fills in is marked unchecked until you confirm it. AI can get names and percentages wrong, so the app asks for a source link and tells you to check.</p></details>
       <details><summary>Does it show live prices?</summary><p>No. You paste or type prices, so they are as fresh as what you enter.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Everything works without one, and stays on your device. An account only adds a saved copy of your desk so it follows you to other devices. That copy is stored on our server and is not end-to-end encrypted.</p></details>
       <details><summary>Does it work offline?</summary><p>Yes, once it has loaded or been installed. Sign-in, syncing, feedback and AI lookups need an internet connection.</p></details>
@@ -314,17 +312,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
 <section id="new">
   <div class="wrap"><div class="center rv"><span class="eyebrow">What&rsquo;s new</span><h2>Recent updates.</h2></div>
     <div class="tl rv">
-      <div><b>Kiswahili</b><p>Choose English or Kiswahili with the EN / SW button at the top of the website, on the app&rsquo;s welcome screen, in its top bar or in Settings. Menus, section titles, buttons, the checklist and the new cards are translated; long explanations and the legal pages stay in English for now.</p></div>
-      <div><b>A research checklist for each counter</b><p>The steps a careful reader takes, different for a bank, an insurer, a property trust or an ordinary company: the annual report, the auditor, the board, the dividend, who owns it.</p></div>
-      <div><b>Dividend history and corporate actions</b><p>Ten years of dividends with payout, cover and any cut, joined to your calendar, and notes for bonus and rights issues so old per-share figures are not compared wrongly.</p></div>
-      <div><b>What changed since you last looked</b><p>A new chief executive, a different big shareholder, fresh news or a changed dividend, listed for each counter you have reviewed.</p></div>
-      <div><b>Rates, the shilling and a source log</b><p>The central bank rate, bills, inflation and the dollar beside each counter, and a record of where every figure came from.</p></div>
-      <div><b>Your thesis, and a review date</b><p>Write down why you would own a counter and what would make you sell, then see what has moved since you last reviewed it.</p></div>
-      <div><b>A one-page printed summary</b><p>The verdict, key ratios, five-year record, company profile and your notes on one page, with a warning if anything came from an unchecked AI lookup.</p></div>
-      <div><b>A five-year record</b><p>Five years of revenue, profit, earnings and dividends, with growth, payout and dividend cover worked out, and a warning when a dividend was cut or skipped.</p></div>
-      <div><b>Compare counters side by side</b><p>Put up to four counters from any sector in one table, with the best figure in each row shaded.</p></div>
-      <div><b>A company profile</b><p>Who runs the company, who owns it, who sits on the board and what has been announced lately. Fill it in by hand, or let the optional AI lookup search for it. Anything the AI fills is marked unchecked until you confirm it.</p></div>
-      <div><b>A unit converter for the accounts</b><p>Type a figure the way the annual report prints it, in thousands, millions or billions, and it is converted to the unit each box expects.</p></div>
+      <div><b>About this company</b><p>A new card holds who runs a company, its directors, largest shareholders, auditor and recent news. Type it in, or let the optional AI search for it, with sources and an unchecked mark.</p></div>
       <div><b>A website and an install guide</b><p>Counter Desk now has its own website, and the app lives at /app/. Your saved desk is kept.</p></div>
       <div><b>A clear welcome, Terms and Privacy notice</b><p>On first launch the app says it is a research tool, asks you to accept the Terms, and lets you choose whether to make an account.</p></div>
       <div><b>Optional accounts</b><p>Sign in with an email and password to keep your desk in step across devices.</p></div>
@@ -454,7 +442,5 @@ window.__cd={calc:calc,detect:detect,TERMS_V:TERMS_V};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',trackInit);else trackInit();
 })();
 </script>
-<script src="/app/i18n-core.js" defer></script>
-<script src="/site-i18n.js" defer></script>
 </body>
 </html>
