@@ -1,6 +1,6 @@
 
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="app-version" content="1.8.0">
+<meta name="app-version" content="1.8.1">
 <meta name="color-scheme" content="dark light">
 <script>try{if(localStorage.getItem("counterdesk.theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -698,7 +698,7 @@ select,input[type=number],input[type=text]{color-scheme:dark;border-radius:6px}
     <div class="chip" id="saveChip" title="Changes are kept in this browser. Save to a file to move them anywhere else."><span class="dot"></span><b id="saveTxt">Autosaved in browser</b></div>
     <div class="chip click" id="langChip" role="button" tabindex="0" data-lang-toggle translate="no" title="Language / Lugha" aria-label="Language / Lugha"><span class="dot"></span><b data-lang-label>English</b></div>
     <div class="chip click themebtn" id="themeChip" role="button" tabindex="0" onclick="toggleTheme()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTheme()}" title="Switch between dark and light"><span class="dot"></span><b id="themeTxt">Dark</b></div>
-    <div class="chip click" id="aiChip" onclick="document.getElementById(&#39;s-ai&#39;).scrollIntoView()"><span class="dot" id="aiDot"></span>AI <b id="aiTxt">off</b></div>
+    <div class="chip click" id="aiChip" role="button" tabindex="0" aria-pressed="false" onclick="toggleAi()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAi()}"><span class="dot" id="aiDot"></span>AI <b id="aiTxt">off</b></div>
   </div>
 </header>
 <div class="tape" aria-hidden="true"><div class="tape-track" id="tape"><b>EGAD</b> — <span>· no figures</span>  ·  <b>KUKZ</b> — <span>· no figures</span>  ·  <b>KAPC</b> — <span>· no figures</span>  ·  <b>LIMT</b> — <span>· no figures</span>  ·  <b>SASN</b> — <span>· no figures</span>  ·  <b>WTK</b> — <span>· no figures</span>  ·  <b>CGEN</b> — <span>· no figures</span>  ·  <b>ABSA</b> — <span>· no figures</span>  ·  <b>BKG</b> — <span>· no figures</span>  ·  <b>DTK</b> — <span>· no figures</span>  ·  <b>EQTY</b> — <span>· no figures</span>  ·  <b>FMLY</b> — <span>· no figures</span>  ·  <b>HFCK</b> — <span>· no figures</span>  ·  <b>IMH</b> — <span>· no figures</span>  ·  <b>KCB</b> — <span>· no figures</span>  ·  <b>NCBA</b> — <span>· no figures</span>  ·  <b>SBIC</b> — <span>· no figures</span>  ·  <b>SCBK</b> — <span>· no figures</span>  ·  <b>COOP</b> — <span>· no figures</span>  ·  <b>DCON</b> — <span>· no figures</span>  ·  <b>EVRD</b> — <span>· no figures</span>  ·  <b>XPRS</b> — <span>· no figures</span>  ·  <b>HBE</b> — <span>· no figures</span>  ·  <b>KQ</b> — <span>· no figures</span>  ·  <b>LKL</b> — <span>· no figures</span>  ·  <b>NMG</b> — <span>· no figures</span>  ·  <b>EGAD</b> — <span>· no figures</span>  ·  <b>KUKZ</b> — <span>· no figures</span>  ·  <b>KAPC</b> — <span>· no figures</span>  ·  <b>LIMT</b> — <span>· no figures</span>  ·  <b>SASN</b> — <span>· no figures</span>  ·  <b>WTK</b> — <span>· no figures</span>  ·  <b>CGEN</b> — <span>· no figures</span>  ·  <b>ABSA</b> — <span>· no figures</span>  ·  <b>BKG</b> — <span>· no figures</span>  ·  <b>DTK</b> — <span>· no figures</span>  ·  <b>EQTY</b> — <span>· no figures</span>  ·  <b>FMLY</b> — <span>· no figures</span>  ·  <b>HFCK</b> — <span>· no figures</span>  ·  <b>IMH</b> — <span>· no figures</span>  ·  <b>KCB</b> — <span>· no figures</span>  ·  <b>NCBA</b> — <span>· no figures</span>  ·  <b>SBIC</b> — <span>· no figures</span>  ·  <b>SCBK</b> — <span>· no figures</span>  ·  <b>COOP</b> — <span>· no figures</span>  ·  <b>DCON</b> — <span>· no figures</span>  ·  <b>EVRD</b> — <span>· no figures</span>  ·  <b>XPRS</b> — <span>· no figures</span>  ·  <b>HBE</b> — <span>· no figures</span>  ·  <b>KQ</b> — <span>· no figures</span>  ·  <b>LKL</b> — <span>· no figures</span>  ·  <b>NMG</b> — <span>· no figures</span>  ·  </div></div>
@@ -924,13 +924,15 @@ select,input[type=number],input[type=text]{color-scheme:dark;border-radius:6px}
           <b style="color:var(--brick)">Read this once.</b> An AI will state a wrong number in the same confident tone as a right one, and stale or invented figures are the normal failure here, not the rare one. So nothing it fills is treated as fact: every value it touches is marked <span class="fchip" style="background:rgba(224,168,63,.18);color:var(--ochre-lite)">AI · unchecked</span> until you confirm it against a source. Your score stays flagged as unreliable while any remain. This saves you typing. It does not save you checking.
         </div>
         <div class="btnrow">
-          <button class="go" id="aiFillBtn" onclick="aiResearch()">Research this counter</button>
+          <button class="go" id="aiAllBtn" onclick="aiResearchAll()" title="Runs the figures lookup and then the people and news lookup for this counter">Research everything</button>
+          <button class="go" id="aiFillBtn" onclick="aiResearch()" style="opacity:.85">Figures only</button>
           <button class="ghost" id="aiVerifyBtn" onclick="verifyAll()">I have checked these — mark them verified</button>
           <button class="ghost" onclick="clearAi()">Clear the AI's values</button>
           <span style="font-size:12px;color:var(--ink-3)" id="aiFillStat">Link an account in section 10 first</span>
         </div>
+        <div id="aiAllOut" class="hide" style="margin-top:11px;padding:11px;background:var(--chalk);border:1px solid var(--bottle);border-radius:var(--r);font-size:12.5px;line-height:1.55"></div>
         <div id="aiFillOut" class="hide" style="margin-top:11px;padding:11px;background:var(--chalk);border:1px solid var(--rule);border-radius:var(--r);font-size:12.5px;line-height:1.55"></div>
-        <p class="cp" style="margin:11px 0 0">That is the numbers. For the people and the news, use the <a href="#c-prof" style="color:var(--bottle-lite)" onclick="openSection('s-evidence',true);setTimeout(function(){var e=document.getElementById('c-prof');if(e)e.scrollIntoView({behavior:'smooth'})},300);return false">company profile in section 05</a>: CEO, directors, major shareholders and the latest announcements.</p>
+        <p class="cp" style="margin:11px 0 0"><b>Research everything</b> runs the figures and then the people and news in one click, and costs about twice one lookup (plus the once-a-day T-bill lookup, if that box is ticked in section 10). <b>Figures only</b> is just the numbers. For the people and the news on their own, use the <a href="#c-prof" style="color:var(--bottle-lite)" onclick="openSection('s-evidence',true);setTimeout(function(){var e=document.getElementById('c-prof');if(e)e.scrollIntoView({behavior:'smooth'})},300);return false">company profile in section 05</a>: CEO, directors, major shareholders and the latest announcements.</p>
       </div>
 
       <!-- SHORTCUT -->
@@ -1847,7 +1849,7 @@ EQTY      16.30  4.25  65.00"></textarea>
             <p style="margin:0 0 5px"><b>2.</b> Open <b>section 10</b>, set the provider to <b>Gemini</b>, and paste the key into the box at the top. The key is held in memory only and is <b>never written into your saved file</b>.</p>
             <p style="margin:0 0 5px"><b>3.</b> Press <b>Check my key</b> first. It confirms the key works before you spend anything and lists the models you can actually call.</p>
             <p style="margin:0 0 5px"><b>4.</b> Leave the model as <b>gemini-flash-lite-latest</b>. It is an alias that follows whatever the current free model is, so it cannot go stale the way a version number does. Model names get retired often.</p>
-            <p style="margin:0 0 5px"><b>5.</b> Select the counter you want, open <b>section 02</b>, and press <b>Research this counter</b> in the green card at the top. Nothing runs automatically and nothing runs across the whole board: one counter, one press.</p>
+            <p style="margin:0 0 5px"><b>5.</b> Select the counter you want, open <b>section 02</b>, and press <b>Research everything</b> in the green card at the top (it looks up the figures, then the people and news; <b>Figures only</b> does just the numbers). Nothing runs automatically and nothing runs across the whole board: one counter, one press. The <b>AI</b> button in the top bar switches all AI on or off without losing your key.</p>
             <p style="margin:0 0 5px"><b>6.</b> It searches, reads what it finds, fills the fields, and lists its sources.</p>
             <p style="margin:0"><b>7.</b> <b>Everything it wrote is now amber and the scorecard says do not trust it yet.</b> Open the sources, check each figure against them, then press <b>I have checked these</b>. Editing a field by hand clears that field's flag on its own. This step is the entire reason the AI is allowed near your numbers.</p>
           </div>
@@ -3417,7 +3419,7 @@ function rfAgeBanner(){
    that makes the whole desk paste-driven. But if a key is set, the AI can search for it. */
 let rateAsked='';   // the day we last put a T-bill figure in front of the user, so an automatic run never nags twice
 async function aiRate(auto){
-  const P=prov(), key=$('apiKey').value.trim(), today0=new Date().toISOString().slice(0,10);
+  const P=prov(), key=aiKey(), today0=new Date().toISOString().slice(0,10);
   if(auto){   // quiet mode: only when it is worth a search, and never twice in a day
     if(key.length<10 || !P.search || rateAsked===today0 || (rfIsYours() && DB.rfSet===today0)) return;
     const b0=parseFloat($('budget').value)||0; if(b0&&spent>=b0) return;
@@ -3989,7 +3991,7 @@ function drawHeads(){
     fr.textContent = (dirty?'unsaved · ':'')+cs+' counter'+(cs===1?'':'s')+' · stays on your machine';
   }
   const ar=$('aiR'); if(ar){
-    const on=$('apiKey').value.trim().length>10;
+    const on=aiOn();
     ar.textContent = on? prov().label+' linked' : 'off — nothing above needs it';
   }
 }
@@ -4758,8 +4760,8 @@ function sectorNeeds(){
 }
 async function aiFillSector(){
   if(batchRunning){ batchStop=true; $('sectorAiStat').textContent='Stopping after this counter…'; return; }
-  const key=$('apiKey').value.trim(), P=prov(), stat=$('sectorAiStat'), btn=$('sectorAiBtn');
-  if(key.length<10){ openSection('s-ai',true); return toast('Link an AI account in section 10 first'); }
+  const key=aiKey(), P=prov(), stat=$('sectorAiStat'), btn=$('sectorAiBtn');
+  if(key.length<10){ openSection('s-ai',true); return toast(aiNeed()); }
   if(!P.search) return toast(P.label+' cannot search the web. Switch to Gemini or Claude for this.');
   const todo=sectorNeeds().slice(0,15), sector=meta(CUR)[2];
   if(!todo.length) return toast('Every counter in this sector already has earnings and book value');
@@ -5186,6 +5188,24 @@ window.addEventListener('beforeunload',e=>{
    Three providers, your key, your bill, your choice. Each one wants a different shape
    of request and hands back a different shape of answer, so each gets its own adapter.
    Nothing here is required: sections 01-09 never call any of this. */
+/* ---------- AI master switch (header chip) ----------
+   "On" now means: a key is present AND the switch is on. Every AI feature asks aiKey()/aiOn(),
+   so switching off stops them all at once without making you retype the key. */
+function aiIsEnabled(){ if(window.__aiOff!==undefined) return !window.__aiOff; try{ return localStorage.getItem('counterdesk.aiEnabled')!=='0'; }catch(e){ return true; } }
+function setAiEnabled(v){ window.__aiOff=!v; try{ localStorage.setItem('counterdesk.aiEnabled',v?'1':'0'); }catch(e){} }
+function aiHasKey(){ return $('apiKey').value.trim().length>10; }
+function aiKey(){ return aiIsEnabled()?$('apiKey').value.trim():''; }
+function aiOn(){ return aiKey().length>10; }
+function aiNeed(short){
+  if(aiHasKey() && !aiIsEnabled()) return short?'AI is switched off (use the AI button at the top)':'AI is switched off. Click AI in the top bar to turn it on.';
+  return short?'Link an account in section 10 first':'Link an AI account in section 10 first';
+}
+function toggleAi(){
+  if(!aiHasKey()){ toast('Add an API key in section 10 to turn AI on'); try{ openSection('s-ai',true); }catch(e){} return; }
+  setAiEnabled(!aiIsEnabled()); onKey();
+  try{ drawAll(); }catch(e){}
+  toast(aiIsEnabled()?'AI is on':'AI is off. No AI calls will be made.');
+}
 let spent=0, searches=0;   // tokens, and web searches (searches are the real cost)
 const PROV={
   anthropic:{
@@ -5373,12 +5393,13 @@ function onProv(){
   onKey();
 }
 function onKey(){
-  const on=$('apiKey').value.trim().length>10;
+  const on=aiOn();
   try{ drawAiState(); drawHeads(); }catch(e){}
   $('aiDot').classList.toggle('on',on);
   $('aiTxt').textContent=on?prov().label:'off';
+  { const ch=$('aiChip'); if(ch){ ch.setAttribute('aria-pressed',String(on)); ch.title=on?'AI is on. Click to turn it off.':(aiHasKey()?'AI is off. Click to turn it on.':'AI is off. Click to add a key in section 10.'); } }
   $('aiBtn').disabled=!on;
-  $('aiStat').textContent=on?'Your key, your tokens, your bill':'Add a key to enable';
+  $('aiStat').textContent=on?'Your key, your tokens, your bill':(aiHasKey()&&!aiIsEnabled()?'Switched off. Use the AI button at the top.':'Add a key to enable');
   drawTokens();
 }
 /* Rough per-provider costs, USD. Gemini tokens are free; its only real cost is grounded
@@ -5398,7 +5419,7 @@ function estSpend(){
   return {usd:tokCost+searchCost, tokCost, searchCost, free: prov==='google'};
 }
 function drawTokens(){
-  const on=$('apiKey').value.trim().length>10;
+  const on=aiOn();
   const prov=$('aiProv').value;
   const b=parseFloat($('budget').value)||0;
   const m=$('tokMeter'), pc=on&&b?Math.min(100,spent/b*100):0;
@@ -5425,7 +5446,7 @@ function drawTokens(){
    allowed to use, and put the answer in the box. It doubles as the diagnosis: if the
    list comes back, the key and the network are fine and any later failure is quota. */
 async function checkKey(){
-  const key=$('apiKey').value.trim();
+  const key=aiKey();
   if(key.length<10) return toast('Paste a key first');
   const P=prov();
   if(!P.listUrl) return toast('Cannot list models for '+P.label);
@@ -5475,7 +5496,7 @@ function liteAlt(P,model){
 function useModel(m){ $('aiModel').value=m; toast('Model set to '+m); drawAiState(); }
 
 async function runAi(){
-  const key=$('apiKey').value.trim();
+  const key=aiKey();
   const b=parseFloat($('budget').value)||0;
   if(spent>=b&&b>0) return toast('Budget used up. Raise it or carry on without AI.');
   const list=DB.evidence[CUR]||[];
@@ -5680,8 +5701,8 @@ function drawProfileBits(){
   const pill=$('fp-prof');
   pill.textContent = nU ? nU+' unchecked' : fl ? fl+' of 13 filled' : '';
   pill.className = 'fillpill '+(nU?'part':fl?'done':'');
-  const P=prov(), on=$('apiKey').value.trim().length>10;
-  $('profStat').textContent = !on ? 'Link an account in section 10 first'
+  const P=prov(), on=aiOn();
+  $('profStat').textContent = !on ? aiNeed(true)
     : !P.search ? P.label+' cannot search, switch to Gemini or Claude'
     : nU ? nU+' entr'+(nU===1?'y':'ies')+' waiting to be checked' : 'Ready. '+P.label+' will search';
   const nw=(p.news||[]);
@@ -5732,8 +5753,9 @@ function profJson(x){
   const g=tryP(fix); return g===undefined?null:g;
 }
 async function aiProfile(){
-  const key=$('apiKey').value.trim(), out=$('profOut');
-  if(key.length<10){ toast('Link an AI account in section 10 first'); return openSection('s-ai',true); }
+  lastProfOk=false;
+  const key=aiKey(), out=$('profOut');
+  if(key.length<10){ toast(aiNeed()); return openSection('s-ai',true); }
   const P=prov(), model=$('aiModel').value.trim()||P.model;
   out.classList.remove('hide');
   if(!P.search){
@@ -5805,6 +5827,7 @@ Rules, because a wrong name attached to a company is worse than a blank:
        ${unsure.length?`<div style="margin-top:8px;color:var(--brick)"><b>It flagged these as shaky:</b> ${unsure.map(k=>esc(profLabel(k))).join(', ')}. Check those first.</div>`:''}
        ${inc.note?`<div style="margin-top:8px;color:var(--ink-3)">Its note: ${esc(inc.note)}</div>`:''}
        ${inc.src.length?'':'<div style="margin-top:9px;color:var(--brick)">It gave no sources. Treat every name here as unproven.</div>'}`;
+    lastProfOk=got.length>0;
     toast(got.length+' profile items filled by AI, all unchecked');
   }catch(err){
     const why=explain429(err.info);
@@ -5946,8 +5969,8 @@ function drawYearsCalc(){
   }
   const pill=$('fp-yrs'), n=w?w.rows.filter(yHas).length:0, nU=yrUCount(CUR);
   pill.textContent=nU?nU+' unchecked':n?n+(n===1?' year':' years'):''; pill.className='fillpill '+(nU?'part':n?'done':'');
-  const P=prov(), on=$('apiKey').value.trim().length>10;
-  $('yrStat').textContent=!on?'Link an account in section 10 first':!P.search?P.label+' cannot search, switch to Gemini or Claude':nU?nU+' figure'+(nU===1?'':'s')+' waiting to be checked':'Ready. '+P.label+' will search';
+  const P=prov(), on=aiOn();
+  $('yrStat').textContent=!on?aiNeed(true):!P.search?P.label+' cannot search, switch to Gemini or Claude':nU?nU+' figure'+(nU===1?'':'s')+' waiting to be checked':'Ready. '+P.label+' will search';
   const m=meta(CUR), nm=m?m[1]:CUR, q=encodeURIComponent;
   $('lnk-yrs').innerHTML=
     `<a href="https://www.google.com/search?q=${q('"'+nm+'" annual report financial highlights five year')}" target="_blank" rel="noopener">${esc(nm)} five-year summary &#8599;</a>`+
@@ -6011,8 +6034,8 @@ function yrClearAi(){
 }
 async function aiYears(N){
   N=(N===10)?10:5;
-  const key=$('apiKey').value.trim(), out=$('yrOut');
-  if(key.length<10){ toast('Link an AI account in section 10 first'); return openSection('s-ai',true); }
+  const key=aiKey(), out=$('yrOut');
+  if(key.length<10){ toast(aiNeed()); return openSection('s-ai',true); }
   const P=prov(), model=$('aiModel').value.trim()||P.model;
   out.classList.remove('hide');
   if(!P.search){
@@ -6628,8 +6651,8 @@ function drawMacro(){
   $('expoSel').value=(DB.expo&&DB.expo[CUR])||'';
   const nU=macUCount(), have=['cbr','tb91','infl','usd','usdYr'].filter(k=>m[k]!==null).length, pill=$('fp-macro');
   pill.textContent=nU?nU+' unchecked':have?have+' of 5':''; pill.className='fillpill '+(nU?'part':have===5?'done':'');
-  const P=prov(), on=$('apiKey').value.trim().length>10;
-  $('macStat').textContent=!on?'Link an account in section 10 first':!P.search?P.label+' cannot search, switch to Gemini or Claude':nU?nU+' waiting to be checked':'Ready. '+P.label+' will search';
+  const P=prov(), on=aiOn();
+  $('macStat').textContent=!on?aiNeed(true):!P.search?P.label+' cannot search, switch to Gemini or Claude':nU?nU+' waiting to be checked':'Ready. '+P.label+' will search';
   drawMacroRead();
 }
 function macVerify(){
@@ -6642,8 +6665,8 @@ function macClear(){
   pushUndo("the AI's rate figures"); const w=macW(); Object.keys(w.u).forEach(k=>{ w[k]=null; }); w.u={}; w.src=[]; w.note=''; drawMacro(); markDirty(); toast('AI entries removed');
 }
 async function aiMacro(){
-  const key=$('apiKey').value.trim(), out=$('macOut');
-  if(key.length<10){ toast('Link an AI account in section 10 first'); return openSection('s-ai',true); }
+  const key=aiKey(), out=$('macOut');
+  if(key.length<10){ toast(aiNeed()); return openSection('s-ai',true); }
   const P=prov(), model=$('aiModel').value.trim()||P.model;
   out.classList.remove('hide');
   if(!P.search){ out.innerHTML='<b style="color:var(--brick)">'+esc(P.label)+' cannot search from here.</b><div style="margin-top:6px;color:var(--ink-2)">Rates change every few weeks, and a model answering from memory will give old ones. Switch to Gemini or Claude in section 10, or type the figures in from the Central Bank of Kenya.</div>'; return; }
@@ -6890,11 +6913,11 @@ function looksLikeEcho(o){
   const real=vals.filter(v=>typeof v==='number'&&isFinite(v));
   return real.length===0 && vals.length>3;
 }
-let lastAiOk=false, batchRunning=false, batchStop=false;
+let lastAiOk=false, lastProfOk=false, batchRunning=false, batchStop=false;
 async function aiResearch(){
   lastAiOk=false;
-  const key=$('apiKey').value.trim();
-  if(key.length<10){ toast('Link an AI account in section 10 first'); return document.getElementById('s-ai').scrollIntoView({behavior:'smooth'}); }
+  const key=aiKey();
+  if(key.length<10){ toast(aiNeed()); return document.getElementById('s-ai').scrollIntoView({behavior:'smooth'}); }
   const P=prov(), model=$('aiModel').value.trim()||P.model;
   if(!P.search){
     $('aiFillOut').classList.remove('hide');
@@ -6970,6 +6993,49 @@ Rules — a wrong number here becomes somebody's money, so read these:
   $('aiFillBtn').disabled=false; drawAiState();
   if(lastAiOk && !batchRunning && $('autoRate') && $('autoRate').checked){ try{ await aiRate(true); }catch(e){} }
 }
+
+/* ---------- one click: figures, then people and news ----------
+   Runs the two existing lookups one after the other (not together, so a rate limit hits one
+   of them rather than both). Each keeps its own result box and its own "AI · unchecked" marks;
+   this just reports both in one place. Nothing here skips the checking step. */
+let allRunning=false;
+async function aiResearchAll(){
+  if(allRunning) return;
+  const out=$('aiAllOut'), btn=$('aiAllBtn');
+  if(!aiOn()){ toast(aiNeed()); try{ openSection('s-ai',true); }catch(e){} return; }
+  const P=prov();
+  out.classList.remove('hide');
+  if(!P.search){
+    out.innerHTML='<b style="color:var(--brick)">'+esc(P.label)+' cannot search from here.</b><div style="margin-top:6px;color:var(--ink-2)">Both lookups need a web search, and without one the model answers from memory. Switch to Gemini or Claude in section 10.</div>';
+    return;
+  }
+  const b=parseFloat($('budget').value)||0;
+  if(b&&spent>=b) return toast('Token budget used up. Raise it in section 10.');
+  const t=CUR, name=(meta(t)||[])[1]||t;
+  allRunning=true; btn.disabled=true; $('aiFillBtn').disabled=true;
+  const first=el=>{ const x=el&&el.querySelector('b'); return x?x.textContent.trim():''; };
+  const line=(ok,label,msg)=>'<div style="margin-top:6px"><b style="color:'+(ok?'var(--bottle-lite)':'var(--brick)')+'">'+(ok?'&#10003; ':'&#10007; ')+esc(label)+'</b> <span style="color:var(--ink-2)">'+esc(msg)+'</span></div>';
+  let figOk=false, profOk=false, figMsg='', profMsg='';
+  try{
+    out.innerHTML='<span style="color:var(--ochre-lite)">Step 1 of 2: looking up the figures for '+esc(name)+'…</span>';
+    try{ await aiResearch(); figOk=lastAiOk; figMsg=first($('aiFillOut')); }catch(e){ figMsg=String(e&&e.message||e).slice(0,200); }
+    if(CUR!==t){
+      profMsg='Skipped, because you switched counter while it ran.';
+    } else if(!aiOn()){
+      profMsg='Skipped, because AI was switched off.';
+    } else {
+      out.innerHTML='<span style="color:var(--ochre-lite)">Step 2 of 2: looking up the people and news for '+esc(name)+'…</span>'+line(figOk,'Figures',figMsg);
+      try{ await aiProfile(); profOk=lastProfOk; profMsg=first($('profOut')); }catch(e){ profMsg=String(e&&e.message||e).slice(0,200); }
+    }
+  } finally {
+    allRunning=false; btn.disabled=false; $('aiFillBtn').disabled=false; try{ drawAiState(); }catch(e){}
+  }
+  out.innerHTML='<b style="color:var(--bottle-lite)">Research finished for '+esc(name)+'</b>'
+    +line(figOk,'Figures',figMsg||'no answer')
+    +line(profOk,'People and news',profMsg||'no answer')
+    +'<div style="margin-top:9px;color:var(--ink-3)">Everything it filled is marked <b>AI · unchecked</b>. The sources are listed under each lookup (figures just below; people and news in section 05). Open them and check before relying on any of it.</div>';
+  toast((figOk&&profOk)?'Research done: figures and profile filled, all unchecked':(figOk||profOk)?'Research partly done. See the summary.':'Nothing could be filled. See the summary.');
+}
 function verifyAll(){
   const n=aiCount(CUR);
   if(!n) return toast('Nothing is waiting to be checked');
@@ -6985,8 +7051,9 @@ function clearAi(){
   DB.ai[CUR]={}; fillForm(); drawAll(); toast('AI values removed');
 }
 function drawAiState(){
-  const P=prov(), on=$('apiKey').value.trim().length>10, n=aiCount(CUR);
-  $('aiFillStat').textContent = !on ? 'Link an account in section 10 first'
+  const P=prov(), on=aiOn(), n=aiCount(CUR);
+  { const ab=$('aiAllBtn'); if(ab) ab.disabled=allRunning; }
+  $('aiFillStat').textContent = !on ? aiNeed(true)
     : !P.search ? P.label+' cannot search — switch to Gemini or Claude'
     : n ? n+' figure'+(n===1?'':'s')+' waiting to be checked'
     : 'Ready — '+P.label+' will search and fill';
@@ -7360,7 +7427,8 @@ function apply(){for(var k in P)R.setAttribute("data-"+k,P[k]);
  document.querySelectorAll("#prefs .opts[data-k]").forEach(function(g){g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(P[g.dataset.k]===b.dataset.v))})});
  try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}try{if(window.X)X("prefs",P)}catch(e){}try{drawAll()}catch(e){}}
 var s=document.getElementById("prefs");
-function open(o){s.classList.toggle("open",o);s.setAttribute("aria-hidden",String(!o));if(o)document.getElementById("prefsX").focus()}
+var viaHover=false;
+function open(o,quiet){s.classList.toggle("open",o);s.setAttribute("aria-hidden",String(!o));if(!o)viaHover=false;if(o&&!quiet)document.getElementById("prefsX").focus()}
 document.getElementById("prefsX").onclick=function(){open(false)};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")open(false)});
 s.addEventListener("click",function(e){var b=e.target.closest(".opts[data-k] button");if(b){P[b.parentNode.dataset.k]=b.dataset.v;apply()}});
@@ -7368,8 +7436,23 @@ document.getElementById("prefsReset").onclick=function(){P=Object.assign({},D);a
 var bar=document.querySelector(".board-in"),c=document.createElement("div");
 c.className="chip click";c.id="prefsBtn";c.setAttribute("role","button");c.tabIndex=0;c.title="Settings";
 c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings';
-c.onclick=function(){open(true)};c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(true)}};
-bar.appendChild(c);apply();window.__setPrefs=function(o){P=Object.assign({},D,o);apply()};
+c.onclick=function(){open(true,hoverOK&&s.classList.contains("open"))};c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(true)}};
+bar.appendChild(c);
+/* Hover to open, leave to close (mouse and trackpad only; touch keeps tap + x). The short delay lets the
+   pointer travel from the icon to the panel. It will not close while you are using a drop-down or typing
+   in the panel. A panel opened from the keyboard stays until Escape or x. */
+var hoverOK=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches,tm=null;
+function over(){return c.matches(":hover")||s.matches(":hover")}
+function typing(){var a=document.activeElement;return !!(a&&s.contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))}
+function later(){clearTimeout(tm);tm=setTimeout(function(){if(!s.classList.contains("open")||over()||typing())return;open(false)},300)}
+if(hoverOK){
+ c.addEventListener("mouseenter",function(){clearTimeout(tm);if(!s.classList.contains("open")){viaHover=true;open(true,true)}});
+ c.addEventListener("mouseleave",later);
+ s.addEventListener("mouseenter",function(){clearTimeout(tm)});
+ s.addEventListener("mouseleave",later);
+ s.addEventListener("focusout",function(){if(viaHover)later()});
+}
+apply();window.__setPrefs=function(o){P=Object.assign({},D,o);apply()};
 })();
 </script>
 <style id="polish2">

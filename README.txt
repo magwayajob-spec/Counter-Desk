@@ -1,4 +1,4 @@
-COUNTER DESK v1.8.0 - website + app deploy folder
+COUNTER DESK v1.8.1 - website + app deploy folder
 =================================================
 public/                the whole site, served by your Cloudflare Worker
   index.html           the WEBSITE (home page, demo, install steps, FAQ)
@@ -11,6 +11,20 @@ public/                the whole site, served by your Cloudflare Worker
 src/index.js           the Worker: serves the site and app, forwards counting, routes /api/*
 src/auth.js            accounts (email + password), 24-hour sessions and saved desks, in a D1 database
 wrangler.jsonc         Worker settings (name must match your Worker: my-nse-research-app)
+
+WHAT CHANGED IN 1.8.1  (files changed: public/app/index.html, public/app/sw.js, README.txt)
+  - "Research everything": one button (section 02, the green AI card) runs the figures lookup and then the
+    people-and-news lookup for the chosen counter, and shows one summary. If one part fails the other still runs
+    and the summary says which failed. Everything it fills is still marked "AI · unchecked". The old button is now
+    called "Figures only". One click costs about two lookups (plus the once-a-day T-bill lookup if it is ticked).
+  - The AI button in the top bar is now an on/off switch. Off stops every AI feature at once without clearing
+    your key. With no key, clicking it takes you to section 10. The choice is remembered in the browser.
+  - Settings opens when the pointer is on the Settings icon and closes when the pointer leaves it and the panel
+    (mouse and trackpad). On touch screens it still opens with a tap and closes with the x. From the keyboard it
+    opens with Enter and closes with Escape or the x. It will not close while you are using a drop-down in it.
+  - New wording is English only; the Kiswahili files (i18n-*.js) were not changed.
+  - Deploy: upload public/app/index.html and public/app/sw.js (the version in sw.js was bumped to 1.8.1-r1 so
+    phones drop the old copy).
 
 WHAT CHANGED IN 1.8.0
   - An account is now REQUIRED to use the app. Until someone signs in, the app shows a locked sign-in screen
