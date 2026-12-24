@@ -1,8 +1,10 @@
-/* Counter Desk: first-run welcome, and optional account + sync.
-   Everything here is a bolt-on. With no account the desk behaves exactly as before: it lives in this
-   browser and in the files you save. Signing in adds one thing: a copy of the desk kept under your
-   account, so it follows you to other devices. If the server has accounts switched off (or the page was
-   opened as a plain file), none of this appears.
+/* Counter Desk: the sign-in gate, first-run welcome, and account + sync.
+   An account is required. Until someone is signed in the app screens stay hidden behind a locked screen.
+   Signing in once online lets the app open and work offline for up to 24 hours; after that it asks the person
+   to get online and sign in again. The desk still lives in this browser and in the files you save, and a copy is
+   kept under the account so it follows you to other devices.
+   Note: this is a gate in the page, not a lock on the files. The app's code is downloaded to the device, so a
+   technical person can get round it in their own browser. It keeps ordinary use to account holders.
 
    Rules it follows:
    - Local always wins offline. Edits are saved here first, and pushed to the account when there is a connection.
@@ -13,9 +15,10 @@
   if (window.__acct) return; window.__acct = true;
 
   var SK = 'counterdesk.sync';
+  var DAY = 24 * 3600 * 1000;      // how long a sign-in stays good with no connection
   /* The Terms and Privacy notice are versioned. Whoever opens the app sees the welcome screen until they have
      accepted the current version; the choice is remembered on this device and sent with a sign-up. */
-  var TERMS_V = '2026-12-12', AK = 'counterdesk.accepted';
+  var TERMS_V = '2026-12-24', AK = 'counterdesk.accepted';
   function readAcc() { try { return JSON.parse(localStorage.getItem(AK)) || null; } catch (e) { return null; } }
   function accepted() { var a = readAcc(); return !!(a && a.v === TERMS_V); }
   function viaSite() { var a = readAcc(); return !!(a && a.v === TERMS_V && a.via === 'site'); }   // ticked on the website, account choice not yet made
@@ -33,14 +36,18 @@
   var user = null;              // { email } when signed in
   var status = 'idle';          // idle | syncing | synced | offline | paused | error | toolarge
   var busy = false, applying = false, pushTimer = null, retryTimer = null, lastFocus = null;
-  var view = 'auth', mode = 'signin', conflict = null, notice = '', agree = false;
+  var view = 'auth', mode = 'signin', conflict = null, notice = '', agree = false, gated = true;
+  var MSG_EXPIRED = 'You are offline and your sign-in has run out (it lasts 24 hours). Connect to the internet and sign in again. Your desk on this device is safe.';
 
   /* ---------- talking to the server ---------- */
   function api(method, path, body) {
     var opt = { method: method, credentials: 'same-origin', cache: 'no-store', headers: {} };
     if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
     return fetch(path, opt).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.ok && /^\/api\/(me|desk|login|signup)\b/.test(path) && !(path === '/api/me' && !d.user)) { st.verifiedAt = Date.now(); st.seen = st.verifiedAt; saveSt(); }
+        return { ok: r.ok, status: r.status, data: d };
+      });
     }).catch(function () { return { ok: false, status: 0, data: {} }; });
   }
 
@@ -63,6 +70,53 @@
   function when(ms) { return ms ? new Date(ms).toLocaleString() : 'never'; }
   function say(m) { try { toast(m); } catch (e) {} }
 
+  /* ---------- the gate ---------- */
+  function offlineOk() {      // signed in here before, checked in online within 24 hours, and the clock has not been wound back
+    var now = Date.now();
+    return !!(st.email && st.verifiedAt && now - st.verifiedAt < DAY && now >= st.verifiedAt - 300000 && now >= (st.seen || 0) - 300000);
+  }
+  function lock(msg) {
+    gated = true; notice = msg || '';
+    document.documentElement.classList.add('cd-gate');
+    ensureDialog();
+    var d = $('acct'); d.classList.add('gate', 'open');
+    if (view !== 'conflict') view = needWelcome() ? 'welcome' : 'auth';
+    render(true);
+    var el = $('acct'); if (el && el.classList.contains('gate')) el.setAttribute('aria-label', 'Sign in required');
+  }
+  function unlock() {
+    if (!gated) return;
+    gated = false; notice = '';
+    document.documentElement.classList.remove('cd-gate');
+    var d = $('acct'); if (d) { d.classList.remove('gate'); if (view !== 'conflict') d.classList.remove('open'); }
+  }
+  function enter() {          // a verified account is present: open the app
+    unlock(); draw();
+    if (!needWelcome()) { try { maybeInstall(); } catch (e) {} }
+    else maybeWelcome();
+  }
+  function verify() {
+    return api('GET', '/api/me').then(function (r) {
+      if (location.protocol.indexOf('http') !== 0) { available = false; lock('Counter Desk needs an account, so it cannot be opened as a plain file. Open it from its web address.'); return false; }
+      if (r.status === 0 || r.status >= 500) {               // offline, or the server cannot tell us right now
+        if (offlineOk()) { available = true; user = { email: st.email }; setStatus('offline'); enter(); return true; }
+        lock(r.status === 0 ? (st.email ? MSG_EXPIRED : 'Counter Desk needs an account. Connect to the internet to sign in or create one.') : 'Sign-in is not available right now. Try again in a moment.');
+        return false;
+      }
+      if (!r.ok) { lock('Sign-in is not available right now. Try again in a moment.'); return false; }
+      available = true;
+      if (r.data.user) {
+        user = r.data.user;
+        if (st.email !== user.email) st = { email: user.email, base: 0, pending: false };
+        st.verifiedAt = Date.now(); st.seen = st.verifiedAt; saveSt();
+        enter(); reconcile(false); return true;
+      }
+      var had = !!st.email; user = null; st = {}; saveSt();
+      lock(had ? 'Your sign-in has ended. Sign in again to carry on. Your desk on this device is safe.' : '');
+      return false;
+    });
+  }
+
   /* ---------- the chip in the header, and the card in section 09 ---------- */
   var LABEL = { idle: 'signed in', syncing: 'syncing…', synced: 'synced', offline: 'offline', paused: 'paused', error: 'retrying', toolarge: 'too large' };
   function draw() {
@@ -71,14 +125,14 @@
     var dot = $('acctDot');
     dot.className = 'dot' + (user && status === 'synced' ? ' ok' : '') + (user && (status === 'syncing' || st.pending) && status !== 'synced' ? ' on' : '');
     $('acctTxt').textContent = user ? LABEL[status] || 'signed in' : 'sign in';
-    chip.title = user ? 'Signed in as ' + user.email + '. Click for account options.' : 'Optional. Sign in to keep a copy of your desk in your account.';
+    chip.title = user ? 'Signed in as ' + user.email + '. Click for account options.' : 'Sign in to use Counter Desk.';
     var card = $('acctCard');
     if (card) {
       card.style.display = (available || st.email) ? '' : 'none';
       $('acctCardState').innerHTML = user
         ? 'Signed in as <b>' + esc(user.email) + '</b> &middot; ' + statusSentence()
-        : 'Not signed in. Everything still works and stays in this browser.';
-      $('acctCardBtn').textContent = user ? 'Account options' : 'Sign in or create an account';
+        : 'Not signed in.';
+      $('acctCardBtn').textContent = user ? 'Account options' : 'Sign in';
     }
     if ($('acct') && $('acct').classList.contains('open')) render();
   }
@@ -101,10 +155,10 @@
     d.id = 'acct'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'acctT');
     d.innerHTML = '<div class="box" id="acctBox"></div>';
     document.body.appendChild(d);
-    d.addEventListener('mousedown', function (e) { if (e.target === d && view !== 'conflict' && view !== 'welcome') closeDialog(); });
+    d.addEventListener('mousedown', function (e) { if (e.target === d && view !== 'conflict' && view !== 'welcome' && !gated) closeDialog(); });
     document.addEventListener('keydown', function (e) {       // listens on the document so it works wherever focus is
       if (!d.classList.contains('open')) return;
-      if (e.key === 'Escape' && view !== 'conflict' && view !== 'welcome') { e.preventDefault(); closeDialog(); return; }
+      if (e.key === 'Escape' && view !== 'conflict' && view !== 'welcome' && !gated) { e.preventDefault(); closeDialog(); return; }
       if (e.key !== 'Tab') return;                                // keep Tab inside the dialog
       var f = [].filter.call(d.querySelectorAll('input,textarea,button,summary,a[href],[tabindex]'), function (n) { return !n.disabled && n.offsetParent !== null; });
       if (!f.length) return;
@@ -121,11 +175,13 @@
     ensureDialog();
     lastFocus = document.activeElement;
     if (v) view = v; else view = user ? 'account' : 'auth';
+    if (gated && !user && view === 'account') view = 'auth';
     $('acct').classList.add('open');
     render(true);
   }
   function closeDialog() {
     var d = $('acct'); if (!d) return;
+    if (gated) return;                       // the locked screen cannot be closed without signing in
     d.classList.remove('open'); notice = '';
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
     if (wantInstall) setTimeout(maybeInstall, 200);
@@ -134,7 +190,8 @@
     var box = $('acctBox'); if (!box) return;
     var keep = {};
     ['acctEmail', 'acctPw', 'acctDelPw'].forEach(function (id) { var el = $(id); if (el) keep[id] = el.value; });
-    if (view === 'welcome') box.innerHTML = welcomeHtml();
+    if (view === 'checking') box.innerHTML = '<h2 id="acctT">Counter Desk</h2><p class="stat">Checking your sign-in\u2026</p>';
+    else if (view === 'welcome') box.innerHTML = welcomeHtml();
     else if (view === 'install') box.innerHTML = installHtml();
     else if (view === 'conflict') box.innerHTML = conflictHtml();
     else if (user) box.innerHTML = accountHtml();
@@ -150,7 +207,7 @@
   function authHtml() {
     var up = mode === 'signup';
     return '<h2 id="acctT">' + (up ? 'Create an account' : 'Sign in') + '</h2>' +
-      '<p class="v">Optional. The desk works without one.</p>' +
+      '<p class="v">' + (gated ? 'An account is needed to use Counter Desk.' : 'Your account.') + '</p>' +
       '<div class="tabs" role="tablist">' +
         '<button type="button" role="tab" aria-selected="' + !up + '" data-act="mode-signin" class="' + (!up ? 'on' : '') + '">Sign in</button>' +
         '<button type="button" role="tab" aria-selected="' + up + '" data-act="mode-signup" class="' + (up ? 'on' : '') + '">Create account</button></div>' +
@@ -161,10 +218,10 @@
           '<button type="button" class="ghost sm" data-act="showpw" aria-label="Show password">Show</button></span></label>' +
         (up && !accepted() ? '<label class="agree"><input type="checkbox" id="acctTerms"> <span>I accept the <a href="terms" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label>' : '') +
         '<p class="err" id="acctErr" role="alert" aria-live="assertive">' + esc(notice) + '</p>' +
-        '<div class="row"><button type="button" data-act="close">Not now</button><button type="submit" class="pri" id="acctGo">' + (up ? 'Create account' : 'Sign in') + '</button></div>' +
+        '<div class="row">' + (gated ? '' : '<button type="button" data-act="close">Close</button>') + '<button type="submit" class="pri" id="acctGo">' + (up ? 'Create account' : 'Sign in') + '</button></div>' +
       '</form>' +
-      '<p class="fine">Signing in saves a copy of your desk under your account, so it follows you to your phone and other computers. ' +
-        'It is stored on this site&rsquo;s server and is <b>not</b> end-to-end encrypted. ' +
+      '<p class="fine">Your desk is kept on this device and a copy is saved under your account, so it follows you to your phone and other computers. Any desk already on this device is kept and attached to your account. After you sign in, the app works offline for up to 24 hours; after that it asks you to get online and sign in again. ' +
+        'It is stored on this site&rsquo;s server and is <b>not end-to-end encrypted</b>. ' +
         (up ? 'There is no password reset by email, so keep this password safe. Your desk on this device is not affected if you lose it.' : 'Forgot your password? There is no email reset yet. Your desk on this device is untouched, and you can save it to a file from section 09.') +
       '</p>';
   }
@@ -233,9 +290,10 @@
       var em = r.data.user.email;
       if (st.email !== em) st = { email: em, base: 0, pending: false };   // a different person: start their sync fresh
       st.email = em; st.paused = false; saveSt();
+      st.verifiedAt = Date.now(); st.seen = st.verifiedAt; saveSt();
       user = { email: em }; notice = ''; view = 'account';
-      closeDialog(); say(mode === 'signup' ? 'Account created' : 'Signed in');
-      draw(); reconcile(false);
+      unlock(); closeDialog(); say(mode === 'signup' ? 'Account created' : 'Signed in');
+      draw(); enter(); reconcile(false);
     });
   }
   function logout() {
@@ -243,7 +301,7 @@
     if (!confirm('Sign out? Your desk stays in this browser.' + pend)) return;
     api('POST', '/api/logout', {}).then(function () {
       clearTimeout(pushTimer); user = null; st = {}; saveSt(); status = 'idle'; notice = '';
-      closeDialog(); draw(); say('Signed out');
+      view = 'auth'; mode = 'signin'; draw(); lock('You are signed out. Sign in to use Counter Desk again.');
     });
   }
   function deleteAccount() {
@@ -253,7 +311,7 @@
     api('POST', '/api/account/delete', { password: pw }).then(function (r) {
       if (!r.ok) return setErr(r.data.message || 'Could not delete the account.');
       clearTimeout(pushTimer); user = null; st = {}; saveSt(); status = 'idle'; notice = '';
-      closeDialog(); draw(); say('Account deleted');
+      view = 'auth'; mode = 'signup'; draw(); lock('Your account was deleted. The desk on this device is still here. Create a new account to keep using Counter Desk.');
     });
   }
 
@@ -311,8 +369,8 @@
   function schedule() { clearTimeout(pushTimer); pushTimer = setTimeout(function () { if (user && !st.paused && !busy) pushNow(false); }, 3000); }
   function retryLater() { clearTimeout(retryTimer); retryTimer = setTimeout(function () { if (user && st.pending && !st.paused) reconcile(false); }, 30000); }
   function sessionEnded() {
-    user = null; status = 'idle'; draw();
-    say('Your sign-in ended. Sign in again to keep syncing. Nothing on this device was lost.');
+    user = null; st = { pending: !!st.pending }; saveSt(); status = 'idle'; draw();
+    lock('Your sign-in has ended. Sign in again to carry on. Nothing on this device was lost.');
   }
   function localChanged() {
     if (!user || applying) return;
@@ -352,8 +410,9 @@
 
   /* ---------- first-run welcome ---------- */
   function welcomeHtml() {
-    var can = available && !user;
-    return '<h2 id="acctT">Welcome to Counter Desk</h2>' +
+    var can = !user;
+    return '<div class="langsw" translate="no" role="group" aria-label="Language / Lugha"><button type="button" data-lang-set="en">English</button><button type="button" data-lang-set="sw">Kiswahili</button></div>' +
+      '<h2 id="acctT">Welcome to Counter Desk</h2>' +
       '<p class="v" style="word-break:normal">A research tool for companies listed on the Nairobi Securities Exchange</p>' +
       '<p class="stat"><b>This is a research tool, not financial advice.</b> It organises the figures you give it and shows what they imply. ' +
         'It does not tell you what to buy or sell, and it is not connected to the NSE. Check every figure against the company&rsquo;s filings, and speak to a licensed adviser before you invest.</p>' +
@@ -363,19 +422,19 @@
           '<a href="terms" target="_blank" rel="noopener">Terms of use</a> and <a href="privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label>') +
       '<p class="err" id="acctErr" role="alert" aria-live="assertive">' + esc(notice) + '</p>' +
       (can
-        ? '<p class="stat" style="margin-bottom:6px"><b>Do you want an account?</b> It is optional.</p>' +
+        ? '<p class="stat" style="margin-bottom:6px"><b>You need a free account to use Counter Desk.</b></p>' +
           '<div class="stack"><button type="button" class="pri" data-act="w-signup">Create an account</button>' +
-          '<button type="button" data-act="w-signin">I already have an account</button>' +
-          '<button type="button" data-act="w-skip">Continue without an account</button></div>' +
-          '<p class="fine">Without an account everything works and stays on this device. With one, a copy of your whole desk, including figures and holdings, is also kept on our server so it follows you to other devices. That copy is <b>not</b> end-to-end encrypted.</p>'
+          '<button type="button" data-act="w-signin">I already have an account</button></div>' +
+          '<p class="fine">Your desk stays on this device, and a copy of your whole desk, including figures and holdings, is also kept on our server under your account so it follows you to other devices. That copy is <b>not end-to-end encrypted</b>. ' +
+          'If you already have figures saved on this device, they are kept and attached to your account. After you sign in, the app works offline for up to 24 hours; then it asks you to get online and sign in again.</p>'
         : '<div class="stack"><button type="button" class="pri" data-act="w-skip">Continue</button></div>' +
-          '<p class="fine">' + (user ? 'You are signed in.' : 'Everything you enter stays on this device.') + '</p>');
+          '<p class="fine">' + (user ? 'You are signed in.' : 'Connect to the internet to sign in.') + '</p>');
   }
   function welcomeChoice(a) {
     var cb = $('wAgree');
     if (!accepted() && (!cb || !cb.checked)) { setErr('Please tick the box to continue.'); if (cb) cb.focus(); return; }
     markAccepted(); notice = '';
-    if (a === 'w-skip') { closeDialog(); return; }
+    if (a === 'w-skip') { if (user) { closeDialog(); try { maybeInstall(); } catch (e) {} } return; }
     mode = a === 'w-signup' ? 'signup' : 'signin'; view = 'auth'; render(true);
   }
   function quiet(cb) {                // wait until the "What is new" box, if open, has been closed
@@ -385,7 +444,7 @@
     mo.observe(wn, { attributes: true, attributeFilter: ['class'] });
   }
   function maybeWelcome() {
-    if (!needWelcome()) return;
+    if (gated || !needWelcome()) return;
     quiet(function () { if (needWelcome()) openDialog('welcome'); });
   }
 
@@ -395,7 +454,7 @@
   function isStandalone() { try { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } }
   function canPrompt() { try { return typeof INSTALL !== 'undefined' && !!INSTALL; } catch (e) { return false; } }
   function maybeInstall() {
-    if (!wantInstall || needWelcome()) return;
+    if (!wantInstall || needWelcome() || gated) return;
     var d = $('acct'); if (d && d.classList.contains('open')) return;
     wantInstall = false;
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
@@ -412,7 +471,7 @@
       '<p class="fine">Not in Safari? Open this page in Safari first.</p><div class="row"><button type="button" class="pri" data-act="close">Got it</button></div>';
     else body = '<p class="stat">Your browser did not offer a one-tap install here. In Chrome or Edge, open the browser menu and choose <b>Install Counter Desk</b> (on Android: <b>Add to Home screen</b>). Safari on a Mac: <b>File &rarr; Add to Dock</b>. Firefox on a computer cannot install web apps, but Counter Desk works fine in the browser.</p>' +
       '<div class="row"><button type="button" class="pri" data-act="close">Got it</button></div>';
-    return '<h2 id="acctT">Install Counter Desk</h2><p class="v" style="word-break:normal">Optional. It also works in the browser without installing.</p>' + body;
+    return '<h2 id="acctT">Install Counter Desk</h2><p class="v" style="word-break:normal">It also works in the browser without installing. You still sign in either way.</p>' + body;
   }
 
   /* ---------- start up ---------- */
@@ -429,9 +488,9 @@
     }
     var card = $('acctCard');
     if (card) {
-      card.innerHTML = '<div class="chead"><h3 class="ch">Account &amp; sync <em class="unit">optional</em></h3></div>' +
-        '<p style="margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--ink-2)">Sign in to keep a copy of your desk under your account, so it is there on your phone and other computers. ' +
-        'Without an account, nothing leaves this browser. The stored copy is not end-to-end encrypted; use &ldquo;Save &amp; lock&rdquo; for a file only you can open.</p>' +
+      card.innerHTML = '<div class="chead"><h3 class="ch">Your account &amp; sync</h3></div>' +
+        '<p style="margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--ink-2)">An account is needed to use Counter Desk. A copy of your desk is kept under it, so it is there on your phone and other computers. ' +
+        'You stay signed in for offline use for up to 24 hours at a time; after that the app needs the internet to sign you in again. The stored copy is not end-to-end encrypted; use &ldquo;Save &amp; lock&rdquo; for a file only you can open.</p>' +
         '<div class="btnrow"><button class="ghost" id="acctCardBtn" type="button">Sign in</button></div>' +
         '<div style="margin-top:10px;font-size:12.5px;color:var(--ink-3)" id="acctCardState"></div>';
       $('acctCardBtn').addEventListener('click', function () { openDialog(); });
@@ -443,6 +502,8 @@
       '#acctDot.ok{background:#4fbf8a;box-shadow:0 0 0 3px rgba(79,191,138,.18)}' +
       '#acct{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:16px}' +
       '#acct.open{display:flex}' +
+      '#acct.gate{background:var(--paper,#0a130f)}' +
+      'html.cd-gate body>*:not(#acct):not(#gateFail){visibility:hidden!important}' +
       '#acct .box{max-width:420px;width:100%;max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:14px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}' +
       '#acct h2{margin:0 0 2px;font-size:20px}' +
       '#acct .v{color:var(--ink-3);font-size:12.5px;margin:0 0 14px;word-break:break-all}' +
@@ -485,22 +546,22 @@
 
   function start() {
     css(); build(); hook();
-    api('GET', '/api/me').then(function (r) {
-      if (r.status === 0) {                                   // offline, or opened as a file
-        if (st.email && location.protocol.indexOf('http') === 0) { available = true; user = { email: st.email }; setStatus('offline'); }
-        else draw();
-        return;
-      }
-      if (r.status === 503 || r.status === 404 || !r.ok) { available = false; draw(); return; }
-      available = true;
-      if (r.data.user) { user = r.data.user; if (st.email !== user.email) st = { email: user.email, base: 0, pending: false }; saveSt(); draw(); reconcile(false); }
-      else { if (st.email) { st = {}; saveSt(); say('You were signed out. Your desk is still here.'); } draw(); }
-    }).then(maybeWelcome, maybeWelcome).then(function () { maybeInstall(); });
+    lock('');                                   // locked until the sign-in has been checked
+    view = 'checking'; render(false);
+    verify().then(function () { var f = $('gateFail'); if (f) f.remove(); });
     addEventListener('beforeinstallprompt', function () { var d = $('acct'); if (view === 'install' && d && d.classList.contains('open')) render(); });
 
-    window.addEventListener('online', function () { if (user) reconcile(false); });
+    window.addEventListener('online', function () { if (gated) verify(); else if (user) reconcile(false); });
+    setInterval(function () {                          // the 24 hours can run out while the app is open
+      if (user && !gated && !navigator.onLine && !offlineOk()) { lock(MSG_EXPIRED); return; }
+      if (user && !gated && navigator.onLine && document.visibilityState === 'visible') {
+        api('GET', '/api/me').then(function (r) { if (r.ok && !r.data.user) sessionEnded(); });
+      }
+    }, 5 * 60 * 1000);
     window.addEventListener('offline', function () { if (user) setStatus('offline'); });
+    setInterval(function () { if (user && !gated && !navigator.onLine && !offlineOk()) lock(MSG_EXPIRED); }, 30000);
     document.addEventListener('visibilitychange', function () {
+      if (gated && document.visibilityState === 'visible') { verify(); return; }
       if (!user) return;
       if (document.visibilityState === 'hidden') { if (st.pending && !st.paused && !busy) pushNow(false); }
       else reconcile(false);

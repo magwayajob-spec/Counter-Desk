@@ -314,7 +314,14 @@ CDI18N.add(
 "Open": "Fungua",
 "Close": "Funga",
 "Terms": "Masharti",
-"Privacy notice ": "Taarifa ya faragha"
+"Privacy notice ": "Taarifa ya faragha",
+"Your desk is saved on your device, so after you sign in the app keeps working without internet for up to 24 hours.": "Dawati lako huhifadhiwa kwenye kifaa chako, kwa hiyo baada ya kuingia programu inaendelea kufanya kazi bila mtandao kwa hadi saa 24.",
+"A free account is required": "Akaunti ya bure inahitajika",
+"You sign in to use the app. Your account keeps a copy of your desk on our server so it follows you across devices. That copy is not end-to-end encrypted. You can delete it any time.": "Unaingia ili kutumia programu. Akaunti yako huhifadhi nakala ya dawati lako kwenye seva yetu ili likufuate kwenye vifaa vyote. Nakala hiyo haijafichwa kwa njia ya end-to-end. Unaweza kuifuta wakati wowote.",
+"Yes, a free one, to use the app. The demo on this page works without one. Sign in once and the app works offline for up to 24 hours; after that it needs the internet to sign you in again. Your account keeps a copy of your desk on our server so it follows you to other devices. That copy is not end-to-end encrypted. If you already have figures saved on your device, they are kept and attached to your account.": "Ndiyo, ya bure, ili kutumia programu. Onyesho lililo kwenye ukurasa huu linafanya kazi bila akaunti. Ingia mara moja na programu itafanya kazi bila mtandao kwa hadi saa 24; baadaye inahitaji mtandao ili ikuingize tena. Akaunti yako huhifadhi nakala ya dawati lako kwenye seva yetu ili likufuate kwenye vifaa vingine. Nakala hiyo haijafichwa kwa njia ya end-to-end. Ikiwa tayari una takwimu zilizohifadhiwa kwenye kifaa chako, zitahifadhiwa na kuunganishwa na akaunti yako.",
+"Yes. You can delete your account and its saved copy on our server from the account window. The copy on your own device is removed by clearing your browser data.": "Ndiyo. Unaweza kufuta akaunti yako na nakala yake iliyohifadhiwa kwenye seva yetu kupitia dirisha la akaunti. Nakala iliyo kwenye kifaa chako huondolewa kwa kufuta data ya kivinjari.",
+"Free accounts": "Akaunti za bure",
+"Sign in with an email and password to use the app and keep your desk in step across devices. Works offline for 24 hours after each sign-in.": "Ingia kwa barua pepe na nenosiri ili kutumia programu na kuweka dawati lako sawa kwenye vifaa vyote. Inafanya kazi bila mtandao kwa saa 24 baada ya kila kuingia."
 },
 [
   [/^(\d) of 3 changed\.$/, function(a,b,c){ return `${a} kati ya 3 zimebadilishwa.`; }],

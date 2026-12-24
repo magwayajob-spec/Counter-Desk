@@ -6,7 +6,7 @@
    Tables are created on first use (CREATE TABLE IF NOT EXISTS), so there is no migration step. */
 
 const PBKDF2_ITER   = 100000;                 // Workers caps PBKDF2 at 100,000 iterations
-const SESSION_MS    = 30 * 24 * 3600 * 1000;  // a session lasts 30 days, renewed while in use
+const SESSION_MS    = 24 * 3600 * 1000;       // a session lasts 24 hours from the last time the app checked in online
 const MAX_DESK_CHARS = 1500000;               // D1 rows top out near 2 MB; stay well under
 const COOKIE        = 'cd_session';
 
@@ -123,10 +123,12 @@ async function currentUser(db, request) {
     if (row) await db.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(th).run();
     return null;
   }
-  if (row.exp - now < SESSION_MS / 2) {   // renew while it is in use
+  let renewed = false;
+  if (row.exp - now < SESSION_MS - 10 * 60 * 1000) {   // each online check-in pushes the 24 hours forward (at most every 10 minutes)
     await db.prepare('UPDATE sessions SET expires_at = ? WHERE token_hash = ?').bind(now + SESSION_MS, th).run();
+    renewed = true;
   }
-  return { id: row.id, email: row.email, token: th };
+  return { id: row.id, email: row.email, token: th, renewed };
 }
 
 /* ---------- the API ---------- */
@@ -160,7 +162,9 @@ export async function handleApi(request, env, url) {
     /* who am I */
     if (path === '/api/me' && m === 'GET') {
       const u = await currentUser(db, request);
-      return json({ user: u ? { email: u.email } : null });
+      // When the session is pushed forward, the cookie's own lifetime must move with it.
+      const extra = u && u.renewed ? [['Set-Cookie', sessionCookie(cookieOf(request, COOKIE), url, SESSION_MS / 1000)]] : [];
+      return json({ user: u ? { email: u.email } : null, serverTime: Date.now() }, 200, extra);
     }
 
     /* create an account */

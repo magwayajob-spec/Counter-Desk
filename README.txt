@@ -1,4 +1,4 @@
-COUNTER DESK v1.7.0 - website + app deploy folder
+COUNTER DESK v1.8.0 - website + app deploy folder
 =================================================
 public/                the whole site, served by your Cloudflare Worker
   index.html           the WEBSITE (home page, demo, install steps, FAQ)
@@ -9,8 +9,18 @@ public/                the whole site, served by your Cloudflare Worker
   site-i18n.js         Kiswahili text for the website
   app/                 the APP (index.html, account.js, i18n-core.js, i18n-app.js, sw.js, manifest, icons, terms.html, privacy.html)
 src/index.js           the Worker: serves the site and app, forwards counting, routes /api/*
-src/auth.js            optional accounts (email + password) and saved desks, in a D1 database
+src/auth.js            accounts (email + password), 24-hour sessions and saved desks, in a D1 database
 wrangler.jsonc         Worker settings (name must match your Worker: my-nse-research-app)
+
+WHAT CHANGED IN 1.8.0
+  - An account is now REQUIRED to use the app. Until someone signs in, the app shows a locked sign-in screen
+    (the website and its demo stay public). Existing figures saved on a device are kept and attached to the
+    account when the person signs in.
+  - Offline: after signing in, the app works with no internet for up to 24 hours. After that it asks the person
+    to get online and sign in again. A session on the server also lasts 24 hours from the last online check-in.
+  - The Terms and Privacy notice are version 2026-12-24, so everyone is asked to accept them again.
+  - This is a gate in the page, not a lock on the files: a technical person can get round it in their own browser.
+  - IMPORTANT: the D1 database (AUTH_DB) must exist. If it does not, the app shows "Sign-in is not available".
 
 WHAT CHANGED IN 1.7.0
   - Kiswahili. A language switch (English / Kiswahili) on the website (EN / SW button at the top), on the app's
@@ -134,14 +144,14 @@ WHAT CHANGED IN 1.5.0
    Visitors whose browser sends Do Not Track or Global Privacy Control are not counted. Nothing typed
    into the demo or the app is ever sent.
 
-5. OPTIONAL ACCOUNTS
+5. ACCOUNTS (REQUIRED)
    Needs a Cloudflare D1 database bound as AUTH_DB. wrangler.jsonc declares it ("counter-desk-accounts")
    without an id, so a normal deploy creates it. If your deploy complains:
      - Cloudflare dashboard > Storage & Databases > D1 > Create database "counter-desk-accounts".
      - Copy its Database ID into the d1_databases entry in wrangler.jsonc:
          { "binding": "AUTH_DB", "database_name": "counter-desk-accounts", "database_id": "PASTE-ID-HERE" }
      - Commit. Keep the binding name AUTH_DB.
-   Until the database exists, the sign-in button stays hidden and the rest of the site is unaffected.
+   Until the database exists nobody can sign in, so the app stays locked. The website itself is unaffected.
    Reading who joined (D1 > counter-desk-accounts > Console):
      SELECT email, datetime(created_at/1000,'unixepoch') AS joined FROM users ORDER BY created_at DESC;
      SELECT user_id, version, datetime(at/1000,'unixepoch') AS accepted FROM consents;
