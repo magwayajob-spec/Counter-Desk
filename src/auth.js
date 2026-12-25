@@ -1,7 +1,8 @@
-/* Counter Desk: optional accounts.
-   Email + password sign-in, a session cookie, and one saved copy of the desk per account.
+import {PUSH_SCHEMA,pushApi} from './alerts.js';
+/* Counter Desk: accounts (an account is required to use the app).
+   Email + password sign-in, a 24-hour session cookie, and one saved copy of the desk per account.
    Storage is a Cloudflare D1 database bound as AUTH_DB. If the binding is missing the API
-   answers 503 and the app simply hides the sign-in button, so the site never breaks.
+   answers 503 and the app stays on its locked sign-in screen; the public website is unaffected.
 
    Tables are created on first use (CREATE TABLE IF NOT EXISTS), so there is no migration step. */
 
@@ -10,7 +11,7 @@ const SESSION_MS    = 24 * 3600 * 1000;       // a session lasts 24 hours from t
 const MAX_DESK_CHARS = 1500000;               // D1 rows top out near 2 MB; stay well under
 const COOKIE        = 'cd_session';
 
-const SCHEMA = [
+const SCHEMA = [...PUSH_SCHEMA,
   `CREATE TABLE IF NOT EXISTS users (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
      email TEXT NOT NULL UNIQUE,
@@ -139,7 +140,7 @@ export async function handleApi(request, env, url) {
   // Cross-site writes are refused outright: the Origin must be this site, and bodies must be JSON.
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     const origin = request.headers.get('Origin');
-    if (origin && origin !== url.origin) return fail(403, 'bad_origin', 'Request refused.');
+    if (origin !== url.origin) return fail(403, 'bad_origin', 'Request refused.');
     if (!(request.headers.get('Content-Type') || '').includes('application/json')) {
       return fail(415, 'bad_type', 'Request refused.');
     }
@@ -175,7 +176,7 @@ export async function handleApi(request, env, url) {
       if (pw.length < 8) return fail(400, 'weak_password', 'Use at least 8 characters for the password.');
       if (pw.length > 200) return fail(400, 'weak_password', 'That password is too long (200 characters at most).');
       const terms = String(b.terms || '').slice(0, 20);
-      if (terms.length < 4) return fail(400, 'terms_required', 'Please accept the Terms of use and Privacy notice to create an account.');
+      if (terms !== '2026-12-24') return fail(400, 'terms_required', 'Please accept the Terms of use and Privacy notice to create an account.');
       if (await tooMany(db, ['signup:' + ip], 10, 3600 * 1000)) {
         return fail(429, 'slow_down', 'Too many sign-ups from this connection. Try again later.');
       }
@@ -199,6 +200,7 @@ export async function handleApi(request, env, url) {
     if (path === '/api/login' && m === 'POST') {
       const b = await body();
       const email = cleanEmail(b.email), pw = String(b.password || '');
+      if(pw.length>200)return fail(400,'password','Invalid password length.');
       const keys = ['login:' + (email || '?'), 'loginip:' + ip];
       if (await tooMany(db, [keys[0]], 8, 15 * 60 * 1000) || await tooMany(db, [keys[1]], 30, 15 * 60 * 1000)) {
         return fail(429, 'slow_down', 'Too many failed attempts. Wait 15 minutes and try again.');
@@ -225,6 +227,9 @@ export async function handleApi(request, env, url) {
     const user = await currentUser(db, request);
     if (!user) return fail(401, 'signed_out', 'Please sign in again.');
 
+    if(request.headers.get('X-Desk-Owner')!==encodeURIComponent(user.email))return fail(401,'changed','Reload and sign in again.');
+    if(path==='/api/push/source'&&m==='GET')return json({external:!!env.CLOSING_PRICES_URL});
+    if(path.startsWith('/api/push/'))return await pushApi(db,user.id,path,m,body,json,fail);
     /* read the saved desk */
     if (path === '/api/desk' && m === 'GET') {
       const meta = url.searchParams.get('meta') === '1';
@@ -239,7 +244,7 @@ export async function handleApi(request, env, url) {
       let b;
       try { b = await body(MAX_DESK_CHARS + 2000); }
       catch (e) { return fail(413, 'too_large', 'This desk is too large to sync. Save it to a file instead.'); }
-      if (!b.data || typeof b.data !== 'object' || Array.isArray(b.data) || typeof b.data.counters !== 'object') {
+      if (!b.data || typeof b.data !== 'object' || Array.isArray(b.data) || !b.data.counters || Array.isArray(b.data.counters) || typeof b.data.counters !== 'object') {
         return fail(400, 'bad_desk', 'That is not a desk file.');
       }
       const text = JSON.stringify(b.data);
@@ -273,6 +278,7 @@ export async function handleApi(request, env, url) {
         return fail(401, 'bad_login', 'That password is not right.');
       }
       await db.batch([
+        db.prepare('DELETE FROM devices WHERE uid=?').bind(user.id),
         db.prepare('DELETE FROM desks WHERE user_id = ?').bind(user.id),
         db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
         db.prepare('DELETE FROM consents WHERE user_id = ?').bind(user.id),

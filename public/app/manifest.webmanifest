@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Counter Desk",
  "short_name": "Counter Desk",
- "description": "A research tool (not financial advice) for companies listed on the NSE. Works offline. Optional sign-in to sync.",
+ "description": "A research tool (not financial advice) for companies listed on the NSE. Works offline. Account required. Offline for up to 24 hours after verification.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

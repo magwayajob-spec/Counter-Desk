@@ -1,9 +1,10 @@
+import {monitor} from './alerts.js';
 /* Counter Desk: first-party GoatCounter proxy on Cloudflare Workers.
    The app loads /gc/count.js and sends its hits to /gc/count on this same site. This Worker
    forwards them to GoatCounter, so a blocker that lists goatcounter.com or gc.zgo.at does not
    drop them. Everything else is served from the static files in ./public.
    It can only reach the two fixed addresses below, so it cannot be used as an open proxy.
-   /api/* is the optional account system (see auth.js).
+   /api/* is the account system (see auth.js). An account is required to use the app.
    The website is served from / and the app from /app/. */
 
 import { handleApi } from './auth.js';
@@ -19,6 +20,7 @@ const CORS = {
 };
 
 export default {
+  async scheduled(event,env,ctx){ctx.waitUntil(monitor(env))},
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/api/')) return handleApi(request, env, url);
@@ -38,6 +40,7 @@ async function staticFile(request, env) {
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   h.set('X-Frame-Options', 'SAMEORIGIN');
+  if (/^\/app\/(?:index.html|sw.js)?$/.test(new URL(request.url).pathname))h.set('Cache-Control','no-cache');
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
 

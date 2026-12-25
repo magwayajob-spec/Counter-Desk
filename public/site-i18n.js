@@ -1,6 +1,12 @@
 /* Counter Desk website: Kiswahili text. Exact English phrase -> Kiswahili. Anything missing stays English.
    A fluent Swahili speaker should read this file before it is relied on: it was written by an AI and has not been proofread. */
 (function(){ if(!window.CDI18N) return;
+CDI18N.add({
+  "Try the five-company demo": "Jaribu onyesho la kampuni tano",
+  "No account needed for the demo": "Huhitaji akaunti kujaribu",
+  "Explore without an account": "Jaribu bila akaunti",
+  "Open the full demo with fictional figures. No account needed.": "Fungua onyesho kamili lenye takwimu za kubuni. Huhitaji akaunti."
+});
 CDI18N.add(
 {
 "Skip to content": "Ruka hadi maudhui",

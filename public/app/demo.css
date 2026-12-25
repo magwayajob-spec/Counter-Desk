@@ -1,0 +1,21 @@
+.demo-mode :is(.board,.tape,#rtStrip,#refPanel,.viewbar,.dpick,#prefsBtn,#qstart,#vintage,#addBox,#c-ai,[onclick*="ClearAi"],#macBtn,[onclick*="toggleAdd"],#s-file > :not(.head,.demoPrompt),#s-ai > :not(.head,.demoPrompt),[onclick^="ai" i],[onclick*="print(" i],.ocrbar){display:none!important}
+.demo-mode :is(section,.card,main section[id],main .card[id]){scroll-margin-top:calc(var(--demo-height,140px) + 12px)!important}
+#demoBar{position:sticky;top:0;z-index:400;background:#102820;color:#eafff6;padding:calc(7px + env(safe-area-inset-top)) 12px 6px;border-bottom:1px solid #416657;font:14px/1.4 system-ui,sans-serif}
+#demoBar :is(.demoLine,nav){display:flex;align-items:center;gap:8px;max-width:1160px;margin:auto}
+#demoBar a{color:#aff5cc;white-space:nowrap}
+#demoBar strong{margin-right:auto;color:#bff5d3}
+#demoBar strong+a{background:#baf4cf;color:#0c2e21;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:700}
+#demoBar :is(button,select){border-radius:7px;background:#1e4035;color:#f3fff9;border:1px solid #446758;min-height:36px;padding:5px 10px;font:inherit;white-space:nowrap;cursor:pointer;width:auto}
+#demoBar select{flex:1;min-width:0}
+#demoBar .demoLine+.demoLine{margin:6px auto}
+#demoBar nav{overflow:auto;scrollbar-width:thin}
+#demoBar button:hover,#demoBar button:focus-visible{background:#396b55}
+.demoPrompt{padding:20px;color:var(--ink)}
+.demoPrompt a{color:var(--bottle-lite)}
+@media(max-width:520px){#demoBar{font-size:12px;padding-inline:8px}#demoBar strong+a{padding-inline:6px}#demoBar select{font-size:16px}}
+@media(min-width:900px){#demoBar{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding-inline:max(20px,calc((100% - 1160px)/2))}#demoBar .demoLine{width:100%}#demoBar nav{grid-column:1/-1;width:100%}}
+@media print{#demoBar{position:static}#demoBar :is(a,nav,select,button){display:none}#demoBar strong{color:black}}
+.demo-mode :is(#lnk-market,.pastebar,.shot,[onclick*="shotFor"],#s-counter > .card:has(#bulk),[onclick*="Report"],[onclick*="report"],[onclick*="Csv"]){display:none!important}
+.demo-mode #hint-market{display:none!important}
+.demo-mode #demoRatios{display:block!important;font-size:15px;color:var(--ink)}
+#screenOut,.demo-mode .panel.wide{min-width:0;max-width:100%;overflow-x:auto}

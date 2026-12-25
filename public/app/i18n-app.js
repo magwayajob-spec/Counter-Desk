@@ -2,6 +2,15 @@
    A fluent Swahili speaker should read this file before it is relied on: it was written by an AI and has not been proofread. */
 (function(){ if(!window.CDI18N) return;
 var T=function(x){return window.CDI18N.t(x)};
+CDI18N.add({
+  "Demo · Fictional data": "Onyesho · Data ya kubuni",
+  "Create free account": "Fungua akaunti bila malipo",
+  "Edit price": "Badili bei",
+  "Explore five companies without signing up": "Chunguza kampuni tano bila kujisajili",
+  "Explore the demo": "Jaribu onyesho",
+  "Counter Desk · Sample research": "Counter Desk · Mfano wa utafiti",
+  "Fictional figures for December 2025. Try changing the price to see how the ratios respond. Edits disappear on reload.": "Takwimu za kubuni za Desemba 2025. Badili bei uone athari kwa uwiano. Mabadiliko yanafutwa unapopakia ukurasa upya."
+});
 CDI18N.add(
 {
 "Skip to the desk": "Ruka hadi dawati",

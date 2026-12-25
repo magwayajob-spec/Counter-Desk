@@ -1,0 +1,44 @@
+html.cd-gate,html.cd-gate body{overflow:hidden!important;height:100%;margin:0}
+html.cd-gate body>:not(#acct):not(#gateFail){display:none!important}
+html.cd-gate #gateFail{display:flex}
+html.cd-gate.account-ready #gateFail{display:none}
+html.cd-gate #gateFail.show{display:flex}
+#gateFail p{max-width:30rem}
+#gateFail a{color:#8de5ba}
+#gateFail button{color:white;background:#215941;margin-top:12px}
+#gateFail,#acct.open,#wn.open,#prefs{box-sizing:border-box;height:100vh;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+padding-top:max(14px,env(safe-area-inset-top))!important;padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+#referenceStatus,.valueNote{font-size:12px;line-height:1.55;color:var(--ochre-lite);overflow-wrap:anywhere;padding:9px 15px;max-width:1240px;margin:auto}
+#referenceStatus{border-bottom:1px solid var(--rule);background:var(--paper-2)}
+#fxDesk input{max-width:100%;min-width:0}
+@media(max-width:720px),(max-height:530px){
+  #acct.open,#wn.open{align-items:flex-start!important;padding-inline:12px!important}
+  #acct.open #acctBox,#wn.open .box{margin:auto;box-sizing:border-box;max-height:none;overflow:visible;width:100%;min-width:0;padding:18px 16px;overflow-wrap:anywhere}
+  #acct .row,#acct .tabs,.board-in,.viewbar-in{flex-wrap:wrap}
+  #acct input,#prefs input{font-size:16px!important}
+  #acct button{min-height:42px;white-space:normal}
+  .board-in{padding:calc(10px + env(safe-area-inset-top)) 12px 9px;gap:6px}
+  .board-spacer,.vspacer{display:none}
+  .brand{white-space:normal;max-width:100%;line-height:1.2}
+  .brand small{line-height:1.4}
+  .viewbar{position:relative;top:auto}
+  .viewbar-in{gap:6px;padding:8px 12px}
+  #cockpit{width:100%;display:flex;flex-wrap:wrap;gap:4px}
+  .chip,.vswitch button{white-space:normal;max-width:100%}
+  #referenceStatus{font-size:11.5px;padding:7px 12px}
+  input,select,textarea{min-width:0;max-width:100%}
+  #prefs .row{flex-wrap:wrap}
+  #prefs .row select{max-width:100%;min-width:0}
+  #prefs .row button{white-space:normal}
+  .card,.panel,main,.grid>*{min-width:0}
+  html{scroll-padding-top:12px}
+}
+#refPanel{max-width:1240px;margin:auto;border-bottom:1px solid var(--rule);font-size:12px;color:var(--ochre-lite)}
+#refSummary{padding:8px 14px;cursor:pointer;line-height:1.5}
+@media(max-width:800px){
+ nav.rail.on{padding-bottom:env(safe-area-inset-bottom)}
+ .shell{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ #saveChip{font-size:10px}
+ #acct.open #acctBox input{box-sizing:border-box}
+ #acct.open #acctBox .stack button{overflow-wrap:anywhere}
+}

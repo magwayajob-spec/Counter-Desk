@@ -114,11 +114,12 @@ header.top.stuck{border-bottom-color:var(--line)}
 .contact{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2);font-size:14px}.fgrid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer .disc{margin-top:26px;color:var(--ink3);font-size:13px;max-width:78ch}
 #top-btn{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.25s}#top-btn.show{opacity:1;pointer-events:auto}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.rv{opacity:1;transform:none;transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media (max-width:960px){.hero-grid,.demo-grid,.tabs,.two{grid-template-columns:1fr}.steps,.gsteps{grid-template-columns:1fr}.cards4{grid-template-columns:1fr 1fr}.tablist{flex-direction:row;overflow-x:auto;padding-bottom:6px}.tab{flex:none}.float-note{display:none}section{padding:64px 0}}
 @media (max-width:760px){.menu-btn{display:grid}.links{position:fixed;inset:68px 0 auto 0;background:var(--bg);flex-direction:column;align-items:stretch;padding:14px 22px 22px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s;margin:0;gap:2px}.links.open{transform:none}.links a.l{padding:13px 10px;font-size:17px}.tiles,.cards4{grid-template-columns:1fr}.nav{gap:10px}.brand{margin-right:auto}.links .btn{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 @media print{.strip,header.top,#top-btn,.tape{display:none}}
+@media(max-width:760px){.nav{min-height:68px;height:auto;padding-block:8px;gap:6px}.links{max-height:calc(100dvh - 68px);overflow:auto}.brand{font-size:17px;gap:6px}.brand img{width:30px;height:30px}.icon-btn{flex-shrink:0}.hero{padding-top:30px}.strip{padding-top:max(8px,env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -130,7 +131,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="/app/icon-192.png" alt="" width="36" height="36"><span>Counter Desk</span></a>
     <nav class="links" id="links" aria-label="Main">
-      <a class="l" href="#features">Features</a><a class="l" href="#demo">Try it</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#faq">FAQ</a>
+      <a class="l" href="#features">Features</a><a class="l" href="/app/?demo=1">Try it</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#faq">FAQ</a>
       <a class="btn" href="/app/" id="openApp">Open the app</a>
       <a class="btn primary" href="#get">Get the app</a>
     </nav>
@@ -147,8 +148,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
       <span class="eyebrow">Research tool for NSE-listed companies</span>
       <h1>Know what the numbers say <em>before</em> you decide.</h1>
       <p class="lead">Counter Desk turns the figures you enter into plain-language checks: price, earnings, dividends, and how they compare with a Treasury bill. It shows you the gaps too. It never tells you what to buy.</p>
-      <div class="cta"><a class="btn primary lg" href="#demo">Try the one-minute demo</a><a class="btn lg" href="#features">See what&rsquo;s inside</a></div>
-      <ul class="chips"><li>Works offline</li><li>Free to try</li><li>Your figures stay on your device</li><li>No ads</li></ul>
+      <div class="cta"><a class="btn primary lg" href="/app/?demo=1">Try the five-company demo</a><a class="btn lg" href="#features">See what&rsquo;s inside</a></div>
+      <ul class="chips"><li>Works offline</li><li>Free to try</li><li>No account needed for the demo</li><li>No ads</li></ul>
     </div>
     <div class="rv" aria-hidden="true">
       <div class="phone"><div class="screen">
@@ -242,6 +243,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
 <section class="demo" id="demo">
   <div class="wrap">
     <div class="center rv"><span class="eyebrow">Try it · step 1 of 3</span><h2>Play with an example company.</h2><p class="lead">Change the three numbers below and watch what the checks say. It takes a minute, and nothing you type leaves this page.</p></div>
+    <p>Open the full demo with fictional figures. No account needed.</p>
+    <div class="demo-btns" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 28px"><a class="btn" href="/app/?demo=1&amp;t=SCOM">Safaricom</a><a class="btn" href="/app/?demo=1&amp;t=EQTY">Equity Group</a><a class="btn" href="/app/?demo=1&amp;t=KCB">KCB Group</a><a class="btn" href="/app/?demo=1&amp;t=COOP">Co-operative Bank</a><a class="btn" href="/app/?demo=1&amp;t=EABL">EABL</a></div>
     <div class="demo-grid rv">
       <div class="form">
         <ul class="quests" id="quests"><li id="q-price">Change the price</li><li id="q-eps">Change the earnings</li><li id="q-dps">Change the dividend</li></ul>
@@ -268,7 +271,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
   <div class="wrap"><div class="center rv"><span class="eyebrow">Privacy and trust</span><h2>Your figures are yours.</h2><p class="lead">Money research is personal. Here is exactly how Counter Desk treats it.</p></div>
     <div class="cards4 rv">
       <div class="card"><span class="ic">▣</span><h3>Works offline</h3><p>Your desk is saved on your device, so after you sign in the app keeps working without internet for up to 24 hours.</p></div>
-      <div class="card"><span class="ic">☁</span><h3>A free account is required</h3><p>You sign in to use the app. Your account keeps a copy of your desk on our server so it follows you across devices. That copy is not end-to-end encrypted. You can delete it any time.</p></div>
+      <div class="card"><span class="ic">☁</span><h3>Explore without an account</h3><p>Sign in to save your own research. Your account keeps a copy of your desk on our server so it follows you across devices. That copy is not end-to-end encrypted. You can delete it any time.</p></div>
       <div class="card"><span class="ic">◍</span><h3>No ads, no snooping</h3><p>We count anonymous visits and installs, never what you type. Browsers that send &ldquo;Do Not Track&rdquo; are not counted.</p></div>
       <div class="card"><span class="ic">⚑</span><h3>Honest limits</h3><p>It says when it knows too little, marks anything unchecked, and says plainly that it is not advice. Read the <a href="/app/privacy">Privacy notice</a>.</p></div>
     </div></div>
@@ -302,7 +305,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 54px;background:var(--bg2
       <details><summary>Is it free?</summary><p>It is free to try today. AI lookups, if you choose to use them, use your own key with the AI provider, who may charge you.</p></details>
       <details><summary>Where do the numbers come from?</summary><p>From you: the NSE price list, company results and announcements. If you use the optional AI lookups, anything the AI fills in is marked unchecked until you confirm it.</p></details>
       <details><summary>Does it show live prices?</summary><p>No. You paste or type prices, so they are as fresh as what you enter.</p></details>
-      <details><summary>Do I need an account?</summary><p>Yes, a free one, to use the app. The demo on this page works without one. Sign in once and the app works offline for up to 24 hours; after that it needs the internet to sign you in again. Your account keeps a copy of your desk on our server so it follows you to other devices. That copy is not end-to-end encrypted. If you already have figures saved on your device, they are kept and attached to your account.</p></details>
+      <details><summary>Do I need an account?</summary><p>Explore five companies without signing up. A free account lets you save your own research. Sign in once and the app works offline for up to 24 hours; after that it needs the internet to sign you in again. Your account keeps a copy of your desk on our server so it follows you to other devices. That copy is not end-to-end encrypted. If you already have figures saved on your device, they are kept and attached to your account.</p></details>
       <details><summary>Does it work offline?</summary><p>Yes, once it has loaded or been installed. Sign-in, syncing, feedback and AI lookups need an internet connection.</p></details>
       <details><summary>Which devices does it work on?</summary><p>Android, iPhone and iPad, and Windows, Mac or Linux computers, in a current browser. Installing is optional.</p></details>
       <details><summary>Is it connected to the NSE?</summary><p>No. Counter Desk is independent and is not affiliated with, endorsed by or sponsored by the Nairobi Securities Exchange or any listed company.</p></details>
@@ -455,6 +458,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script src="/app/i18n-core.js" defer></script>
-<script src="/site-i18n.js" defer></script>
+<script src="/site-i18n.js?v=1100" defer></script>
 </body>
 </html>

@@ -1,0 +1,37 @@
+import {database} from './server.mjs';
+import worker from '../src/index.js';
+import assert from 'node:assert/strict';
+import {monitor,evaluate} from '../src/alerts.js';
+const env={AUTH_DB:database()};
+let sid='',owner='a@example.com';
+const origin='https://localhost';
+async function call(path,method='GET',data,expected=200,site=origin){
+ const res=await worker.fetch(new Request(origin+'/api/'+path,{method,headers:{'Cookie':sid,'Content-Type':'application/json',Origin:site,'X-Desk-Owner':encodeURIComponent(owner)},body:JSON.stringify(data)}),env);
+ const j=await res.json();
+ assert.equal(res.status,expected,JSON.stringify(j));if(res.headers.has('set-cookie'))sid=res.headers.get('set-cookie').split(';')[0];
+ return j;
+}
+const user={email:owner,password:'only-for-testing',terms:'2026-12-24'};
+await call('desk','GET',undefined,401);
+await call('signup','POST',user,403,'https://other.invalid');
+await call('signup','POST',user,201);
+const data={counters:{},ext:{alerts:[{t:'KCB',dir:'above',px:15}]}};
+await call('desk','PUT',{data});await call('desk','PUT',{data},409);
+owner='b@example.com';await call('desk','GET',undefined,401);owner=user.email;
+const k=await call('push/key');assert(k.x&&!k.d);
+const kp=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+const subscription={endpoint:'https://fcm.googleapis.com/fake',keys:{p256dh:Buffer.from(await crypto.subtle.exportKey('raw',kp.publicKey)).toString('base64url'),auth:Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('base64url')}};
+await call('push/device','POST',{subscription});
+let sends=0;
+globalThis.fetch=async(url,opts)=>{assert.equal(url,subscription.endpoint);assert(opts.body.byteLength>100);sends++;return new Response('',{status:201})};
+let feed={asOf:new Date().toISOString().slice(0,10),prices:{KCB:16}};
+env.ASSETS={fetch:()=>Response.json(feed)};
+await monitor(env);await monitor(env);assert.equal(sends,1);
+feed.prices.KCB=10;await monitor(env);feed.prices.KCB=17;await monitor(env);assert.equal(sends,2);
+feed.asOf='2001-01-01';assert.equal(evaluate(feed,data.ext.alerts,{}),null);
+await call('logout','POST',{});await call('desk','GET',undefined,401);
+await call('signup','POST',{...user,email:'b@example.com'},201);owner='b@example.com';
+assert.equal((await call('desk')).data,null);await call('logout','POST',{});
+owner=user.email;await call('login','POST',user);await call('account/delete','POST',user);
+assert.equal(env.AUTH_DB.prepare('SELECT COUNT(*) n FROM devices').first().n,0);
+console.log('Account isolation, conflict, Web Push request, rearm, stale quote and deletion checks passed.');
